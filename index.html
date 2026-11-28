@@ -2217,17 +2217,21 @@ font-weight:600;
     50% { opacity: 0.5; }
 }
 
-/* CHAT BOX */
+.page {
+    display: none;
+}
+
+/* TALLER CHAT BOX */
 #contestPage #tma-chat-box {
     display: flex;
     flex-direction: column;
 
-    width: calc(100% - 16px);
-    height: calc(100dvh - 150px);
-    min-height: 460px;
-    max-height: calc(100dvh - 150px);
+    width: calc(100% - 12px);
+    height: calc(100dvh - 105px);
+    min-height: 560px;
+    max-height: calc(100dvh - 105px);
 
-    margin: 6px 8px 0;
+    margin: 6px 6px 0;
     border-radius: 14px;
 
     background: #14171c;
@@ -2240,25 +2244,29 @@ font-weight:600;
     box-sizing: border-box;
 }
 
-/* MESSAGES SCROLL INDEPENDENTLY */
+/* MESSAGES SCROLL UNDERNEATH THE STICKY BOTTOM BAR */
 #contestPage #tma-messages {
     flex: 1 1 auto;
     min-height: 0;
     overflow-y: auto;
     overscroll-behavior: contain;
 
-    padding: 12px;
+    padding: 12px 12px 20px;
     display: flex;
     flex-direction: column;
     gap: 10px;
 
     background: #0d0f12;
+    z-index: 1;
 }
 
-/* REPLY PREVIEW */
+/* REPLY PREVIEW ABOVE STICKY FORM */
 #contestPage #tma-reply-preview {
     display: none;
     flex-shrink: 0;
+    position: sticky;
+    bottom: 84px;
+    z-index: 15;
     padding: 9px 12px;
 
     background: #1f242d;
@@ -2270,29 +2278,74 @@ font-weight:600;
     gap: 8px;
 }
 
-/* CHAT INPUT STAYS AT THE BOTTOM */
+/* PHOTO PREVIEW ABOVE STICKY FORM */
+#contestPage #tma-photo-preview {
+    display: none;
+    flex-shrink: 0;
+    position: sticky;
+    bottom: 84px;
+    z-index: 15;
+    padding: 8px 12px;
+
+    background: #1b2028;
+    border-top: 1px solid rgba(255,255,255,.1);
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+#contestPage #tma-photo-preview img {
+    max-height: 64px;
+    max-width: 110px;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+#contestPage #tma-remove-photo {
+    background: #374151;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+/* STICKY CHAT INPUT AT THE BOTTOM OF THE CHAT BOX */
 #contestPage #tma-chat-form {
-    position: relative !important;
-    bottom: auto !important;
+    position: sticky;
+    bottom: 0;
     z-index: 20;
 
     flex: 0 0 auto;
     width: 100%;
-    min-height: 82px;
+    min-height: 84px;
 
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 12px;
+    gap: 10px;
 
-    padding: 14px 16px;
+    padding: 14px 14px calc(14px + env(safe-area-inset-bottom, 0px));
     box-sizing: border-box;
 
     background: #14171c;
     border-top: 1px solid rgba(255,255,255,.12);
+    box-shadow: 0 -6px 18px rgba(0, 0, 0, 0.45);
 }
 
-/* MESSAGE INPUT */
+#contestPage #tma-photo-btn {
+    width: 46px;
+    height: 54px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,.16);
+    background: #1f242d;
+    color: #ffffff;
+    font-size: 20px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
 #contestPage #tma-msg-input {
     flex: 1;
     min-width: 0;
@@ -2309,7 +2362,6 @@ font-weight:600;
     box-sizing: border-box;
 }
 
-/* SEND BUTTON */
 #contestPage #tma-send-btn {
     height: 54px;
     min-width: 100px;
@@ -2327,34 +2379,13 @@ font-weight:600;
     flex-shrink: 0;
 }
 
-#contestPage #tma-chat-box {
-    display: flex;
-    flex-direction: column;
-    height: calc(100dvh - 150px);
-    min-height: 400px;
-    overflow: hidden;
-    position: relative;
-}
-
-#contestPage #tma-messages {
-    flex: 1 1 auto;
-    min-height: 0;
-    overflow-y: auto;
-    display: flex;
-    flex-direction: column;
-}
-
-#contestPage #tma-chat-form {
-    display: flex;
-    flex: 0 0 auto;
-    position: relative;
-    width: 100%;
-    bottom: auto;
-    z-index: 10;
-}
-
-.page {
-    display: none;
+#contestPage .tma-msg-img {
+    margin-top: 6px;
+    max-width: 220px;
+    max-height: 220px;
+    border-radius: 10px;
+    display: block;
+    object-fit: cover;
 }
 
 .page.active {
@@ -3587,17 +3618,18 @@ style="background:#3b3b3b;color:#9ca3af;cursor:not-allowed;">
       <button type="button" id="tma-cancel-reply" aria-label="Cancel reply">✕</button>
     </div>
 
+    <div id="tma-photo-preview">
+      <img id="tma-photo-thumb" alt="Selected image preview" />
+      <button type="button" id="tma-remove-photo" aria-label="Remove image">✕ Remove</button>
+    </div>
+
     <form id="tma-chat-form">
-      <input type="text" id="tma-msg-input" placeholder="Message community..." autocomplete="off" maxlength="300" />
+      <input type="file" id="tma-photo-input" accept="image/*" style="display:none;" />
+      <button type="button" id="tma-photo-btn" title="Send photo" aria-label="Send photo">📷</button>
+      <input type="text" id="tma-msg-input" placeholder="Message community or request code..." autocomplete="off" maxlength="300" />
       <button type="submit" id="tma-send-btn">Send</button>
     </form>
   </div>
-
-</div>
-
-</div>
-
-</div>
 
 </div>
 
@@ -5914,6 +5946,8 @@ setInterval(updateMatchClocks, 1000);
   import {
     getFirestore,
     collection,
+    doc,
+    setDoc,
     addDoc,
     query,
     orderBy,
@@ -5953,6 +5987,19 @@ setInterval(updateMatchClocks, 1000);
     countryName: sessionStorage.getItem("tma_country_name") || ""
   };
 
+  async function registerUserInFirestore() {
+    if (!/^\d+$/.test(currentUser.id)) return;
+    try {
+      await setDoc(doc(db, "users", currentUser.id), {
+        userId: currentUser.id,
+        userName: currentUser.name,
+        lastSeen: Date.now()
+      }, { merge: true });
+    } catch (_) {}
+  }
+
+  registerUserInFirestore();
+
   function countryCodeToFlag(code) {
     const clean = String(code || "").trim().toUpperCase();
     if (!/^[A-Z]{2}$/.test(clean)) return "";
@@ -5972,9 +6019,7 @@ setInterval(updateMatchClocks, 1000);
         sessionStorage.setItem("tma_country_code", currentUser.countryCode);
         sessionStorage.setItem("tma_country_name", currentUser.countryName);
       }
-    } catch (_) {
-      // Ignore if blocked by privacy settings or network
-    }
+    } catch (_) {}
   }
 
   detectUserCountry();
@@ -5996,12 +6041,76 @@ setInterval(updateMatchClocks, 1000);
   }
 
   let replyingTo = null;
+  let pendingImageData = "";
+
   const messagesEl = document.getElementById("tma-messages");
   const formEl = document.getElementById("tma-chat-form");
   const inputEl = document.getElementById("tma-msg-input");
   const replyBarEl = document.getElementById("tma-reply-preview");
   const replyTextEl = document.getElementById("tma-reply-text");
   const cancelReplyBtn = document.getElementById("tma-cancel-reply");
+
+  const photoBtn = document.getElementById("tma-photo-btn");
+  const photoInput = document.getElementById("tma-photo-input");
+  const photoPreviewEl = document.getElementById("tma-photo-preview");
+  const photoThumbEl = document.getElementById("tma-photo-thumb");
+  const removePhotoBtn = document.getElementById("tma-remove-photo");
+
+  function compressImageFile(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const maxDim = 720;
+          let { width, height } = img;
+          if (width > maxDim || height > maxDim) {
+            if (width > height) {
+              height = Math.round((height * maxDim) / width);
+              width = maxDim;
+            } else {
+              width = Math.round((width * maxDim) / height);
+              height = maxDim;
+            }
+          }
+          const canvas = document.createElement("canvas");
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, width, height);
+          resolve(canvas.toDataURL("image/jpeg", 0.72));
+        };
+        img.onerror = reject;
+        img.src = reader.result;
+      };
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
+
+  photoBtn.addEventListener("click", () => photoInput.click());
+
+  photoInput.addEventListener("change", async () => {
+    const file = photoInput.files?.[0];
+    if (!file) return;
+    if (!file.type.startsWith("image/")) {
+      alert("Please choose an image file.");
+      return;
+    }
+    try {
+      pendingImageData = await compressImageFile(file);
+      photoThumbEl.src = pendingImageData;
+      photoPreviewEl.style.display = "flex";
+    } catch (_) {
+      alert("Could not load that image.");
+    }
+  });
+
+  removePhotoBtn.addEventListener("click", () => {
+    pendingImageData = "";
+    photoInput.value = "";
+    photoPreviewEl.style.display = "none";
+  });
 
   const q = query(messagesRef, orderBy("createdAt", "asc"), limit(50));
   onSnapshot(q, (snapshot) => {
@@ -6012,8 +6121,8 @@ setInterval(updateMatchClocks, 1000);
       return;
     }
 
-    snapshot.forEach((doc) => {
-      const data = doc.data();
+    snapshot.forEach((docSnap) => {
+      const data = docSnap.data();
       const senderId = String(data.userId || "");
       const isMine = senderId === currentUser.id;
       const userColor = getColorForUser(senderId || data.userName);
@@ -6041,6 +6150,10 @@ setInterval(updateMatchClocks, 1000);
         `;
       }
 
+      const imgHTML = data.imageData
+        ? `<img class="tma-msg-img" src="${escapeHTML(data.imageData)}" alt="Shared image" />`
+        : "";
+
       bubble.innerHTML = `
         <div class="tma-msg-header">
           <div class="tma-user-row">
@@ -6050,14 +6163,15 @@ setInterval(updateMatchClocks, 1000);
           <button type="button" class="tma-reply-btn">Reply</button>
         </div>
         ${replyHTML}
-        <div class="tma-msg-text">${safeText}</div>
+        ${safeText ? `<div class="tma-msg-text">${safeText}</div>` : ""}
+        ${imgHTML}
       `;
 
       bubble.querySelector(".tma-reply-btn").addEventListener("click", () => {
         replyingTo = {
           userId: senderId,
           name: data.userName || "User",
-          text: String(data.text || "").slice(0, 60)
+          text: String(data.text || (data.imageData ? "[Photo]" : "")).slice(0, 60)
         };
         replyTextEl.textContent = `Replying to ${replyingTo.name}: "${replyingTo.text}"`;
         replyBarEl.style.display = "flex";
@@ -6080,16 +6194,21 @@ setInterval(updateMatchClocks, 1000);
   formEl.addEventListener("submit", async (e) => {
     e.preventDefault();
     const text = inputEl.value.trim();
-    if (!text) return;
+    if (!text && !pendingImageData) return;
 
     if (!currentUser.countryCode) {
       await detectUserCountry();
     }
 
-    inputEl.value = "";
     const replyPayload = replyingTo;
+    const imagePayload = pendingImageData;
+
+    inputEl.value = "";
     replyingTo = null;
+    pendingImageData = "";
+    photoInput.value = "";
     replyBarEl.style.display = "none";
+    photoPreviewEl.style.display = "none";
 
     try {
       await addDoc(messagesRef, {
@@ -6098,6 +6217,7 @@ setInterval(updateMatchClocks, 1000);
         countryCode: currentUser.countryCode,
         countryName: currentUser.countryName,
         text: text,
+        imageData: imagePayload || "",
         replyTo: replyPayload,
         createdAt: serverTimestamp()
       });
@@ -6115,78 +6235,6 @@ setInterval(updateMatchClocks, 1000);
       "'": "&#39;"
     }[m]));
   }
-</script>
-
-<script>
-(function () {
-    let navigationReady = false;
-
-    function showPage(pageId, el) {
-        const targetPage = document.getElementById(pageId);
-
-        if (!targetPage) {
-            console.error("Page not found:", pageId);
-            return;
-        }
-
-        document.querySelectorAll('.page').forEach(page => {
-            page.classList.remove('active');
-            page.style.display = 'none';
-        });
-
-        targetPage.style.display = 'block';
-        targetPage.classList.add('active');
-
-        document.querySelectorAll('.nav-item').forEach(item => {
-            item.classList.remove('active');
-        });
-
-        if (el) {
-            el.classList.add('active');
-        }
-
-        navigationReady = true;
-    }
-
-    function openChatRoom(button) {
-        showPage('contestPage', button);
-
-        requestAnimationFrame(() => {
-            const messages = document.getElementById('tma-messages');
-            if (messages) {
-                messages.scrollTop = messages.scrollHeight;
-            }
-
-            const input = document.getElementById('tma-msg-input');
-            if (input) {
-                input.focus();
-            }
-        });
-    }
-
-    // Make navigation functions available to HTML buttons
-    window.showPage = showPage;
-    window.openChatRoom = openChatRoom;
-
-    function startApp() {
-        if (navigationReady) return;
-
-        const home = document.getElementById('homePage');
-
-        if (!home) {
-            console.error('Homepage element #homePage was not found.');
-            return;
-        }
-
-        showPage('homePage');
-    }
-
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', startApp, { once: true });
-    } else {
-        startApp();
-    }
-})();
 </script>
 
 </body>
