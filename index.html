@@ -6121,5 +6121,77 @@ setInterval(updateMatchClocks, 1000);
   }
 </script>
 
+<script>
+(function () {
+    let navigationReady = false;
+
+    function showPage(pageId, el) {
+        const targetPage = document.getElementById(pageId);
+
+        if (!targetPage) {
+            console.error("Page not found:", pageId);
+            return;
+        }
+
+        document.querySelectorAll('.page').forEach(page => {
+            page.classList.remove('active');
+            page.style.display = 'none';
+        });
+
+        targetPage.style.display = 'block';
+        targetPage.classList.add('active');
+
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.classList.remove('active');
+        });
+
+        if (el) {
+            el.classList.add('active');
+        }
+
+        navigationReady = true;
+    }
+
+    function openChatRoom(button) {
+        showPage('contestPage', button);
+
+        requestAnimationFrame(() => {
+            const messages = document.getElementById('tma-messages');
+            if (messages) {
+                messages.scrollTop = messages.scrollHeight;
+            }
+
+            const input = document.getElementById('tma-msg-input');
+            if (input) {
+                input.focus();
+            }
+        });
+    }
+
+    // Make navigation functions available to HTML buttons
+    window.showPage = showPage;
+    window.openChatRoom = openChatRoom;
+
+    function startApp() {
+        if (navigationReady) return;
+
+        const home = document.getElementById('homePage');
+
+        if (!home) {
+            console.error('Homepage element #homePage was not found.');
+            return;
+        }
+
+        showPage('homePage');
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', startApp, { once: true });
+    } else {
+        startApp();
+    }
+})();
+</script>
+
 </body>
 </html>
