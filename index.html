@@ -2217,21 +2217,21 @@ font-weight:600;
     50% { opacity: 0.5; }
 }
 
-/* CHAT BOX */
+/* Chat box container */
 #contestPage #tma-chat-box {
     display: flex;
     flex-direction: column;
 
-    width: calc(100% - 16px);
-    height: calc(100dvh - 150px);
+    width: calc(100% - 12px);
+    height: calc(100dvh - 105px);
     min-height: 460px;
-    max-height: calc(100dvh - 150px);
+    max-height: calc(100dvh - 105px);
 
-    margin: 6px 8px 0;
+    margin: 6px 6px 0;
     border-radius: 14px;
 
     background: #14171c;
-    border: 1px solid rgba(255,255,255,.08);
+    border: 1px solid rgba(255, 255, 255, 0.08);
     color: #ffffff;
 
     overflow: hidden;
@@ -2240,7 +2240,25 @@ font-weight:600;
     box-sizing: border-box;
 }
 
-/* MESSAGES SCROLL INDEPENDENTLY */
+/* Sticky / pinned CHAT ROOM header at the top */
+#contestPage #tma-chat-header.total-date-label {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+
+    flex: 0 0 auto;
+    width: 100%;
+    padding: 10px 12px;
+    box-sizing: border-box;
+
+    color: #16a34a;
+    font-weight: 700;
+    text-align: center;
+    background: #14171c;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Scrollable messages area between header and form */
 #contestPage #tma-messages {
     flex: 1 1 auto;
     min-height: 0;
@@ -2255,14 +2273,15 @@ font-weight:600;
     background: #0d0f12;
 }
 
-/* REPLY PREVIEW */
+/* Reply preview bar directly above the form */
 #contestPage #tma-reply-preview {
     display: none;
     flex-shrink: 0;
+    z-index: 15;
     padding: 9px 12px;
 
     background: #1f242d;
-    border-top: 1px solid rgba(255,255,255,.1);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
 
     font-size: 12px;
     justify-content: space-between;
@@ -2270,10 +2289,10 @@ font-weight:600;
     gap: 8px;
 }
 
-/* CHAT INPUT STAYS AT THE BOTTOM */
+/* Sticky / pinned chat form at the bottom */
 #contestPage #tma-chat-form {
-    position: relative !important;
-    bottom: auto !important;
+    position: sticky;
+    bottom: 0;
     z-index: 20;
 
     flex: 0 0 auto;
@@ -2285,14 +2304,13 @@ font-weight:600;
     justify-content: center;
     gap: 12px;
 
-    padding: 14px 16px;
+    padding: 12px 14px calc(12px + env(safe-area-inset-bottom, 0px));
     box-sizing: border-box;
 
     background: #14171c;
-    border-top: 1px solid rgba(255,255,255,.12);
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
 }
 
-/* MESSAGE INPUT */
 #contestPage #tma-msg-input {
     flex: 1;
     min-width: 0;
@@ -2300,7 +2318,7 @@ font-weight:600;
 
     padding: 0 18px;
     border-radius: 28px;
-    border: 1px solid rgba(255,255,255,.16);
+    border: 1px solid rgba(255, 255, 255, 0.16);
 
     outline: none;
     background: #0d0f12;
@@ -2309,7 +2327,6 @@ font-weight:600;
     box-sizing: border-box;
 }
 
-/* SEND BUTTON */
 #contestPage #tma-send-btn {
     height: 54px;
     min-width: 100px;
@@ -2325,32 +2342,6 @@ font-weight:600;
     font-weight: 800;
     cursor: pointer;
     flex-shrink: 0;
-}
-
-#contestPage #tma-chat-box {
-    display: flex;
-    flex-direction: column;
-    height: calc(100dvh - 150px);
-    min-height: 400px;
-    overflow: hidden;
-    position: relative;
-}
-
-#contestPage #tma-messages {
-    flex: 1 1 auto;
-    min-height: 0;
-    overflow-y: auto;
-    display: flex;
-    flex-direction: column;
-}
-
-#contestPage #tma-chat-form {
-    display: flex;
-    flex: 0 0 auto;
-    position: relative;
-    width: 100%;
-    bottom: auto;
-    z-index: 10;
 }
 
 </style>
@@ -2592,8 +2583,8 @@ Arsenal
 
 <div class="center">
 
-<div class="minute" data-kickoff="2026-11-29T17:30:00+01:00">
-    Today 17:30
+<div class="minute" data-kickoff="2026-11-29T17:32:00+01:00">
+    Today 17:32
 </div>
 
 <div class="vs">VS</div>
@@ -2703,8 +2694,8 @@ Brighton
 
 <div class="center">
 
-<div class="minute" data-kickoff="2026-11-29T15:05:00+01:00">
-    Today 15:05
+<div class="minute" data-kickoff="2026-11-29T15:07:00+01:00">
+    Today 15:07
 </div>
 
 <div class="vs">VS</div>
@@ -2768,9 +2759,9 @@ style="background:#3b3b3b;color:#9ca3af;cursor:not-allowed;">
 ▶️LIVE STREAM
 </button>
 
-<button class="watch" disabled
-style="background:#3b3b3b;color:#9ca3af;cursor:not-allowed;">
-ENDED
+<button class="watch" onclick="unlockPrediction(this)"
+style="background:#16a34a;color:#ffffff;cursor:pointer;">
+🔒 SEE PREDICTION
 </button>
 
 <button class="watch" disabled
@@ -2814,8 +2805,8 @@ RC Deportivo de
 
 <div class="center">
 
-<div class="minute" data-kickoff="2026-11-29T16:15:00+01:00">
-    Today 16:15
+<div class="minute" data-kickoff="2026-11-29T16:17:00+01:00">
+    Today 16:17
 </div>
 
 <div class="vs">VS</div>
@@ -2925,8 +2916,8 @@ Fulham
 
 <div class="center">
 
-<div class="minute" data-kickoff="2026-11-29T15:05:00+01:00">
-    Today 15:05
+<div class="minute" data-kickoff="2026-11-29T15:07:00+01:00">
+    Today 15:07
 </div>
 
 <div class="vs">VS</div>
@@ -3036,8 +3027,8 @@ Hoffenheim
 
 <div class="center">
 
-<div class="minute" data-kickoff="2026-11-29T17:30:00+01:00">
-    Today 17:30
+<div class="minute" data-kickoff="2026-11-29T17:32:00+01:00">
+    Today 17:32
 </div>
 
 <div class="vs">VS</div>
@@ -3147,8 +3138,8 @@ Sunderland AFC
 
 <div class="center">
 
-<div class="minute" data-kickoff="2026-11-29T15:05:00+01:00">
-    Today 15:05
+<div class="minute" data-kickoff="2026-11-29T15:07:00+01:00">
+    Today 15:07
 </div>
 
 <div class="vs">VS</div>
@@ -3258,8 +3249,8 @@ Udinese
 
 <div class="center">
 
-<div class="minute" data-kickoff="2026-11-29T12:30:00+01:00">
-    Today 12:30
+<div class="minute" data-kickoff="2026-11-29T12:32:00+01:00">
+    Today 12:32
 </div>
 
 <div class="vs">VS</div>
@@ -3369,8 +3360,8 @@ Toulouse
 
 <div class="center">
 
-<div class="minute" data-kickoff="2026-11-29T17:15:00+01:00">
-    Today 17:15
+<div class="minute" data-kickoff="2026-11-29T17:17:00+01:00">
+    Today 17:17
 </div>
 
 <div class="vs">VS</div>
@@ -3480,8 +3471,8 @@ Real Sociedad
 
 <div class="center">
 
-<div class="minute" data-kickoff="2026-11-29T21:00:00+01:00">
-    Today 21:00
+<div class="minute" data-kickoff="2026-11-29T21:02:00+01:00">
+    Today 21:02
 </div>
 
 <div class="vs">VS</div>
@@ -3591,8 +3582,8 @@ Como 1907
 
 <div class="center">
 
-<div class="minute" data-kickoff="2026-11-29T20:45:00+01:00">
-    Today 20:45
+<div class="minute" data-kickoff="2026-11-29T20:47:00+01:00">
+    Today 20:47
 </div>
 
 <div class="vs">VS</div>
@@ -3702,8 +3693,8 @@ Everton
 
 <div class="center">
 
-<div class="minute" data-kickoff="2026-11-29T13:00:00+01:00">
-    Today 13:00
+<div class="minute" data-kickoff="2026-11-29T13:02:00+01:00">
+    Today 13:02
 </div>
 
 <div class="vs">VS</div>
@@ -3813,8 +3804,8 @@ Valencia
 
 <div class="center">
 
-<div class="minute" data-kickoff="2026-11-29T14:00:00+01:00">
-    Today 14:00
+<div class="minute" data-kickoff="2026-11-29T14:02:00+01:00">
+    Today 14:02
 </div>
 
 <div class="vs">VS</div>
@@ -3924,8 +3915,8 @@ Crystal Palace
 
 <div class="center">
 
-<div class="minute" data-kickoff="2026-11-29T15:05:00+01:00">
-    Today 15:05
+<div class="minute" data-kickoff="2026-11-29T15:07:00+01:00">
+    Today 15:07
 </div>
 
 <div class="vs">VS</div>
@@ -4035,8 +4026,8 @@ Borussia Dortmund
 
 <div class="center">
 
-<div class="minute" data-kickoff="2026-11-29T19:30:00+01:00">
-    Today 19:30
+<div class="minute" data-kickoff="2026-11-29T19:32:00+01:00">
+    Today 19:32
 </div>
 
 <div class="vs">VS</div>
@@ -4122,11 +4113,11 @@ style="background:#3b3b3b;color:#9ca3af;cursor:not-allowed;">
 
 <div id="contestPage" class="page">
 
-  <div class="total-date-label" style="color:#16a34a;font-weight:700;text-align:center;width:100%;">
-    CHAT ROOM 4
-  </div>
+    <div id="tma-chat-box">
+    <div class="total-date-label" id="tma-chat-header">
+      CHAT ROOM
+    </div>
 
-  <div id="tma-chat-box">
     <div id="tma-messages">
       <div class="tma-status-note">Connecting to live chat...</div>
     </div>
