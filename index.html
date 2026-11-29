@@ -2365,6 +2365,24 @@ font-weight:600;
     display: block;
 }
 
+/* PREVENT OTHER PAGES FROM FLASHING ON STARTUP */
+.page {
+    display: none !important;
+}
+
+.page.active {
+    display: block !important;
+}
+
+/* Keep the app hidden until the homepage is selected */
+html.app-starting body {
+    visibility: hidden;
+}
+
+html.app-ready body {
+    visibility: visible;
+}
+
 </style>
 </head>
         
@@ -6186,6 +6204,42 @@ document.addEventListener("DOMContentLoaded", function() {
     }
 
 });
+</script>
+
+<script>
+(function () {
+    document.documentElement.classList.add('app-starting');
+
+    function openHomepage() {
+        const pages = document.querySelectorAll('.page');
+        const home = document.getElementById('homePage');
+
+        if (!home) {
+            requestAnimationFrame(openHomepage);
+            return;
+        }
+
+        // Hide every page first
+        pages.forEach(page => {
+            page.classList.remove('active');
+            page.style.display = 'none';
+        });
+
+        // Show homepage only
+        home.classList.add('active');
+        home.style.display = 'block';
+
+        // Reveal the app after homepage is selected
+        document.documentElement.classList.remove('app-starting');
+        document.documentElement.classList.add('app-ready');
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', openHomepage, { once: true });
+    } else {
+        openHomepage();
+    }
+})();
 </script>
 
 </body>
