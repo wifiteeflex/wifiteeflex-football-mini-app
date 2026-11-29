@@ -6121,5 +6121,72 @@ setInterval(updateMatchClocks, 1000);
   }
 </script>
 
+<script>
+function openChatRoom(button) {
+    // Open the existing chat page
+    showPage('contestPage', button);
+
+    // Scroll the chat messages to the bottom
+    setTimeout(() => {
+        const messages = document.getElementById('tma-messages');
+        if (messages) {
+            messages.scrollTop = messages.scrollHeight;
+        }
+
+        // Focus the message input
+        const input = document.getElementById('tma-msg-input');
+        if (input) {
+            input.focus();
+        }
+    }, 200);
+}
+</script>
+
+<script>
+
+function showPage(pageId, el){
+
+  document.querySelectorAll('.page').forEach(p=>{
+    p.style.display = 'none';
+  });
+
+  document.getElementById(pageId).style.display = 'block';
+
+  document.querySelectorAll('.nav-item').forEach(item=>{
+    item.classList.remove('active');
+  });
+
+  if(el){
+    el.classList.add('active');
+  }
+}
+
+window.onload = function(){
+  showPage('homePage');
+};
+
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+
+    const pages = document.querySelectorAll(".page");
+
+    // Show homepage first
+    pages.forEach(page => {
+        page.style.display = "none";
+        page.classList.remove("active");
+    });
+
+    const home = document.getElementById("homePage");
+
+    if (home) {
+        home.style.display = "block";
+        home.classList.add("active");
+    }
+
+});
+</script>
+
 </body>
 </html>
