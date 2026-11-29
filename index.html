@@ -2217,125 +2217,126 @@ font-weight:600;
     50% { opacity: 0.5; }
 }
 
-/* Keep active contest page locked to screen height */
-#contestPage.page.active,
-#contestPage.page[style*="display: block"],
-#contestPage.page[style*="display: flex"] {
-    display: flex !important;
-    flex-direction: column;
-    height: 100dvh;
-    max-height: 100dvh;
-    overflow: hidden;
-    box-sizing: border-box;
+.page {
+  display: none;
 }
 
-/* Fixed header at the top */
-#contestPage #tma-chat-header.total-date-label {
-    flex: 0 0 auto;
-    width: 100%;
-    padding: 10px 12px;
-    box-sizing: border-box;
-
-    color: #16a34a;
-    font-weight: 700;
-    text-align: center;
-    background: #14171c;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    z-index: 20;
+.page.active-page {
+  display: block;
 }
 
-/* Chat box fills remaining space */
+/* Chat box pops up cleanly when Chat room button is tapped */
 #contestPage #tma-chat-box {
-    flex: 1 1 auto;
-    min-height: 0;
-    width: calc(100% - 12px);
-    margin: 6px;
-    border-radius: 14px;
+  display: none;
+  flex-direction: column;
+  position: fixed;
+  left: 8px;
+  right: 8px;
+  bottom: 72px; /* Keeps space above bottom nav bar; adjust if your nav is taller/shorter */
+  height: 70dvh;
+  max-height: 620px;
+  min-height: 380px;
+  z-index: 999;
 
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-
-    background: #14171c;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    color: #ffffff;
-    box-sizing: border-box;
+  border-radius: 14px;
+  background: #14171c;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  overflow: hidden;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+  box-sizing: border-box;
 }
 
-/* ONLY this box scrolls */
+#contestPage #tma-chat-box.open {
+  display: flex;
+}
+
+#contestPage #tma-chat-header {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: #1a1f27;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  color: #16a34a;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+#contestPage #tma-close-chat {
+  background: transparent;
+  border: none;
+  color: #9ca3af;
+  font-size: 18px;
+  cursor: pointer;
+  padding: 2px 6px;
+}
+
 #contestPage #tma-messages {
-    flex: 1 1 auto;
-    min-height: 0;
-    overflow-y: auto;
-    -webkit-overflow-scrolling: touch;
-    overscroll-behavior: contain;
-
-    padding: 12px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    background: #0d0f12;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: #0d0f12;
 }
 
-/* Reply preview above form */
 #contestPage #tma-reply-preview {
-    display: none;
-    flex: 0 0 auto;
-    padding: 9px 12px;
-
-    background: #1f242d;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
-    font-size: 12px;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
+  display: none;
+  flex: 0 0 auto;
+  padding: 8px 12px;
+  background: #1f242d;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 12px;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
 }
 
-/* Fixed form at the bottom */
 #contestPage #tma-chat-form {
-    flex: 0 0 auto;
-    width: 100%;
-    min-height: 82px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-
-    padding: 12px 14px calc(12px + env(safe-area-inset-bottom, 0px));
-    box-sizing: border-box;
-
-    background: #14171c;
-    border-top: 1px solid rgba(255, 255, 255, 0.12);
-    z-index: 20;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: #14171c;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  box-sizing: border-box;
 }
 
 #contestPage #tma-msg-input {
-    flex: 1;
-    min-width: 0;
-    height: 54px;
-    padding: 0 18px;
-    border-radius: 28px;
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    outline: none;
-    background: #0d0f12;
-    color: #ffffff;
-    font-size: 16px;
-    box-sizing: border-box;
+  flex: 1;
+  min-width: 0;
+  height: 46px;
+  padding: 0 16px;
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  outline: none;
+  background: #0d0f12;
+  color: #ffffff;
+  font-size: 15px;
+  box-sizing: border-box;
 }
 
 #contestPage #tma-send-btn {
-    height: 54px;
-    min-width: 100px;
-    padding: 0 24px;
-    border-radius: 28px;
-    border: none;
-    background: #15803d;
-    color: #ffffff;
-    font-size: 16px;
-    font-weight: 800;
-    cursor: pointer;
-    flex-shrink: 0;
+  height: 46px;
+  padding: 0 20px;
+  border-radius: 24px;
+  border: none;
+  background: #15803d;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.nav-item.active {
+  color: #16a34a;
 }
 
 </style>
@@ -2389,8 +2390,8 @@ $
 </button>
 
 <button type="button" onclick="openChatRoom(this)" class="nav-item">
-    <div class="nav-icon">💬</div>
-    <span>Chat room</span>
+  <div class="nav-icon">💬</div>
+  <span>Chat room</span>
 </button>
 
 </div>
@@ -4106,11 +4107,12 @@ style="background:#3b3b3b;color:#9ca3af;cursor:not-allowed;">
 </div>
 
 <div id="contestPage" class="page">
-  <div id="tma-chat-header" class="total-date-label">
-    CHAT ROOM
-  </div>
-
   <div id="tma-chat-box">
+    <div id="tma-chat-header">
+      <span>CHAT ROOM MATE</span>
+      <button type="button" id="tma-close-chat" aria-label="Close chat">✕</button>
+    </div>
+
     <div id="tma-messages">
       <div class="tma-status-note">Connecting to live chat...</div>
     </div>
@@ -4121,7 +4123,7 @@ style="background:#3b3b3b;color:#9ca3af;cursor:not-allowed;">
     </div>
 
     <form id="tma-chat-form">
-      <input type="text" id="tma-msg-input" placeholder="Message community..." autocomplete="off" maxlength="300" />
+      <input type="text" id="tma-msg-input" placeholder="Type a message or code..." autocomplete="off" maxlength="300" />
       <button type="submit" id="tma-send-btn">Send</button>
     </form>
   </div>
@@ -6708,6 +6710,49 @@ function openChatRoom(button) {
         }
     }, 200);
 }
+</script>
+
+<script>
+window.openChatRoom = function (btnEl) {
+  const contestPage = document.getElementById("contestPage");
+  const chatBox = document.getElementById("tma-chat-box");
+  const msgInput = document.getElementById("tma-msg-input");
+  const messagesEl = document.getElementById("tma-messages");
+
+  // Show contest page if your app uses .page / .active-page
+  document.querySelectorAll(".page").forEach((p) => p.classList.remove("active-page"));
+  if (contestPage) {
+    contestPage.classList.add("active-page");
+    contestPage.style.display = "block";
+  }
+
+  // Highlight clicked nav item
+  document.querySelectorAll(".nav-item").forEach((item) => item.classList.remove("active"));
+  if (btnEl) btnEl.classList.add("active");
+
+  // Bring out the chat box
+  if (chatBox) {
+    chatBox.classList.add("open");
+  }
+
+  if (messagesEl) {
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+  }
+
+  if (msgInput) {
+    setTimeout(() => msgInput.focus(), 100);
+  }
+};
+
+document.addEventListener("DOMContentLoaded", () => {
+  const closeBtn = document.getElementById("tma-close-chat");
+  const chatBox = document.getElementById("tma-chat-box");
+  if (closeBtn && chatBox) {
+    closeBtn.addEventListener("click", () => {
+      chatBox.classList.remove("open");
+    });
+  }
+});
 </script>
 
 </body>
