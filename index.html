@@ -2270,57 +2270,46 @@ font-weight:600;
     gap: 8px;
 }
 
-/* CHAT INPUT STAYS AT THE BOTTOM */
-#contestPage #tma-chat-form {
-    position: relative !important;
-    bottom: auto !important;
-    z-index: 20;
-
+#tma-chat-form {
+    position: sticky !important;
+    bottom: 0 !important;
+    z-index: 100;
     flex: 0 0 auto;
     width: 100%;
-    min-height: 82px;
-
+    min-height: 85px;
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 12px;
-
     padding: 14px 16px;
     box-sizing: border-box;
-
-    background: #14171c;
-    border-top: 1px solid rgba(255,255,255,.12);
+    background: #171f2a;
+    border-top: 1px solid #354252;
 }
 
-/* MESSAGE INPUT */
-#contestPage #tma-msg-input {
+/* BIG MESSAGE INPUT */
+#tma-msg-input {
     flex: 1;
     min-width: 0;
-    height: 54px;
-
-    padding: 0 18px;
-    border-radius: 28px;
-    border: 1px solid rgba(255,255,255,.16);
-
-    outline: none;
-    background: #0d0f12;
+    height: 58px;
+    padding: 0 20px;
+    border-radius: 30px;
+    border: 1px solid #354252;
+    background: #0d141d;
     color: #ffffff;
     font-size: 16px;
-    box-sizing: border-box;
+    outline: none;
 }
 
-/* SEND BUTTON */
-#contestPage #tma-send-btn {
-    height: 54px;
-    min-width: 100px;
-    padding: 0 24px;
-
-    border-radius: 28px;
+/* BIG SEND BUTTON */
+#tma-send-btn {
+    min-width: 105px;
+    height: 58px;
+    padding: 0 22px;
     border: none;
-
-    background: #15803d;
+    border-radius: 30px;
+    background: #168344;
     color: #ffffff;
-
     font-size: 16px;
     font-weight: 800;
     cursor: pointer;
@@ -2351,211 +2340,6 @@ font-weight:600;
     width: 100%;
     bottom: auto;
     z-index: 10;
-}
-
-/* MAIN CHAT CONTAINER */
-#tma-chat-box {
-    display: flex;
-    flex-direction: column;
-    width: calc(100% - 20px);
-    height: calc(100dvh - 160px);
-    min-height: 430px;
-    margin: 12px 10px;
-    overflow: hidden;
-    background: #10151d;
-    border: 1px solid #252e3a;
-    border-radius: 20px;
-    box-sizing: border-box;
-    box-shadow: 0 10px 35px rgba(0,0,0,.28);
-}
-
-/* CHAT HEADER */
-.tma-chat-heading {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 16px;
-    background: #171f2a;
-    border-bottom: 1px solid #293341;
-    flex-shrink: 0;
-}
-
-.tma-chat-heading-icon {
-    width: 43px;
-    height: 43px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 14px;
-    background: #193b2b;
-    font-size: 21px;
-}
-
-.tma-chat-heading-text {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    min-width: 0;
-}
-
-.tma-chat-heading-text strong {
-    color: #ffffff;
-    font-size: 15px;
-    font-weight: 800;
-}
-
-.tma-chat-heading-text span {
-    color: #929eac;
-    font-size: 11px;
-}
-
-.tma-chat-live {
-    margin-left: auto;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    color: #4ade80;
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: .7px;
-}
-
-.tma-chat-live span {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: #22c55e;
-    box-shadow: 0 0 8px rgba(34,197,94,.6);
-}
-
-/* SCROLLABLE MESSAGE AREA */
-#tma-messages {
-    flex: 1 1 auto;
-    min-height: 0;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    padding: 15px 12px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    background: #0d1219;
-    scrollbar-width: thin;
-    scrollbar-color: #354252 transparent;
-}
-
-/* CONNECTION STATUS */
-.tma-status-note {
-    align-self: center;
-    padding: 9px 15px;
-    margin: 10px auto;
-    border: 1px solid #293544;
-    border-radius: 20px;
-    background: #18212c;
-    color: #aab6c5;
-    font-size: 11px;
-}
-
-/* REPLY PREVIEW */
-#tma-reply-preview {
-    display: none;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    flex-shrink: 0;
-    padding: 11px 14px;
-    background: #1a2632;
-    border-top: 1px solid #304052;
-    color: #d6e0eb;
-    font-size: 12px;
-}
-
-#tma-cancel-reply {
-    width: 28px;
-    height: 28px;
-    border: none;
-    border-radius: 50%;
-    background: #303b49;
-    color: #ffffff;
-    cursor: pointer;
-}
-
-/* MESSAGE INPUT BAR */
-#tma-chat-form {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    flex: 0 0 auto;
-    padding: 13px;
-    background: #171f2a;
-    border-top: 1px solid #293341;
-    box-sizing: border-box;
-}
-
-/* INPUT FIELD */
-#tma-msg-input {
-    flex: 1;
-    min-width: 0;
-    height: 49px;
-    padding: 0 18px;
-    border: 1px solid #354252;
-    border-radius: 26px;
-    outline: none;
-    background: #0d141d;
-    color: #ffffff;
-    font-size: 14px;
-    box-sizing: border-box;
-    transition: border-color .2s, background .2s;
-}
-
-#tma-msg-input::placeholder {
-    color: #788696;
-}
-
-#tma-msg-input:focus {
-    border-color: #22a45a;
-    background: #111c25;
-}
-
-/* SEND BUTTON */
-#tma-send-btn {
-    width: 49px;
-    height: 49px;
-    flex-shrink: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: none;
-    border-radius: 50%;
-    background: #168344;
-    color: #ffffff;
-    font-size: 23px;
-    font-weight: 800;
-    cursor: pointer;
-    transition: background .2s, transform .2s;
-}
-
-#tma-send-btn:active {
-    transform: scale(.93);
-    background: #116b37;
-}
-
-/* MOBILE SIZING */
-@media (max-width: 480px) {
-    #tma-chat-box {
-        width: calc(100% - 16px);
-        margin: 8px;
-        height: calc(100dvh - 145px);
-        min-height: 380px;
-        border-radius: 17px;
-    }
-
-    .tma-chat-heading {
-        padding: 13px;
-    }
-
-    #tma-chat-form {
-        padding: 11px;
-    }
 }
 
 </style>
@@ -4332,41 +4116,20 @@ style="background:#3b3b3b;color:#9ca3af;cursor:not-allowed;">
   </div>
 
   <div id="tma-chat-box">
-
-    <div class="tma-chat-heading">
-        <div class="tma-chat-heading-icon">💬</div>
-        <div class="tma-chat-heading-text">
-            <strong>Community Chat</strong>
-            <span>Connect with other football fans</span>
-        </div>
-        <div class="tma-chat-live">
-            <span></span> LIVE
-        </div>
-    </div>
-
     <div id="tma-messages">
-        <div class="tma-status-note">Connecting to live chat...</div>
+      <div class="tma-status-note">Connecting to live chat...</div>
     </div>
 
     <div id="tma-reply-preview">
-        <span id="tma-reply-text"></span>
-        <button type="button" id="tma-cancel-reply" aria-label="Cancel reply">✕</button>
+      <span id="tma-reply-text"></span>
+      <button type="button" id="tma-cancel-reply" aria-label="Cancel reply">✕</button>
     </div>
 
     <form id="tma-chat-form">
-        <input
-            type="text"
-            id="tma-msg-input"
-            placeholder="Write a message..."
-            autocomplete="off"
-            maxlength="300"
-        />
-        <button type="submit" id="tma-send-btn" aria-label="Send message">
-            ➤
-        </button>
+      <input type="text" id="tma-msg-input" placeholder="Message community..." autocomplete="off" maxlength="300" />
+      <button type="submit" id="tma-send-btn">Send</button>
     </form>
-
-</div>
+  </div>
 
 </div>
 
