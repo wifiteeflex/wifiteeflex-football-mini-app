@@ -2217,35 +2217,20 @@ font-weight:600;
     50% { opacity: 0.5; }
 }
 
-/* Chat box container */
-#contestPage #tma-chat-box {
-    display: flex;
+/* Keep active contest page locked to screen height */
+#contestPage.page.active,
+#contestPage.page[style*="display: block"],
+#contestPage.page[style*="display: flex"] {
+    display: flex !important;
     flex-direction: column;
-
-    width: calc(100% - 12px);
-    height: calc(100dvh - 105px);
-    min-height: 460px;
-    max-height: calc(100dvh - 105px);
-
-    margin: 6px 6px 0;
-    border-radius: 14px;
-
-    background: #14171c;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    color: #ffffff;
-
+    height: 100dvh;
+    max-height: 100dvh;
     overflow: hidden;
-    position: relative;
-    flex-shrink: 0;
     box-sizing: border-box;
 }
 
-/* Sticky / pinned CHAT ROOM header at the top */
+/* Fixed header at the top */
 #contestPage #tma-chat-header.total-date-label {
-    position: sticky;
-    top: 0;
-    z-index: 20;
-
     flex: 0 0 auto;
     width: 100%;
     padding: 10px 12px;
@@ -2256,45 +2241,58 @@ font-weight:600;
     text-align: center;
     background: #14171c;
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    z-index: 20;
 }
 
-/* Scrollable messages area between header and form */
+/* Chat box fills remaining space */
+#contestPage #tma-chat-box {
+    flex: 1 1 auto;
+    min-height: 0;
+    width: calc(100% - 12px);
+    margin: 6px;
+    border-radius: 14px;
+
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+
+    background: #14171c;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    box-sizing: border-box;
+}
+
+/* ONLY this box scrolls */
 #contestPage #tma-messages {
     flex: 1 1 auto;
     min-height: 0;
     overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
     overscroll-behavior: contain;
 
     padding: 12px;
     display: flex;
     flex-direction: column;
     gap: 10px;
-
     background: #0d0f12;
 }
 
-/* Reply preview bar directly above the form */
+/* Reply preview above form */
 #contestPage #tma-reply-preview {
     display: none;
-    flex-shrink: 0;
-    z-index: 15;
+    flex: 0 0 auto;
     padding: 9px 12px;
 
     background: #1f242d;
     border-top: 1px solid rgba(255, 255, 255, 0.1);
-
     font-size: 12px;
     justify-content: space-between;
     align-items: center;
     gap: 8px;
 }
 
-/* Sticky / pinned chat form at the bottom */
+/* Fixed form at the bottom */
 #contestPage #tma-chat-form {
-    position: sticky;
-    bottom: 0;
-    z-index: 20;
-
     flex: 0 0 auto;
     width: 100%;
     min-height: 82px;
@@ -2309,17 +2307,16 @@ font-weight:600;
 
     background: #14171c;
     border-top: 1px solid rgba(255, 255, 255, 0.12);
+    z-index: 20;
 }
 
 #contestPage #tma-msg-input {
     flex: 1;
     min-width: 0;
     height: 54px;
-
     padding: 0 18px;
     border-radius: 28px;
     border: 1px solid rgba(255, 255, 255, 0.16);
-
     outline: none;
     background: #0d0f12;
     color: #ffffff;
@@ -2331,13 +2328,10 @@ font-weight:600;
     height: 54px;
     min-width: 100px;
     padding: 0 24px;
-
     border-radius: 28px;
     border: none;
-
     background: #15803d;
     color: #ffffff;
-
     font-size: 16px;
     font-weight: 800;
     cursor: pointer;
@@ -4112,12 +4106,11 @@ style="background:#3b3b3b;color:#9ca3af;cursor:not-allowed;">
 </div>
 
 <div id="contestPage" class="page">
+  <div id="tma-chat-header" class="total-date-label">
+    CHAT ROOM
+  </div>
 
-    <div id="tma-chat-box">
-    <div class="total-date-label" id="tma-chat-header">
-      CHAT ROOM
-    </div>
-
+  <div id="tma-chat-box">
     <div id="tma-messages">
       <div class="tma-status-note">Connecting to live chat...</div>
     </div>
@@ -4132,13 +4125,6 @@ style="background:#3b3b3b;color:#9ca3af;cursor:not-allowed;">
       <button type="submit" id="tma-send-btn">Send</button>
     </form>
   </div>
-
-</div>
-
-</div>
-
-</div>
-
 </div>
 
 <div id="earnPage" class="page">
