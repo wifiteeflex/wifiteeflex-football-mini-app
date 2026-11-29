@@ -2217,10 +2217,6 @@ font-weight:600;
     50% { opacity: 0.5; }
 }
 
-.page {
-    display: none;
-}
-
 /* CHAT BOX */
 #contestPage #tma-chat-box {
     display: flex;
@@ -2359,28 +2355,6 @@ font-weight:600;
 
 .page {
     display: none;
-}
-
-.page.active {
-    display: block;
-}
-
-/* PREVENT OTHER PAGES FROM FLASHING ON STARTUP */
-.page {
-    display: none !important;
-}
-
-.page.active {
-    display: block !important;
-}
-
-/* Keep the app hidden until the homepage is selected */
-html.app-starting body {
-    visibility: hidden;
-}
-
-html.app-ready body {
-    visibility: visible;
 }
 
 </style>
@@ -3598,7 +3572,7 @@ style="background:#3b3b3b;color:#9ca3af;cursor:not-allowed;">
 <div id="contestPage" class="page">
 
   <div class="total-date-label" style="color:#16a34a;font-weight:700;text-align:center;width:100%;">
-    CHAT ROOM MATE
+    CHAT ROOM
   </div>
 
   <div id="tma-chat-box">
@@ -3616,8 +3590,6 @@ style="background:#3b3b3b;color:#9ca3af;cursor:not-allowed;">
       <button type="submit" id="tma-send-btn">Send</button>
     </form>
   </div>
-
-</div>
 
 </div>
 
@@ -5079,6 +5051,31 @@ Official Lead Partner
 
 <script>
 
+function showPage(pageId, el){
+
+  document.querySelectorAll('.page').forEach(p=>{
+    p.style.display = 'none';
+  });
+
+  document.getElementById(pageId).style.display = 'block';
+
+  document.querySelectorAll('.nav-item').forEach(item=>{
+    item.classList.remove('active');
+  });
+
+  if(el){
+    el.classList.add('active');
+  }
+}
+
+window.onload = function(){
+  showPage('homePage');
+};
+
+</script>
+
+<script>
+
 let currentPage = "";
 
 function showPage(pageId, button){
@@ -5662,6 +5659,27 @@ setInterval(() => {
 </script>
 
 <script>
+document.addEventListener("DOMContentLoaded", function() {
+
+    const pages = document.querySelectorAll(".page");
+
+    // Show homepage first
+    pages.forEach(page => {
+        page.style.display = "none";
+        page.classList.remove("active");
+    });
+
+    const home = document.getElementById("homePage");
+
+    if (home) {
+        home.style.display = "block";
+        home.classList.add("active");
+    }
+
+});
+</script>
+
+<script>
 // ==================================
 // YOUR BOOKING CODE
 // CHANGE THIS CODE WHENEVER YOU WANT
@@ -6162,52 +6180,6 @@ function openChatRoom(button) {
         }
     }, 200);
 }
-</script>
-
-<script>
-
-function showPage(pageId, el){
-
-  document.querySelectorAll('.page').forEach(p=>{
-    p.style.display = 'none';
-  });
-
-  document.getElementById(pageId).style.display = 'block';
-
-  document.querySelectorAll('.nav-item').forEach(item=>{
-    item.classList.remove('active');
-  });
-
-  if(el){
-    el.classList.add('active');
-  }
-}
-
-window.onload = function(){
-  showPage('homePage');
-};
-
-</script>
-
-<script>
-document.addEventListener("DOMContentLoaded", function() {
-
-    const pages = document.querySelectorAll(".page");
-
-    // Show homepage first
-    pages.forEach(page => {
-        page.style.display = "none";
-        page.classList.remove("active");
-    });
-
-    const home = document.getElementById("homePage");
-
-    if (home) {
-        home.style.display = "block";
-        home.classList.add("active");
-    }
-
-});
 </script>
 
 <script>
