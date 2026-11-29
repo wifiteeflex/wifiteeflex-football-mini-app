@@ -3568,7 +3568,7 @@ style="background:#3b3b3b;color:#9ca3af;cursor:not-allowed;">
 <div id="contestPage" class="page">
 
   <div class="total-date-label" style="color:#16a34a;font-weight:700;text-align:center;width:100%;">
-    CHAT ROOM 2
+    CHAT ROOM 4
   </div>
 
   <div id="tma-chat-box">
@@ -6176,42 +6176,6 @@ function openChatRoom(button) {
         }
     }, 200);
 }
-</script>
-
-<script>
-(function () {
-    document.documentElement.classList.add('app-starting');
-
-    function openHomepage() {
-        const pages = document.querySelectorAll('.page');
-        const home = document.getElementById('homePage');
-
-        if (!home) {
-            requestAnimationFrame(openHomepage);
-            return;
-        }
-
-        // Hide every page first
-        pages.forEach(page => {
-            page.classList.remove('active');
-            page.style.display = 'none';
-        });
-
-        // Show homepage only
-        home.classList.add('active');
-        home.style.display = 'block';
-
-        // Reveal the app after homepage is selected
-        document.documentElement.classList.remove('app-starting');
-        document.documentElement.classList.add('app-ready');
-    }
-
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', openHomepage, { once: true });
-    } else {
-        openHomepage();
-    }
-})();
 </script>
 
 </body>
