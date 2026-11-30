@@ -2342,6 +2342,252 @@ font-weight:600;
     z-index: 10;
 }
 
+/* Sticky / Fixed Lucky Box at Top-Right of Contest Page */
+#contestPage #lucky-box-card {
+  position: fixed;
+  top: 10px;
+  right: 10px;
+  z-index: 950;
+
+  width: 215px;
+  max-width: calc(100vw - 20px);
+  max-height: calc(100dvh - 110px);
+  overflow-y: auto;
+
+  margin: 0;
+  padding: 10px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #171a21 0%, #101318 65%, #241315 100%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  box-sizing: border-box;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.65);
+}
+
+#contestPage .lb-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  margin-bottom: 6px;
+}
+
+#contestPage .lb-badge {
+  background: #b91c1c;
+  color: #ffffff;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  padding: 3px 6px;
+  border-radius: 4px;
+}
+
+#contestPage .lb-cycle-tag {
+  font-size: 9px;
+  color: #9ca3af;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+#contestPage .lb-main-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+#contestPage .lb-info {
+  flex: 1;
+  min-width: 0;
+}
+
+#contestPage .lb-title {
+  font-size: 14px;
+  font-weight: 800;
+  color: #f9fafb;
+  line-height: 1.15;
+}
+
+#contestPage .lb-subtitle {
+  margin-top: 3px;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #ef4444;
+}
+
+#contestPage .lb-subtitle.unlocked {
+  color: #22c55e;
+}
+
+#contestPage .lb-timer {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  margin-top: 6px;
+}
+
+#contestPage .lb-digit {
+  background: #262b34;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 5px;
+  padding: 4px 5px;
+  font-size: 12px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: #ffffff;
+}
+
+#contestPage .lb-colon {
+  font-size: 11px;
+  font-weight: 800;
+  color: #9ca3af;
+}
+
+#contestPage .lb-reveal-box {
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 5px 6px;
+  border-radius: 6px;
+  background: #0b0d10;
+  border: 1px dashed rgba(255, 255, 255, 0.18);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
+
+#contestPage .lb-reveal-box.unlocked {
+  border-style: solid;
+  border-color: #22c55e;
+  color: #4ade80;
+}
+
+#contestPage #lb-copy-btn {
+  background: #262b34;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 5px;
+  padding: 2px 6px;
+  font-size: 9px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#contestPage #lb-copy-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Compact Stopwatch on Right Side of Card */
+#contestPage .lb-stopwatch {
+  position: relative;
+  width: 44px;
+  height: 52px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+#contestPage .lb-sw-top {
+  width: 14px;
+  height: 5px;
+  border-radius: 3px 3px 0 0;
+  background: linear-gradient(90deg, #b45309, #fbbf24, #b45309);
+  margin-bottom: -1px;
+}
+
+#contestPage .lb-sw-dial {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 2.5px solid #eab308;
+  background: radial-gradient(circle at 35% 30%, #ef4444, #7f1d1d 75%);
+  box-shadow: 0 0 10px rgba(239, 68, 68, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#contestPage .lb-sw-hand {
+  position: absolute;
+  width: 2px;
+  height: 13px;
+  background: #fef08a;
+  bottom: 50%;
+  transform-origin: bottom center;
+  transform: rotate(38deg);
+  border-radius: 2px;
+}
+
+#contestPage .lb-sw-ribbon {
+  margin-top: -6px;
+  z-index: 2;
+  background: linear-gradient(90deg, #92400e, #f59e0b, #92400e);
+  color: #111827;
+  font-size: 7px;
+  font-weight: 900;
+  padding: 1px 4px;
+  border-radius: 3px;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+}
+
+#contestPage .lb-bottom-row {
+  margin-top: 8px;
+  padding-top: 7px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+#contestPage .lb-pills {
+  display: flex;
+  gap: 3px;
+}
+
+#contestPage .lb-pill {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #16a34a;
+  color: #ffffff;
+  font-size: 8px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#contestPage #lb-open-box-btn {
+  background: #16a34a;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+#contestPage #lb-open-box-btn:active {
+  transform: scale(0.98);
+}
+
+/* Only show the fixed Lucky Box when contestPage is visible */
+.page:not(.active-page) #lucky-box-card,
+.page[style*="display: none"] #lucky-box-card {
+  display: none;
+}
+
 </style>
 </head>
         
@@ -3559,6 +3805,52 @@ style="background:#3b3b3b;color:#9ca3af;cursor:not-allowed;">
 <div class="total-date-label" style="color:#16a34a;font-weight:700;text-align:center;width:100%;">
     CHAT ROOM
   </div>
+
+<div id="lucky-box-card">
+  <div class="lb-top-row">
+    <span class="lb-badge">LUCKY DROP</span>
+    <span class="lb-cycle-tag" id="lb-cycle-label">EVERY 30 MINS</span>
+  </div>
+
+  <div class="lb-main-row">
+    <div class="lb-info">
+      <div class="lb-title">LUCKY BOX</div>
+      <div class="lb-subtitle" id="lb-status-text">RECHARGE CARD LOCKED UNTIL TIMER ENDS</div>
+
+      <div class="lb-timer" aria-live="polite">
+        <span class="lb-digit" id="lb-hh">00</span>
+        <span class="lb-colon">:</span>
+        <span class="lb-digit" id="lb-mm">30</span>
+        <span class="lb-colon">:</span>
+        <span class="lb-digit" id="lb-ss">00</span>
+      </div>
+
+      <div id="lb-reveal-box" class="lb-reveal-box locked">
+        <span id="lb-card-code">•••• •••• •••• •••••</span>
+        <button type="button" id="lb-copy-btn" disabled>Copy</button>
+      </div>
+    </div>
+
+    <div class="lb-visual" aria-hidden="true">
+      <div class="lb-stopwatch">
+        <div class="lb-sw-top"></div>
+        <div class="lb-sw-dial">
+          <div class="lb-sw-hand"></div>
+        </div>
+        <div class="lb-sw-ribbon">LUCKY BOX</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lb-bottom-row">
+    <div class="lb-pills">
+      <span class="lb-pill">30m</span>
+      <span class="lb-pill">PIN</span>
+      <span class="lb-pill">FREE</span>
+    </div>
+    <button type="button" id="lb-open-box-btn">Open Box</button>
+  </div>
+</div>
 
   <div id="tma-chat-box">
     <div id="tma-messages">
@@ -6165,6 +6457,129 @@ function openChatRoom(button) {
         }
     }, 200);
 }
+</script>
+
+<script>
+  // ==========================================================
+  // ADD OR CHANGE YOUR RECHARGE CARD NUMBERS RIGHT HERE:
+  // Each 30-minute drop automatically moves to the next item
+  // ==========================================================
+  const LUCKY_BOX_CARDS = [
+    { network: "MTN", code: "1111222233334444" },
+    { network: "Airtel", code: "5555666677778888" },
+    { network: "Glo", code: "9999000011112222" },
+    { network: "9mobile", code: "3333444455556666" }
+  ];
+
+  const CYCLE_MS = 30 * 60 * 1000; // 30 minutes (never resets when app closes)
+
+  const hhEl = document.getElementById("lb-hh");
+  const mmEl = document.getElementById("lb-mm");
+  const ssEl = document.getElementById("lb-ss");
+  const statusEl = document.getElementById("lb-status-text");
+  const cycleLabelEl = document.getElementById("lb-cycle-label");
+  const revealBoxEl = document.getElementById("lb-reveal-box");
+  const codeEl = document.getElementById("lb-card-code");
+  const copyBtn = document.getElementById("lb-copy-btn");
+  const openBoxBtn = document.getElementById("lb-open-box-btn");
+
+  let openedCycle = Number(localStorage.getItem("lucky_box_opened_cycle") || "-1");
+
+  function pad2(n) {
+    return String(Math.max(0, Math.floor(n))).padStart(2, "0");
+  }
+
+  function getCardForCycle(cycleIndex) {
+    if (!Array.isArray(LUCKY_BOX_CARDS) || LUCKY_BOX_CARDS.length === 0) {
+      return { network: "Card", code: "NO CARD ADDED" };
+    }
+    const idx = Math.abs(cycleIndex) % LUCKY_BOX_CARDS.length;
+    return LUCKY_BOX_CARDS[idx];
+  }
+
+  function renderLuckyBox() {
+    const now = Date.now();
+    const currentCycle = Math.floor(now / CYCLE_MS);
+    const remainingMs = CYCLE_MS - (now % CYCLE_MS);
+
+    const totalSeconds = Math.ceil(remainingMs / 1000);
+    const hours = Math.floor(totalSeconds / 3600);
+    const minutes = Math.floor((totalSeconds % 3600) / 60);
+    const seconds = totalSeconds % 60;
+
+    hhEl.textContent = pad2(hours);
+    mmEl.textContent = pad2(minutes);
+    ssEl.textContent = pad2(seconds);
+
+    const card = getCardForCycle(currentCycle);
+    cycleLabelEl.textContent = `${card.network.toUpperCase()} · 30M DROP`;
+
+    // Unlocks during the final 10 seconds at the end of the 30-min cycle once "Open Box" is tapped
+    const readyToOpen = remainingMs <= 10000;
+    const alreadyOpenedThisCycle = openedCycle === currentCycle;
+
+    if (readyToOpen && alreadyOpenedThisCycle) {
+      statusEl.textContent = `${card.network.toUpperCase()} PIN REVEALED!`;
+      statusEl.classList.add("unlocked");
+      revealBoxEl.classList.remove("locked");
+      revealBoxEl.classList.add("unlocked");
+      codeEl.textContent = card.code;
+      copyBtn.disabled = false;
+      openBoxBtn.textContent = "Opened";
+    } else if (readyToOpen) {
+      statusEl.textContent = "TIME IS UP — TAP OPEN BOX!";
+      statusEl.classList.add("unlocked");
+      revealBoxEl.classList.remove("unlocked");
+      revealBoxEl.classList.add("locked");
+      codeEl.textContent = "•••• •••• •••• •••••";
+      copyBtn.disabled = true;
+      openBoxBtn.textContent = "Open Box";
+    } else {
+      statusEl.textContent = "RECHARGE CARD LOCKED UNTIL TIMER ENDS";
+      statusEl.classList.remove("unlocked");
+      revealBoxEl.classList.remove("unlocked");
+      revealBoxEl.classList.add("locked");
+      codeEl.textContent = "•••• •••• •••• •••••";
+      copyBtn.disabled = true;
+      openBoxBtn.textContent = "Open Box";
+    }
+  }
+
+  openBoxBtn.addEventListener("click", () => {
+    const now = Date.now();
+    const currentCycle = Math.floor(now / CYCLE_MS);
+    const remainingMs = CYCLE_MS - (now % CYCLE_MS);
+
+    if (remainingMs > 10000) {
+      const minsLeft = Math.ceil(remainingMs / 60000);
+      alert(`Lucky Box is locked! Wait for the 30-minute timer to finish (~${minsLeft} min left).`);
+      return;
+    }
+
+    openedCycle = currentCycle;
+    localStorage.setItem("lucky_box_opened_cycle", String(currentCycle));
+    renderLuckyBox();
+  });
+
+  copyBtn.addEventListener("click", async () => {
+    const now = Date.now();
+    const currentCycle = Math.floor(now / CYCLE_MS);
+    const card = getCardForCycle(currentCycle);
+    if (openedCycle !== currentCycle || !card.code) return;
+
+    try {
+      await navigator.clipboard.writeText(card.code);
+      copyBtn.textContent = "Copied!";
+      setTimeout(() => {
+        copyBtn.textContent = "Copy";
+      }, 1800);
+    } catch (_) {
+      alert("Recharge PIN: " + card.code);
+    }
+  });
+
+  renderLuckyBox();
+  setInterval(renderLuckyBox, 1000);
 </script>
 
 </body>
