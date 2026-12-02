@@ -2652,8 +2652,8 @@ style="background:#16a34a;color:#ffffff;cursor:pointer;">
 </button>
 
 <button class="watch" disabled
-style="background:#3b3b3b;color:#9ca3af;cursor:not-allowed;">
-🔞BET ON 1XBET
+style="background:#3b3b3b;color:#ffffff;cursor:default;">
+👁<span id="watch-activity">1.2k</span> ACTIVITY
 </button>
 
 </div>
@@ -6278,6 +6278,39 @@ function openChatRoom(button) {
         }
     }, 200);
 }
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    function animateCount(id, min, max, start, duration) {
+        const element = document.getElementById(id);
+        if (!element) return;
+
+        let current = start;
+        let target = Math.floor(Math.random() * (max - min + 1)) + min;
+
+        function update() {
+            current += (target - current) * 0.08;
+
+            if (Math.abs(target - current) < 1) {
+                current = target;
+                target = Math.floor(Math.random() * (max - min + 1)) + min;
+            }
+
+            element.textContent = Math.round(current).toLocaleString();
+        }
+
+        setInterval(update, duration);
+    }
+
+    // Live chat: fluctuates between 2 and 98
+    animateCount("chat-activity", 2, 98, 12, 250);
+
+    // Watching activity: fluctuates between 200 and 757
+    animateCount("watch-activity", 200, 757, 1200, 300);
+
+});
 </script>
 
 </body>
