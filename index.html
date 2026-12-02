@@ -15,6 +15,9 @@
 data-zone="10317085"
 data-sdk="show_10317085"></script>
 
+<!-- ADSGRAM SDK -->
+<script src="https://sad.adsgram.ai/js/sad.min.js"></script>
+
 <style>
 
 *{
@@ -4067,6 +4070,7 @@ Smart football analysis powered by Grok
 
 </div>
 
+
 <div class="simple-card">
 
     <h2>🏆 Daily 2 odds</h2>
@@ -6051,9 +6055,10 @@ function saveDailyData() {
 
 // ==================================
 // MAIN BUTTON
+// ADSGRAM REWARDED VIDEO
 // ==================================
 
-function handleDailyBooking() {
+async function handleDailyBooking() {
 
     const now = Date.now();
 
@@ -6071,7 +6076,9 @@ function handleDailyBooking() {
         }
     }
 
-    if (typeof window.show_10317085 !== "function") {
+    if (!window.Adsgram ||
+        typeof window.Adsgram.init !== "function") {
+
         alert("Advertisement is loading. Please try again.");
         return;
     }
@@ -6080,8 +6087,16 @@ function handleDailyBooking() {
 
     text.textContent = "LOADING AD...";
 
-    Promise.resolve(window.show_10317085())
-        .then(() => {
+    try {
+
+        const adsgramController = window.Adsgram.init({
+            blockId: "63163"
+        });
+
+        const result = await adsgramController.show();
+
+        // Only reward users after completing the ad
+        if (result.done) {
 
             const claimTime = Date.now();
 
@@ -6094,11 +6109,21 @@ function handleDailyBooking() {
             saveDailyData();
             updateDailyReward();
 
-        })
-        .catch(() => {
-            text.textContent = "GET BOOKING CODE";
+        } else {
+
+            text.textContent = "GET CODE";
+
             alert("Please complete the advertisement to unlock your code.");
-        });
+        }
+
+    } catch (error) {
+
+        text.textContent = "GET BOOKING CODE";
+
+        alert("Advertisement unavailable. Please try again later.");
+
+        console.log("AdsGram error:", error);
+    }
 }
 
 // ==================================
@@ -6190,6 +6215,7 @@ function updateDailyReward() {
 document.addEventListener("DOMContentLoaded", updateDailyReward);
 
 setInterval(updateDailyReward, 1000);
+
 </script>
 
 <script>
