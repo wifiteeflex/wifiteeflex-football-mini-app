@@ -6292,50 +6292,39 @@ function openChatRoom(button) {
 
 <script>
 document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll(".chat-activity").forEach(function (el) {
+        const key = "chat-count-" + el.dataset.card;
+        const min = Number(el.dataset.min) || 6;
+        const max = Number(el.dataset.max) || 98;
+        const speed = Number(el.dataset.speed) || 2000;
+        const pause = Number(el.dataset.pause) || 4000;
 
-    function slowCount(id, min, max, start, pauseTime) {
-        const el = document.getElementById(id);
-        if (!el) return;
+        let current = Number(localStorage.getItem(key));
 
-        let current = start;
-        let target = start;
-
-        function chooseTarget() {
-            target = Math.floor(Math.random() * (max - min + 1)) + min;
-            moveGradually();
+        if (!Number.isFinite(current) || current < min || current > max) {
+            current = min;
         }
 
-        function moveGradually() {
-            const difference = target - current;
+        el.textContent = current;
 
-            if (Math.abs(difference) <= 1) {
-                current = target;
-                el.textContent = Math.round(current).toLocaleString();
-
-                // Pause before moving again
-                setTimeout(chooseTarget, pauseTime);
+        function increase() {
+            if (current >= max) {
+                current = min;
+                localStorage.setItem(key, current);
+                el.textContent = current;
+                setTimeout(increase, pause);
                 return;
             }
 
-            // Move only a small amount each step
-            current += Math.sign(difference) * Math.max(1, Math.ceil(Math.abs(difference) * 0.015));
+            current++;
+            el.textContent = current;
+            localStorage.setItem(key, current);
 
-            el.textContent = Math.round(current).toLocaleString();
-
-            // Slower movement
-            setTimeout(moveGradually, 350);
+            setTimeout(increase, speed);
         }
 
-        el.textContent = start.toLocaleString();
-        setTimeout(chooseTarget, pauseTime);
-    }
-
-    // Live chat activity: 2–98
-    slowCount("chat-activity", 2, 98, 12, 3000);
-
-    // Watching activity: 200–757
-    slowCount("watch-activity", 200, 757, 1200, 4000);
-
+        setTimeout(increase, Math.random() * 5000 + 1000);
+    });
 });
 </script>
 
