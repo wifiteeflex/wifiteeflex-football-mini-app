@@ -2642,11 +2642,10 @@ AWAY or BTTS (Yes)
 
 <div class="buttons">
 
-<button class="watch" type="button" disabled
-style="background:#3b3b3b;color:#ffffff;cursor:default;">
-💬 LIVE CHAT (<span class="chat-activity"
-data-card="match-1" data-min="6" data-max="98"
-data-speed="1800" data-pause="4000">6</span>)
+<button class="watch" type="button"
+onclick="showPage('contestPage', this)"
+style="background:#3b3b3b;color:#ffffff;cursor:pointer;">
+💬 LIVE CHAT <span id="chat-activity">(12)</span>
 </button>
 
 <button class="watch" onclick="unlockPrediction(this)"
@@ -2654,10 +2653,10 @@ style="background:#16a34a;color:#ffffff;cursor:pointer;">
 🔒 SEE PREDICTION
 </button>
 
-<button class="watch" type="button" disabled
-style="background:#3b3b3b;color:#ffffff;cursor:default;">
-👁 ACTIVITY (<span class="watch-activity"
-data-card="match-1" data-min="6" data-max="98">6</span>)
+<button class="watch" type="button"
+onclick="window.open('https://refpa-65760.com/L?tag=d_4362235m_1599c_&site=4362235&ad=1599', '_blank')"
+style="background:#3b3b3b;color:#ffffff;cursor:pointer;">
+🔞 BET ON 1XBET
 </button>
 
 </div>
@@ -6288,44 +6287,6 @@ function openChatRoom(button) {
         }
     }, 200);
 }
-</script>
-
-<script>
-document.addEventListener("DOMContentLoaded", function () {
-    document.querySelectorAll(".chat-activity").forEach(function (el) {
-        const key = "chat-count-" + el.dataset.card;
-        const min = Number(el.dataset.min) || 6;
-        const max = Number(el.dataset.max) || 98;
-        const speed = Number(el.dataset.speed) || 2000;
-        const pause = Number(el.dataset.pause) || 4000;
-
-        let current = Number(localStorage.getItem(key));
-
-        if (!Number.isFinite(current) || current < min || current > max) {
-            current = min;
-        }
-
-        el.textContent = current;
-
-        function increase() {
-            if (current >= max) {
-                current = min;
-                localStorage.setItem(key, current);
-                el.textContent = current;
-                setTimeout(increase, pause);
-                return;
-            }
-
-            current++;
-            el.textContent = current;
-            localStorage.setItem(key, current);
-
-            setTimeout(increase, speed);
-        }
-
-        setTimeout(increase, Math.random() * 5000 + 1000);
-    });
-});
 </script>
 
 </body>
