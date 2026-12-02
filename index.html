@@ -2342,6 +2342,66 @@ font-weight:600;
     z-index: 10;
 }
 
+#earnPage {
+    background: #0b1220;
+    min-height: 100%;
+    color: #ffffff;
+}
+
+.earn-header {
+    padding: 15px;
+    background: #111827;
+    border-bottom: 1px solid #263244;
+}
+
+.earn-header button {
+    background: #3b3b3b;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 16px;
+    cursor: pointer;
+}
+
+.earn-header h2 {
+    margin: 15px 0 4px;
+}
+
+.earn-header span {
+    color: #9ca3af;
+    font-size: 13px;
+}
+
+.xbet-container {
+    width: 100%;
+    height: 75vh;
+    min-height: 500px;
+    background: #ffffff;
+}
+
+.xbet-container iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+}
+
+.xbet-fallback {
+    padding: 15px;
+    text-align: center;
+    color: #9ca3af;
+}
+
+.xbet-fallback a {
+    display: inline-block;
+    padding: 12px 25px;
+    background: #3b3b3b;
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
 </style>
 </head>
         
@@ -2645,7 +2705,7 @@ AWAY or BTTS (Yes)
 <button class="watch" type="button"
 onclick="showPage('contestPage', this)"
 style="background:#3b3b3b;color:#ffffff;cursor:pointer;">
-💬 LIVE CHAT <span id="chat-activity">(12)</span>
+💬 LIVE CHAT
 </button>
 
 <button class="watch" onclick="unlockPrediction(this)"
@@ -2654,7 +2714,7 @@ style="background:#16a34a;color:#ffffff;cursor:pointer;">
 </button>
 
 <button class="watch" type="button"
-onclick="window.open('https://refpa-65760.com/L?tag=d_4362235m_1599c_&site=4362235&ad=1599', '_blank')"
+onclick="showPage('earnPage', this)"
 style="background:#3b3b3b;color:#ffffff;cursor:pointer;">
 🔞 BET ON 1XBET
 </button>
@@ -2755,11 +2815,10 @@ HOME WIN or GG (YES)
 
 <div class="buttons">
 
-<button class="watch" type="button" disabled
-style="background:#3b3b3b;color:#ffffff;cursor:default;">
-💬 LIVE CHAT (<span class="chat-activity"
-data-card="match-2" data-min="6" data-max="125"
-data-speed="2500" data-pause="5000">6</span>)
+<button class="watch" type="button"
+onclick="showPage('contestPage', this)"
+style="background:#3b3b3b;color:#ffffff;cursor:pointer;">
+💬 LIVE CHAT
 </button>
 
 <button class="watch" onclick="unlockPrediction(this)"
@@ -2767,10 +2826,10 @@ style="background:#16a34a;color:#ffffff;cursor:pointer;">
 🔒 SEE PREDICTION
 </button>
 
-<button class="watch" type="button" disabled
-style="background:#3b3b3b;color:#ffffff;cursor:default;">
-👁 ACTIVITY (<span class="watch-activity"
-data-card="match-2" data-min="6" data-max="49">6</span>)
+<button class="watch" type="button"
+onclick="window.open('https://refpa-65760.com/L?tag=d_4362235m_1599c_&site=4362235&ad=1599', '_blank')"
+style="background:#3b3b3b;color:#ffffff;cursor:pointer;">
+🔞 BET ON 1XBET
 </button>
 
 </div>
@@ -2869,11 +2928,10 @@ OVER 1.5 GOALS (early goals)
 
 <div class="buttons">
 
-<button class="watch" type="button" disabled
-style="background:#3b3b3b;color:#ffffff;cursor:default;">
-💬 LIVE CHAT (<span class="chat-activity"
-data-card="match-2" data-min="6" data-max="89"
-data-speed="2500" data-pause="5000">6</span>)
+<button class="watch" type="button"
+onclick="showPage('contestPage', this)"
+style="background:#3b3b3b;color:#ffffff;cursor:pointer;">
+💬 LIVE CHAT
 </button>
 
 <button class="watch" onclick="unlockPrediction(this)"
@@ -2881,10 +2939,10 @@ style="background:#16a34a;color:#ffffff;cursor:pointer;">
 🔒 SEE PREDICTION
 </button>
 
-<button class="watch" type="button" disabled
-style="background:#3b3b3b;color:#ffffff;cursor:default;">
-👁 ACTIVITY (<span class="watch-activity"
-data-card="match-3" data-min="6" data-max="73">6</span>)
+<button class="watch" type="button"
+onclick="window.open('https://refpa-65760.com/L?tag=d_4362235m_1599c_&site=4362235&ad=1599', '_blank')"
+style="background:#3b3b3b;color:#ffffff;cursor:pointer;">
+🔞 BET ON 1XBET
 </button>
 
 </div>
@@ -3708,83 +3766,33 @@ style="background:#3b3b3b;color:#9ca3af;cursor:not-allowed;">
 
 <div id="earnPage" class="page">
 
-<div class="vote-balance">
-  <div class="balance-info">
-    
-    <span class="label">Your daily reward</span>
-
-    <h2 class="usd">
-      $<span id="usdBalance">3.65</span>
-    </h2>
-
-    <p class="naira">
-      ≈ ₦<span id="nairaBalance">5,000.95</span>
-    </p>
-
-    <!-- PROFIT TODAY -->
-    <div class="profit">
-      💰 COMING SOON: <span id="Coming soon">+0.00</span>
+    <div class="earn-header">
+        <button type="button" onclick="showPage('homePage')">
+            ← Back
+        </button>
+        <h2>1XBET</h2>
+        <span>Sports Betting</span>
     </div>
 
-  </div>
-
-  <div class="coin-icon">🪙</div>
-</div>
-
-<div class="vote-widget">
-
-  <div class="vote-header">
-    <div>
-      <h3>🔥$150 NEXT HOT VOTE</h3>
-      <p>Get correctly and withdraw rewards</p>
+    <div class="xbet-container">
+        <iframe
+            id="xbet-frame"
+            src="https://1xbet.ng/en?tag=d_757773m_97c_brand&gad_source=1&gad_campaignid=22421226206&gbraid=0AAAAA9ryjfjKClWv97mwMBe1IKwcELGKP&gclid=Cj0KCQiA_bnYBhDcARIsANd3ZIo9NTkjQv3OSMmMcHJaI92UlR1TjKsR6cgxr_DWmkIUelwIewBRhQ4aAlxHEALw_wcB"
+            title="1XBET"
+            allow="fullscreen"
+            loading="lazy">
+        </iframe>
     </div>
 
-    <span class="vote-badge">🔥 HOT</span>
-  </div>
-
-<div class="vote-info">
-  <span class="vote-date">📅 05/12 15:30</span>
-</div>
-
-  <div class="vote-match">
-
-    <div class="vote-team">
-      <img src="https://s.sporty.net/common/main/res/ec6e985bf4559f858e4720670a935179.png">
-      <p>Bayer Leverkusen</p>
+    <div class="xbet-fallback">
+        <p>If 1XBET does not load inside the app, open it directly:</p>
+        <a
+            href="https://1xbet.ng/en?tag=d_757773m_97c_brand&gad_source=1&gad_campaignid=22421226206&gbraid=0AAAAA9ryjfjKClWv97mwMBe1IKwcELGKP&gclid=Cj0KCQiA_bnYBhDcARIsANd3ZIo9NTkjQv3OSMmMcHJaI92UlR1TjKsR6cgxr_DWmkIUelwIewBRhQ4aAlxHEALw_wcB"
+            target="_blank"
+            rel="noopener noreferrer">
+            OPEN 1XBET
+        </a>
     </div>
-
-    <div class="vote-vs" style="font-weight: 900; font-size: 32px;">VS</div>
-
-    <div class="vote-team">
-      <img src="https://s.sporty.net/common/main/res/b71482922c99b33ccd36f1fe901e954e.png">
-      <p>Borussia M´gladbach</p>
-    </div>
-
-  </div>
-
-  <div class="vote-odds">
-    Odds <b>1.35</b>
-  </div>
-
-<div class="vote-question">
-Who will win?
-</div>
-
-<div class="vote-options">
-
-<button onclick="castVote('Bayer Leverkusen')">
-Bayer Leverkusen
-</button>
-
-
-<button onclick="castVote('Draw')">
-Draw
-</button>
-
-
-<button onclick="castVote('Borussia M´gladbach')">
-Borussia M´gladbach
-</button>
 
 </div>
 
