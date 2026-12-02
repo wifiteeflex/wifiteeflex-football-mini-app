@@ -2561,7 +2561,8 @@ POWERED BY GROK ENGINE
 <div class="upcoming-badge">UPCOMING</div>
 </div>
 
-<div class="hot">DFB Poka</div>
+
+<div class="hot rotating-laliga">Spain LaLiga</div>
 
 </div>
 
@@ -2570,26 +2571,26 @@ POWERED BY GROK ENGINE
 <div class="team">
 
 <div class="team-logo">
-<img loading="lazy" src="https://s.sporty.net/common/main/res/c09dea833e599ae1024e0ec741d6c5d3.png">
+<img loading="lazy" src="https://s.sporty.net/common/main/res/3175f1a20ec5adb7a2ffe7aeff7a1ec8.png">
 </div>
 
 <div class="team-name">
-Stuttgart
+Real Sociedad
 </div>
 
 </div>
 
 <div class="center">
 
-<div class="minute" data-kickoff="2026-12-01T18:01:00+01:00">
-    Today 18:01
+<div class="minute" data-kickoff="2026-12-02T19:01:00+01:00">
+    Today 19:01
 </div>
 
 <div class="vs">VS</div>
 
 <div class="odds-box">
 <span>Odds</span>
-<strong>1.62</strong>
+<strong>1.48</strong>
 </div>
 
 </div>
@@ -2597,11 +2598,11 @@ Stuttgart
 <div class="team">
 
 <div class="team-logo">
-<img loading="lazy" src="https://s.sporty.net/common/main/res/e6f9dd73cde7910924e1cc259d0ba07d.png">
+<img loading="lazy" src="https://s.sporty.net/common/main/res/88728b19366494df193943c95d1c88d5.png">
 </div>
 
 <div class="team-name">
-Dynamo Dresden
+Real Madrid
 </div>
 
 </div>
@@ -2636,7 +2637,7 @@ Dynamo Dresden
 </div>
 
 <div class="prediction">
-HOME WIN (either half)
+AWAY or BTTS (Yes)
 </div>
 
 <div class="buttons">
@@ -6283,32 +6284,48 @@ function openChatRoom(button) {
 <script>
 document.addEventListener("DOMContentLoaded", function () {
 
-    function animateCount(id, min, max, start, duration) {
-        const element = document.getElementById(id);
-        if (!element) return;
+    function slowCount(id, min, max, start, pauseTime) {
+        const el = document.getElementById(id);
+        if (!el) return;
 
         let current = start;
-        let target = Math.floor(Math.random() * (max - min + 1)) + min;
+        let target = start;
 
-        function update() {
-            current += (target - current) * 0.08;
-
-            if (Math.abs(target - current) < 1) {
-                current = target;
-                target = Math.floor(Math.random() * (max - min + 1)) + min;
-            }
-
-            element.textContent = Math.round(current).toLocaleString();
+        function chooseTarget() {
+            target = Math.floor(Math.random() * (max - min + 1)) + min;
+            moveGradually();
         }
 
-        setInterval(update, duration);
+        function moveGradually() {
+            const difference = target - current;
+
+            if (Math.abs(difference) <= 1) {
+                current = target;
+                el.textContent = Math.round(current).toLocaleString();
+
+                // Pause before moving again
+                setTimeout(chooseTarget, pauseTime);
+                return;
+            }
+
+            // Move only a small amount each step
+            current += Math.sign(difference) * Math.max(1, Math.ceil(Math.abs(difference) * 0.015));
+
+            el.textContent = Math.round(current).toLocaleString();
+
+            // Slower movement
+            setTimeout(moveGradually, 350);
+        }
+
+        el.textContent = start.toLocaleString();
+        setTimeout(chooseTarget, pauseTime);
     }
 
-    // Live chat: fluctuates between 2 and 98
-    animateCount("chat-activity", 2, 98, 12, 250);
+    // Live chat activity: 2–98
+    slowCount("chat-activity", 2, 98, 12, 3000);
 
-    // Watching activity: fluctuates between 200 and 757
-    animateCount("watch-activity", 200, 757, 1200, 300);
+    // Watching activity: 200–757
+    slowCount("watch-activity", 200, 757, 1200, 4000);
 
 });
 </script>
