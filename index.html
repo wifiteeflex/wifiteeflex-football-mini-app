@@ -2217,196 +2217,183 @@ font-weight:600;
     50% { opacity: 0.5; }
 }
 
-#tma-chat-sticky-wrap {
-  position: sticky;
-  top: 6px;
-  z-index: 10; /* Low enough that top/bottom nav buttons always stay clickable above it */
-  width: 100%;
+/* CHAT ROOM */
+#tma-chat-sticky-wrap{
+position:sticky;
+top:6px;
+z-index:10;
+width:100%;
 }
 
-#tma-chat-box {
-  display: flex;
-  flex-direction: column;
-  height: calc(100vh - 165px);
-  min-height: 690px;
-  margin: 8px 10px 0 10px;
-  border-radius: 14px;
-  overflow: hidden;
-  background: #14171c;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  color: #ffffff;
+#tma-chat-box{
+display:flex;
+flex-direction:column;
+height:calc(100vh - 165px);
+min-height:690px;
+margin:8px 10px 0 10px;
+border-radius:14px;
+overflow:hidden;
+background:#14171c;
+border:1px solid rgba(255,255,255,0.08);
+color:#ffffff;
 }
 
-#tma-messages {
-  flex: 1;
-  overflow-y: auto;
-  padding: 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  background: #0d0f12;
+#tma-messages{
+flex:1;
+overflow-y:auto;
+padding:12px;
+display:flex;
+flex-direction:column;
+gap:10px;
+background:#0d0f12;
 }
 
-.tma-status-note {
-  text-align: center;
-  font-size: 12px;
-  color: #9ca3af;
-  margin: auto 0;
-  padding: 12px;
+.tma-status-note{
+text-align:center;
+font-size:12px;
+color:#9ca3af;
+margin:auto 0;
+padding:12px;
 }
 
-.tma-msg {
-  max-width: 84%;
-  padding: 8px 12px;
-  border-radius: 14px;
-  background: #1f242d;
-  align-self: flex-start;
-  word-wrap: break-word;
+.tma-msg{
+max-width:84%;
+padding:8px 12px;
+border-radius:14px;
+background:#1f242d;
+align-self:flex-start;
+word-wrap:break-word;
 }
 
-.tma-msg.mine {
-  background: #153622;
-  border: 1px solid rgba(22, 163, 74, 0.45);
-  align-self: flex-end;
+.tma-msg.mine{
+background:#153622;
+border:1px solid rgba(22,163,74,0.45);
+align-self:flex-end;
 }
 
-.tma-msg-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 4px;
+.tma-msg-header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:10px;
+margin-bottom:4px;
 }
 
-.tma-user-row {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  min-width: 0;
+.tma-user-row{
+display:flex;
+align-items:center;
+gap:5px;
+min-width:0;
 }
 
-/* Very small circle next to username (no Telegram photo) */
-.tma-avatar-circle {
-  width: 13px;
-  height: 13px;
-  border-radius: 50%;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 7.5px;
-  font-weight: 800;
-  color: #0d0f12;
-  flex-shrink: 0;
+.tma-avatar-circle{
+width:13px;
+height:13px;
+border-radius:50%;
+display:inline-flex;
+align-items:center;
+justify-content:center;
+font-size:7.5px;
+font-weight:800;
+color:#0d0f12;
+flex-shrink:0;
 }
 
-.tma-msg-author {
-  font-size: 12px;
-  font-weight: 700;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+.tma-msg-author{
+font-size:12px;
+font-weight:700;
+white-space:nowrap;
+overflow:hidden;
+text-overflow:ellipsis;
 }
 
-.tma-country-flag {
-  font-size: 12px;
-  line-height: 1;
-  flex-shrink: 0;
+.tma-country-flag{font-size:12px;line-height:1;flex-shrink:0;}
+
+.tma-header-right{
+display:flex;
+align-items:center;
+gap:6px;
+flex-shrink:0;
 }
 
-.tma-header-right {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-shrink: 0;
+.tma-msg-time{
+font-size:10px;
+color:#94a3b8;
+font-variant-numeric:tabular-nums;
 }
 
-.tma-msg-time {
-  font-size: 10px;
-  color: #94a3b8;
-  font-variant-numeric: tabular-nums;
+.tma-reply-btn{
+font-size:11px;
+background:none;
+border:none;
+color:#cbd5e1;
+opacity:0.85;
+cursor:pointer;
+padding:0;
 }
 
-.tma-reply-btn {
-  font-size: 11px;
-  background: none;
-  border: none;
-  color: #cbd5e1;
-  opacity: 0.85;
-  cursor: pointer;
-  padding: 0;
-  flex-shrink: 0;
+.tma-quoted-reply{
+font-size:11px;
+padding:4px 8px;
+margin-bottom:6px;
+border-left:3px solid #38bdf8;
+background:rgba(0,0,0,0.28);
+border-radius:4px;
 }
 
-.tma-quoted-reply {
-  font-size: 11px;
-  padding: 4px 8px;
-  margin-bottom: 6px;
-  border-left: 3px solid #38bdf8;
-  background: rgba(0, 0, 0, 0.28);
-  border-radius: 4px;
+.tma-msg-text{
+font-size:14px;
+line-height:1.35;
+color:#f8fafc;
 }
 
-.tma-msg-text {
-  font-size: 14px;
-  line-height: 1.35;
-  color: #f8fafc;
+#tma-reply-preview{
+display:none;
+padding:7px 12px;
+background:#1f242d;
+border-top:1px solid rgba(255,255,255,0.1);
+font-size:12px;
+justify-content:space-between;
+align-items:center;
+gap:8px;
 }
 
-#tma-reply-preview {
-  display: none;
-  padding: 7px 12px;
-  background: #1f242d;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  font-size: 12px;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
+#tma-cancel-reply{
+background:none;
+border:none;
+color:#ffffff;
+font-size:15px;
+cursor:pointer;
 }
 
-#tma-cancel-reply {
-  background: none;
-  border: none;
-  color: #ffffff;
-  font-size: 15px;
-  cursor: pointer;
+#tma-chat-form{
+display:flex;
+gap:8px;
+padding:8px 10px;
+background:#14171c;
+border-top:1px solid rgba(255,255,255,0.08);
 }
 
-#tma-chat-form {
-  display: flex;
-  gap: 8px;
-  padding: 8px 10px;
-  background: #14171c;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+#tma-msg-input{
+flex:1;
+padding:10px 14px;
+border-radius:20px;
+border:1px solid rgba(255,255,255,0.12);
+outline:none;
+background:#0d0f12;
+color:#ffffff;
+font-size:14px;
 }
 
-#tma-msg-input {
-  flex: 1;
-  padding: 10px 14px;
-  border-radius: 20px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  outline: none;
-  background: #0d0f12;
-  color: #ffffff;
-  font-size: 14px;
-}
-
-#tma-send-btn {
-  padding: 0 18px;
-  border-radius: 20px;
-  border: none;
-  background: #16a34a;
-  color: #ffffff;
-  font-weight: 700;
-  font-size: 14px;
-  cursor: pointer;
-}
-
-.nav-item,
-#nav-chat-btn {
-  position: relative;
-  z-index: 9999 !important;
-  pointer-events: auto !important;
-  cursor: pointer;
+#tma-send-btn{
+padding:0 18px;
+border-radius:20px;
+border:none;
+background:#16a34a;
+color:#ffffff;
+font-weight:700;
+font-size:14px;
+cursor:pointer;
 }
 
 </style>
@@ -5993,6 +5980,41 @@ function toggleToday5Player() {
       }
     });
   }
+</script>
+
+<script>
+/* ========== PAGE SWITCHING (ONE CLEAN VERSION) ========== */
+function showPage(pageId, btnEl) {
+  document.querySelectorAll('.page').forEach(function(p) {
+    p.classList.remove('active');
+    p.style.display = 'none';
+  });
+
+  var target = document.getElementById(pageId);
+  if (target) {
+    target.classList.add('active');
+    target.style.display = 'block';
+  }
+
+  document.querySelectorAll('.bottom-nav button').forEach(function(b) {
+    b.classList.remove('active');
+  });
+  if (btnEl) {
+    btnEl.classList.add('active');
+  }
+
+  window.scrollTo(0, 0);
+}
+
+function openChatRoom(btnEl) {
+  showPage('contestPage', btnEl);
+  var msgs = document.getElementById('tma-messages');
+  if (msgs) msgs.scrollTop = msgs.scrollHeight;
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  showPage('homePage', document.querySelector('.bottom-nav .nav-item'));
+});
 </script>
 
 </body>
