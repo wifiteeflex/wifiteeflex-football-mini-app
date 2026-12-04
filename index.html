@@ -3548,8 +3548,6 @@ Spain
 
 </div>
 
-</div>
-
 <div id="matchesPage" class="page">
 
 <div class="container">
@@ -5979,6 +5977,141 @@ setInterval(updateMatchClocks, 1000);
       "'": "&#39;"
     }[m]));
   }
+</script>
+
+<script>
+function toggleToday5Player() {
+
+    const player = document.getElementById("player-today-5");
+    const iframe = document.getElementById("iframe-today-5");
+    const button = document.getElementById("today5LiveBtn");
+
+    if (player.style.display === "none" || player.style.display === "") {
+
+        // OPEN LIVE MATCH
+        player.style.display = "block";
+
+        iframe.src = "https://www.youtube-nocookie.com/embed/I6SBMmglvl0?autoplay=1";
+
+        button.innerHTML = "✕ CLOSE LIVE";
+        button.style.background = "#dc2626";
+
+    } else {
+
+        // CLOSE LIVE MATCH
+        player.style.display = "none";
+
+        // Stop video playback
+        iframe.src = "";
+
+        button.innerHTML = "▶️ WATCH LIVE";
+        button.style.background = "#16a34a";
+
+    }
+}
+</script>
+
+<script>
+  (function () {
+    // 1. Force #homePage visible immediately on startup
+    function activateHome() {
+      var home = document.getElementById("homePage");
+      var pages = document.querySelectorAll(".page");
+
+      pages.forEach(function (p) {
+        if (p === home) {
+          p.classList.add("active", "active-page");
+          p.style.setProperty("display", "block", "important");
+          p.style.setProperty("opacity", "1", "important");
+          p.style.setProperty("visibility", "visible", "important");
+        } else {
+          p.classList.remove("active", "active-page");
+          p.style.setProperty("display", "none", "important");
+        }
+      });
+
+      document.querySelectorAll(".bottom-nav button").forEach(function (btn) {
+        btn.classList.remove("active");
+        var oc = btn.getAttribute("onclick") || "";
+        if (oc.indexOf("'homePage'") !== -1 || oc.indexOf('"homePage"') !== -1) {
+          btn.classList.add("active");
+        }
+      });
+
+      window.scrollTo(0, 0);
+    }
+
+    // Run right now (since this script sits at the bottom of <body>, #homePage already exists)
+    activateHome();
+    document.addEventListener("DOMContentLoaded", activateHome);
+    window.addEventListener("load", activateHome);
+
+    if (window.Telegram && window.Telegram.WebApp) {
+      try {
+        window.Telegram.WebApp.ready();
+        window.Telegram.WebApp.expand();
+      } catch (_) {}
+      activateHome();
+    }
+
+    // 2. Wrap showPage so any tab switch cleanly clears !important display overrides
+    var originalShowPage = window.showPage;
+    window.showPage = function (pageId, btnEl) {
+      document.querySelectorAll(".page").forEach(function (p) {
+        p.classList.remove("active", "active-page");
+        p.style.setProperty("display", "none", "important");
+      });
+
+      var target = document.getElementById(pageId);
+      if (target) {
+        target.classList.add("active", "active-page");
+        target.style.setProperty("display", "block", "important");
+        target.style.setProperty("opacity", "1", "important");
+        target.style.setProperty("visibility", "visible", "important");
+      }
+
+      document.querySelectorAll(".bottom-nav button").forEach(function (b) {
+        b.classList.remove("active");
+      });
+      if (btnEl) {
+        btnEl.classList.add("active");
+      }
+
+      if (typeof originalShowPage === "function") {
+        try {
+          originalShowPage(pageId, btnEl);
+        } catch (_) {}
+      }
+
+      window.scrollTo(0, 0);
+    };
+
+    // 3. Make Chat room switch cleanly without trapping Today or Home
+    window.openChatRoom = function (btnEl) {
+      var chatWrap =
+        document.getElementById("tma-chat-sticky-wrap") ||
+        document.getElementById("tma-chat-box");
+
+      if (!chatWrap) return;
+
+      var chatPage = chatWrap.closest(".page");
+      if (chatPage) {
+        window.showPage(chatPage.id, btnEl);
+      } else {
+        document.querySelectorAll(".bottom-nav button").forEach(function (b) {
+          b.classList.remove("active");
+        });
+        if (btnEl) btnEl.classList.add("active");
+        chatWrap.style.setProperty("display", "block", "important");
+      }
+
+      chatWrap.scrollIntoView({ behavior: "smooth", block: "start" });
+      var msgs = document.getElementById("tma-messages");
+      if (msgs) {
+        msgs.scrollTop = msgs.scrollHeight;
+      }
+    };
+  })();
 </script>
 
 </body>
