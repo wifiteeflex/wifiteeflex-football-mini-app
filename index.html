@@ -3059,33 +3059,26 @@ style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">
 
 </div>
 
+<!-- ===================== CHAT PAGE ===================== -->
 <div id="contestPage" class="page">
-
-<!-- Chat Room Container (Add id="chatRoomPage" or place inside your chat page wrapper) -->
-<div id="tma-chat-sticky-wrap">
-  <div class="total-date-label" style="color:#16a34a;font-weight:700;text-align:center;width:100%;">
-    CHAT ROOM
-  </div>
-
-  <div id="tma-chat-box">
-    <div id="tma-messages">
-      <div class="tma-status-note">Connecting to live chat...</div>
+  <div id="tma-chat-sticky-wrap">
+    <div style="color:#16a34a;font-weight:700;text-align:center;width:100%;padding:10px 0;">
+      CHAT ROOM 1
     </div>
-
-    <div id="tma-reply-preview">
-      <span id="tma-reply-text"></span>
-      <button type="button" id="tma-cancel-reply" aria-label="Cancel reply">✕</button>
+    <div id="tma-chat-box">
+      <div id="tma-messages">
+        <div class="tma-status-note">Connecting to live chat...</div>
+      </div>
+      <div id="tma-reply-preview">
+        <span id="tma-reply-text"></span>
+        <button type="button" id="tma-cancel-reply" aria-label="Cancel reply">✕</button>
+      </div>
+      <form id="tma-chat-form">
+        <input type="text" id="tma-msg-input" placeholder="Message community..." autocomplete="off" maxlength="300" />
+        <button type="submit" id="tma-send-btn">Send</button>
+      </form>
     </div>
-
-    <form id="tma-chat-form">
-      <input type="text" id="tma-msg-input" placeholder="Message community..." autocomplete="off" maxlength="300" />
-      <button type="submit" id="tma-send-btn">Send</button>
-    </form>
   </div>
-</div>
-
-</div>
-
 </div>
 
 <div id="earnPage" class="page">
