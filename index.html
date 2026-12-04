@@ -5494,43 +5494,19 @@ setInterval(updateMatchClocks, 1000);
 
   // Keeps your Chat room nav button working globally
   window.openChatRoom = function (btnEl) {
-  document.querySelectorAll(".nav-item").forEach((item) => item.classList.remove("active"));
-  if (btnEl) btnEl.classList.add("active");
+    document.querySelectorAll(".nav-item").forEach((item) => item.classList.remove("active"));
+    if (btnEl) btnEl.classList.add("active");
 
-  const chatWrap = document.getElementById("tma-chat-sticky-wrap");
-  const parentPage = chatWrap ? chatWrap.closest(".page") : null;
-
-  if (parentPage) {
-    document.querySelectorAll(".page").forEach((p) => {
-      p.classList.remove("active-page", "active");
-      p.style.removeProperty("display"); // Never trap other tabs with inline display:none
-    });
-    parentPage.classList.add("active-page");
-    parentPage.style.display = "block";
-  }
-
-  if (chatWrap) {
-    chatWrap.scrollIntoView({ behavior: "smooth", block: "start" });
-  }
-  const msgs = document.getElementById("tma-messages");
-  if (msgs) msgs.scrollTop = msgs.scrollHeight;
-};
-
-// Safety cleanup: Whenever ANY other nav/tab button (like "Today") is clicked,
-// clear any inline display style on the chat page so tab switching never gets stuck.
-document.addEventListener("click", (e) => {
-  const clickedBtn = e.target.closest("button, .nav-item, [data-tab], [data-page]");
-  if (!clickedBtn) return;
-
-  const isChatBtn = clickedBtn.getAttribute("onclick")?.includes("openChatRoom");
-  if (!isChatBtn) {
     const chatWrap = document.getElementById("tma-chat-sticky-wrap");
     const parentPage = chatWrap ? chatWrap.closest(".page") : null;
     if (parentPage) {
-      parentPage.style.removeProperty("display");
+      document.querySelectorAll(".page").forEach((p) => {
+        p.classList.remove("active-page");
+        p.style.display = "none";
+      });
+      parentPage.classList.add("active-page");
+      parentPage.style.display = "block";
     }
-  }
-}, true);
 
     if (chatWrap) {
       chatWrap.scrollIntoView({ behavior: "smooth", block: "start" });
