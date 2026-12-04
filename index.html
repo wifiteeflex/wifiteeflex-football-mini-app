@@ -5733,107 +5733,266 @@ function toggleToday5Player() {
 }
 </script>
 
-<script>
-  (function () {
-    // 1. Force #homePage visible immediately on startup
-    function activateHome() {
-      var home = document.getElementById("homePage");
-      var pages = document.querySelectorAll(".page");
+<!-- FIREBASE CHAT + REPLY -->
+<script type="module">
+  import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+  import {
+    getFirestore,
+    collection,
+    addDoc,
+    query,
+    orderBy,
+    limit,
+    onSnapshot,
+    serverTimestamp
+  } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
-      pages.forEach(function (p) {
-        if (p === home) {
-          p.classList.add("active", "active-page");
-          p.style.setProperty("display", "block", "important");
-          p.style.setProperty("opacity", "1", "important");
-          p.style.setProperty("visibility", "visible", "important");
-        } else {
-          p.classList.remove("active", "active-page");
-          p.style.setProperty("display", "none", "important");
-        }
-      });
+  const firebaseConfig = {
+    apiKey: "AIzaSyBUSy3wlY2sY6O6TWlnk5zId_hBDCESJzg",
+    authDomain: "my-tma-chat.firebaseapp.com",
+    projectId: "my-tma-chat",
+    storageBucket: "my-tma-chat.firebasestorage.app",
+    messagingSenderId: "938233912418",
+    appId: "1:938233912418:web:57d84d517d5f96eccc053b"
+  };
 
-      document.querySelectorAll(".bottom-nav button").forEach(function (btn) {
-        btn.classList.remove("active");
-        var oc = btn.getAttribute("onclick") || "";
-        if (oc.indexOf("'homePage'") !== -1 || oc.indexOf('"homePage"') !== -1) {
-          btn.classList.add("active");
-        }
-      });
+  const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+  const messagesRef = collection(db, "tma_chat");
 
-      window.scrollTo(0, 0);
+  const tg = window.Telegram?.WebApp;
+  if (tg) {
+    try {
+      tg.ready();
+      tg.expand();
+    } catch (_) {}
+  }
+
+  function getOrCreateSessionGuestId() {
+    let id = sessionStorage.getItem("tma_guest_id");
+    if (!id) {
+      id = "guest_" + Math.random().toString(36).slice(2, 10);
+      sessionStorage.setItem("tma_guest_id", id);
+    }
+    return id;
+  }
+
+  const tgUser = tg?.initDataUnsafe?.user || {
+    id: getOrCreateSessionGuestId(),
+    first_name: "Guest User"
+  };
+
+  const currentUser = {
+    id: String(tgUser.id),
+    name: tgUser.username ? `@${tgUser.username}` : (tgUser.first_name || "Guest User"),
+    countryCode: sessionStorage.getItem("tma_country_code") || "",
+    countryName: sessionStorage.getItem("tma_country_name") || ""
+  };
+
+  function escapeHTML(str) {
+    return String(str ?? "").replace(/[&<>"']/g, (m) => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    }[m]));
+  }
+
+  function countryCodeToFlag(code) {
+    const clean = String(code || "").trim().toUpperCase();
+    if (!/^[A-Z]{2}$/.test(clean)) return "";
+    return String.fromCodePoint(...[...clean].map((c) => 0x1F1E6 + c.charCodeAt(0) - 65));
+  }
+
+  async function detectUserCountry() {
+    if (currentUser.countryCode) return;
+    try {
+      const res = await fetch("https://ipwho.is/");
+      const data = await res.json();
+      if (data && data.success && typeof data.country_code === "string") {
+        currentUser.countryCode = data.country_code.toUpperCase();
+        currentUser.countryName = String(data.country || "");
+        sessionStorage.setItem("tma_country_code", currentUser.countryCode);
+        sessionStorage.setItem("tma_country_name", currentUser.countryName);
+      }
+    } catch (_) {}
+  }
+  detectUserCountry();
+
+  const USER_COLORS = [
+    "#f87171", "#fb923c", "#facc15", "#4ade80", "#2dd4bf", "#38bdf8",
+    "#818cf8", "#c084fc", "#f472b6", "#a3e635", "#22d3ee", "#e879f9"
+  ];
+
+  function getColorForUser(userId) {
+    const str = String(userId || "user");
+    let hash = 0;
+    for (let i = 0; i < str.length; i++) {
+      hash = ((hash << 5) - hash) + str.charCodeAt(i);
+      hash |= 0;
+    }
+    return USER_COLORS[Math.abs(hash) % USER_COLORS.length];
+  }
+
+  function renderSmallCircle(name, color) {
+    const initial = (String(name || "U").replace(/^@/, "").trim()[0] || "U").toUpperCase();
+    return `<span class="tma-avatar-circle" style="background:${color};">${escapeHTML(initial)}</span>`;
+  }
+
+  function formatSentTime(createdAt, clientTime) {
+    let d = null;
+    if (createdAt && typeof createdAt.toDate === "function") {
+      d = createdAt.toDate();
+    } else if (typeof clientTime === "number" && clientTime > 0) {
+      d = new Date(clientTime);
+    } else {
+      d = new Date();
+    }
+    return d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  }
+
+  let replyingTo = null;
+  const messagesEl = document.getElementById("tma-messages");
+  const formEl = document.getElementById("tma-chat-form");
+  const inputEl = document.getElementById("tma-msg-input");
+  const replyBarEl = document.getElementById("tma-reply-preview");
+  const replyTextEl = document.getElementById("tma-reply-text");
+  const cancelReplyBtn = document.getElementById("tma-cancel-reply");
+
+  function renderMessages(docs) {
+    if (!messagesEl) return;
+    messagesEl.innerHTML = "";
+
+    if (!docs.length) {
+      messagesEl.innerHTML = `<div class="tma-status-note">No messages yet. Say hello!</div>`;
+      return;
     }
 
-    // Run right now (since this script sits at the bottom of <body>, #homePage already exists)
-    activateHome();
-    document.addEventListener("DOMContentLoaded", activateHome);
-    window.addEventListener("load", activateHome);
+    docs.forEach((doc) => {
+      const data = doc.data();
+      const senderId = String(data.userId || "");
+      const isMine = senderId === currentUser.id;
+      const userColor = getColorForUser(senderId || data.userName);
+      const flagEmoji = countryCodeToFlag(data.countryCode);
+      const flagTitle = escapeHTML(data.countryName || data.countryCode || "");
+      const sentTime = formatSentTime(data.createdAt, data.clientTime);
 
-    if (window.Telegram && window.Telegram.WebApp) {
-      try {
-        window.Telegram.WebApp.ready();
-        window.Telegram.WebApp.expand();
-      } catch (_) {}
-      activateHome();
-    }
+      const bubble = document.createElement("div");
+      bubble.className = `tma-msg ${isMine ? "mine" : ""}`;
 
-    // 2. Wrap showPage so any tab switch cleanly clears !important display overrides
-    var originalShowPage = window.showPage;
-    window.showPage = function (pageId, btnEl) {
-      document.querySelectorAll(".page").forEach(function (p) {
-        p.classList.remove("active", "active-page");
-        p.style.setProperty("display", "none", "important");
-      });
+      const safeText = escapeHTML(data.text || "");
+      const safeName = escapeHTML(data.userName || "User");
+      const flagHTML = flagEmoji
+        ? `<span class="tma-country-flag" title="${flagTitle}">${flagEmoji}</span>`
+        : "";
 
-      var target = document.getElementById(pageId);
-      if (target) {
-        target.classList.add("active", "active-page");
-        target.style.setProperty("display", "block", "important");
-        target.style.setProperty("opacity", "1", "important");
-        target.style.setProperty("visibility", "visible", "important");
+      let replyHTML = "";
+      if (data.replyTo && typeof data.replyTo === "object") {
+        const quotedColor = getColorForUser(data.replyTo.userId || data.replyTo.name);
+        replyHTML = `
+          <div class="tma-quoted-reply" style="border-left-color:${quotedColor};">
+            <strong style="color:${quotedColor};">${escapeHTML(data.replyTo.name || "User")}:</strong>
+            <span>${escapeHTML(data.replyTo.text || "")}</span>
+          </div>`;
       }
 
-      document.querySelectorAll(".bottom-nav button").forEach(function (b) {
-        b.classList.remove("active");
-      });
-      if (btnEl) {
-        btnEl.classList.add("active");
-      }
+      bubble.innerHTML = `
+        <div class="tma-msg-header">
+          <div class="tma-user-row">
+            ${renderSmallCircle(data.userName || "User", userColor)}
+            <span class="tma-msg-author" style="color:${userColor};">${safeName}</span>
+            ${flagHTML}
+          </div>
+          <div class="tma-header-right">
+            <span class="tma-msg-time">${escapeHTML(sentTime)}</span>
+            <button type="button" class="tma-reply-btn">Reply</button>
+          </div>
+        </div>
+        ${replyHTML}
+        <div class="tma-msg-text">${safeText}</div>`;
 
-      if (typeof originalShowPage === "function") {
-        try {
-          originalShowPage(pageId, btnEl);
-        } catch (_) {}
-      }
-
-      window.scrollTo(0, 0);
-    };
-
-    // 3. Make Chat room switch cleanly without trapping Today or Home
-    window.openChatRoom = function (btnEl) {
-      var chatWrap =
-        document.getElementById("tma-chat-sticky-wrap") ||
-        document.getElementById("tma-chat-box");
-
-      if (!chatWrap) return;
-
-      var chatPage = chatWrap.closest(".page");
-      if (chatPage) {
-        window.showPage(chatPage.id, btnEl);
-      } else {
-        document.querySelectorAll(".bottom-nav button").forEach(function (b) {
-          b.classList.remove("active");
+      const replyBtn = bubble.querySelector(".tma-reply-btn");
+      if (replyBtn) {
+        replyBtn.addEventListener("click", () => {
+          replyingTo = {
+            userId: senderId,
+            name: data.userName || "User",
+            text: String(data.text || "").slice(0, 80)
+          };
+          if (replyTextEl) {
+            replyTextEl.textContent = `Replying to ${replyingTo.name}: "${replyingTo.text}"`;
+          }
+          if (replyBarEl) {
+            replyBarEl.style.display = "flex";
+          }
+          if (inputEl) {
+            inputEl.focus();
+          }
         });
-        if (btnEl) btnEl.classList.add("active");
-        chatWrap.style.setProperty("display", "block", "important");
       }
 
-      chatWrap.scrollIntoView({ behavior: "smooth", block: "start" });
-      var msgs = document.getElementById("tma-messages");
-      if (msgs) {
-        msgs.scrollTop = msgs.scrollHeight;
+      messagesEl.appendChild(bubble);
+    });
+
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+  }
+
+  // Order by clientTime so newly sent messages with pending serverTimestamp always appear immediately
+  const q = query(messagesRef, orderBy("clientTime", "asc"), limit(50));
+
+  if (messagesEl) {
+    onSnapshot(
+      q,
+      (snapshot) => {
+        renderMessages(snapshot.docs);
+      },
+      (err) => {
+        console.error("Firestore chat error:", err);
+        messagesEl.innerHTML = `<div class="tma-status-note" style="color:#f87171;">Chat error: ${escapeHTML(err.message)}</div>`;
       }
-    };
-  })();
+    );
+  }
+
+  if (cancelReplyBtn) {
+    cancelReplyBtn.addEventListener("click", () => {
+      replyingTo = null;
+      if (replyBarEl) replyBarEl.style.display = "none";
+    });
+  }
+
+  if (formEl && inputEl) {
+    formEl.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const text = inputEl.value.trim();
+      if (!text) return;
+
+      if (!currentUser.countryCode) {
+        await detectUserCountry();
+      }
+
+      const replyPayload = replyingTo ? { ...replyingTo } : null;
+      inputEl.value = "";
+      replyingTo = null;
+      if (replyBarEl) replyBarEl.style.display = "none";
+
+      try {
+        await addDoc(messagesRef, {
+          userId: currentUser.id,
+          userName: currentUser.name,
+          countryCode: currentUser.countryCode,
+          countryName: currentUser.countryName,
+          text: text,
+          replyTo: replyPayload,
+          clientTime: Date.now(),
+          createdAt: serverTimestamp()
+        });
+      } catch (err) {
+        console.error("Send error:", err);
+        alert("Message failed to send: " + err.message);
+      }
+    });
+  }
 </script>
 
 </body>
