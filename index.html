@@ -2225,179 +2225,197 @@ font-weight:600;
     box-sizing: border-box;
   }
 
-  #tma-chat-box {
-    display: flex;
-    flex-direction: column;
-    height: calc(100vh - 185px);
-    min-height: 360px;
-    margin: 8px 10px 0 10px;
-    border-radius: 14px;
-    overflow: hidden;
-    background: #14171c;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    color: #ffffff;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  }
+#tma-chat-sticky-wrap {
+  position: sticky;
+  top: 6px;
+  z-index: 10; /* Low enough that top/bottom nav buttons always stay clickable above it */
+  width: 100%;
+}
 
-  #tma-messages {
-    flex: 1;
-    overflow-y: auto;
-    padding: 12px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    background: #0d0f12;
-  }
+#tma-chat-box {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 165px);
+  min-height: 390px;
+  margin: 8px 10px 0 10px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #14171c;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
 
-  .tma-status-note {
-    text-align: center;
-    font-size: 12px;
-    color: #9ca3af;
-    margin: auto 0;
-    padding: 12px;
-  }
+#tma-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: #0d0f12;
+}
 
-  .tma-msg {
-    max-width: 84%;
-    padding: 8px 12px;
-    border-radius: 14px;
-    background: #1f242d;
-    align-self: flex-start;
-    word-wrap: break-word;
-  }
+.tma-status-note {
+  text-align: center;
+  font-size: 12px;
+  color: #9ca3af;
+  margin: auto 0;
+  padding: 12px;
+}
 
-  .tma-msg.mine {
-    background: #153622;
-    border: 1px solid rgba(22, 163, 74, 0.45);
-    align-self: flex-end;
-  }
+.tma-msg {
+  max-width: 84%;
+  padding: 8px 12px;
+  border-radius: 14px;
+  background: #1f242d;
+  align-self: flex-start;
+  word-wrap: break-word;
+}
 
-  .tma-msg-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 4px;
-  }
+.tma-msg.mine {
+  background: #153622;
+  border: 1px solid rgba(22, 163, 74, 0.45);
+  align-self: flex-end;
+}
 
-  .tma-user-row {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    min-width: 0;
-  }
+.tma-msg-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 4px;
+}
 
-  .tma-avatar-circle {
-    width: 13px;
-    height: 13px;
-    border-radius: 50%;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 7.5px;
-    font-weight: 800;
-    color: #0d0f12;
-    flex-shrink: 0;
-  }
+.tma-user-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
 
-  .tma-msg-author {
-    font-size: 12px;
-    font-weight: 700;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
+/* Very small circle next to username (no Telegram photo) */
+.tma-avatar-circle {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 7.5px;
+  font-weight: 800;
+  color: #0d0f12;
+  flex-shrink: 0;
+}
 
-  .tma-country-flag {
-    font-size: 12px;
-    line-height: 1;
-    flex-shrink: 0;
-  }
+.tma-msg-author {
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 
-  .tma-header-right {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    flex-shrink: 0;
-  }
+.tma-country-flag {
+  font-size: 12px;
+  line-height: 1;
+  flex-shrink: 0;
+}
 
-  .tma-msg-time {
-    font-size: 10px;
-    color: #94a3b8;
-  }
+.tma-header-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
 
-  .tma-reply-btn {
-    font-size: 11px;
-    background: none;
-    border: none;
-    color: #cbd5e1;
-    cursor: pointer;
-    padding: 0;
-  }
+.tma-msg-time {
+  font-size: 10px;
+  color: #94a3b8;
+  font-variant-numeric: tabular-nums;
+}
 
-  .tma-quoted-reply {
-    font-size: 11px;
-    padding: 4px 8px;
-    margin-bottom: 6px;
-    border-left: 3px solid #38bdf8;
-    background: rgba(0, 0, 0, 0.28);
-    border-radius: 4px;
-  }
+.tma-reply-btn {
+  font-size: 11px;
+  background: none;
+  border: none;
+  color: #cbd5e1;
+  opacity: 0.85;
+  cursor: pointer;
+  padding: 0;
+  flex-shrink: 0;
+}
 
-  .tma-msg-text {
-    font-size: 14px;
-    line-height: 1.35;
-    color: #f8fafc;
-  }
+.tma-quoted-reply {
+  font-size: 11px;
+  padding: 4px 8px;
+  margin-bottom: 6px;
+  border-left: 3px solid #38bdf8;
+  background: rgba(0, 0, 0, 0.28);
+  border-radius: 4px;
+}
 
-  #tma-reply-preview {
-    display: none;
-    padding: 7px 12px;
-    background: #1f242d;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
-    font-size: 12px;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-  }
+.tma-msg-text {
+  font-size: 14px;
+  line-height: 1.35;
+  color: #f8fafc;
+}
 
-  #tma-cancel-reply {
-    background: none;
-    border: none;
-    color: #ffffff;
-    font-size: 15px;
-    cursor: pointer;
-  }
+#tma-reply-preview {
+  display: none;
+  padding: 7px 12px;
+  background: #1f242d;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 12px;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
 
-  #tma-chat-form {
-    display: flex;
-    gap: 8px;
-    padding: 8px 10px;
-    background: #14171c;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
-  }
+#tma-cancel-reply {
+  background: none;
+  border: none;
+  color: #ffffff;
+  font-size: 15px;
+  cursor: pointer;
+}
 
-  #tma-msg-input {
-    flex: 1;
-    padding: 10px 14px;
-    border-radius: 20px;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    outline: none;
-    background: #0d0f12;
-    color: #ffffff;
-    font-size: 14px;
-  }
+#tma-chat-form {
+  display: flex;
+  gap: 8px;
+  padding: 8px 10px;
+  background: #14171c;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
 
-  #tma-send-btn {
-    padding: 0 18px;
-    border-radius: 20px;
-    border: none;
-    background: #16a34a;
-    color: #ffffff;
-    font-weight: 700;
-    font-size: 14px;
-    cursor: pointer;
-  }
+#tma-msg-input {
+  flex: 1;
+  padding: 10px 14px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  outline: none;
+  background: #0d0f12;
+  color: #ffffff;
+  font-size: 14px;
+}
+
+#tma-send-btn {
+  padding: 0 18px;
+  border-radius: 20px;
+  border: none;
+  background: #16a34a;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.nav-item,
+#nav-chat-btn {
+  position: relative;
+  z-index: 9999 !important;
+  pointer-events: auto !important;
+  cursor: pointer;
+}
 
 </style>
 </head>
@@ -3072,7 +3090,7 @@ style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">
 
   <div id="tma-chat-box">
     <div id="tma-messages">
-      <div class="tma-status-note" id="tma-conn-status">Connecting to live chat...</div>
+      <div class="tma-status-note">Connecting to live chat...</div>
     </div>
 
     <div id="tma-reply-preview">
@@ -5461,9 +5479,6 @@ setInterval(updateMatchClocks, 1000);
     serverTimestamp
   } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
-  const statusEl = document.getElementById("tma-conn-status");
-  if (statusEl) statusEl.textContent = "Loading Firebase...";
-
   const firebaseConfig = {
     apiKey: "AIzaSyBUSy3wlY2sY6O6TWlnk5zId_hBDCESJzg",
     authDomain: "my-tma-chat.firebaseapp.com",
@@ -5473,208 +5488,248 @@ setInterval(updateMatchClocks, 1000);
     appId: "1:938233912418:web:57d84d517d5f96eccc053b"
   };
 
-  try {
-    const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
-    const db = getFirestore(app);
-    const messagesRef = collection(db, "tma_chat");
+  const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+  const messagesRef = collection(db, "tma_chat");
 
-    const tg = window.Telegram?.WebApp;
-    if (tg) {
-      tg.ready();
-      tg.expand();
-    }
+  // Keeps your Chat room nav button working globally
+  window.openChatRoom = function (btnEl) {
+  document.querySelectorAll(".nav-item").forEach((item) => item.classList.remove("active"));
+  if (btnEl) btnEl.classList.add("active");
 
-    const tgUser = tg?.initDataUnsafe?.user || {
-      id: "guest_" + Math.floor(Math.random() * 10000),
-      first_name: "Guest User"
-    };
+  const chatWrap = document.getElementById("tma-chat-sticky-wrap");
+  const parentPage = chatWrap ? chatWrap.closest(".page") : null;
 
-    const currentUser = {
-      id: String(tgUser.id),
-      name: tgUser.username ? `@${tgUser.username}` : tgUser.first_name,
-      countryCode: sessionStorage.getItem("tma_country_code") || "",
-      countryName: sessionStorage.getItem("tma_country_name") || ""
-    };
-
-    function countryCodeToFlag(code) {
-      const clean = String(code || "").trim().toUpperCase();
-      if (!/^[A-Z]{2}$/.test(clean)) return "";
-      return String.fromCodePoint(
-        ...[...clean].map((c) => 0x1F1E6 + c.charCodeAt(0) - 65)
-      );
-    }
-
-    async function detectUserCountry() {
-      if (currentUser.countryCode) return;
-      try {
-        const res = await fetch("https://ipwho.is/");
-        const data = await res.json();
-        if (data && data.success && typeof data.country_code === "string") {
-          currentUser.countryCode = data.country_code.toUpperCase();
-          currentUser.countryName = String(data.country || "");
-          sessionStorage.setItem("tma_country_code", currentUser.countryCode);
-          sessionStorage.setItem("tma_country_name", currentUser.countryName);
-        }
-      } catch (_) {}
-    }
-
-    detectUserCountry();
-
-    const USER_COLORS = [
-      "#f87171", "#fb923c", "#facc15", "#4ade80",
-      "#2dd4bf", "#38bdf8", "#818cf8", "#c084fc",
-      "#f472b6", "#a3e635", "#22d3ee", "#e879f9"
-    ];
-
-    function getColorForUser(userId) {
-      const str = String(userId || "user");
-      let hash = 0;
-      for (let i = 0; i < str.length; i++) {
-        hash = ((hash << 5) - hash) + str.charCodeAt(i);
-        hash |= 0;
-      }
-      return USER_COLORS[Math.abs(hash) % USER_COLORS.length];
-    }
-
-    function renderSmallCircle(name, color) {
-      const initial = (String(name || "U").replace(/^@/, "").trim()[0] || "U").toUpperCase();
-      return `<span class="tma-avatar-circle" style="background:${color};">${escapeHTML(initial)}</span>`;
-    }
-
-    function formatSentTime(createdAt, clientTime) {
-      let d = null;
-      if (createdAt && typeof createdAt.toDate === "function") {
-        d = createdAt.toDate();
-      } else if (typeof clientTime === "number" && clientTime > 0) {
-        d = new Date(clientTime);
-      } else {
-        d = new Date();
-      }
-      return d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-    }
-
-    let replyingTo = null;
-    const messagesEl = document.getElementById("tma-messages");
-    const formEl = document.getElementById("tma-chat-form");
-    const inputEl = document.getElementById("tma-msg-input");
-    const replyBarEl = document.getElementById("tma-reply-preview");
-    const replyTextEl = document.getElementById("tma-reply-text");
-    const cancelReplyBtn = document.getElementById("tma-cancel-reply");
-
-    const q = query(messagesRef, orderBy("createdAt", "asc"), limit(50));
-    onSnapshot(q, (snapshot) => {
-      messagesEl.innerHTML = "";
-
-      if (snapshot.empty) {
-        messagesEl.innerHTML = `<div class="tma-status-note">No messages yet. Say hello!</div>`;
-        return;
-      }
-
-      snapshot.forEach((doc) => {
-        const data = doc.data();
-        const senderId = String(data.userId || "");
-        const isMine = senderId === currentUser.id;
-        const userColor = getColorForUser(senderId || data.userName);
-        const flagEmoji = countryCodeToFlag(data.countryCode);
-        const flagTitle = escapeHTML(data.countryName || data.countryCode || "");
-        const sentTime = formatSentTime(data.createdAt, data.clientTime);
-
-        const bubble = document.createElement("div");
-        bubble.className = `tma-msg ${isMine ? "mine" : ""}`;
-
-        const safeText = escapeHTML(data.text || "");
-        const safeName = escapeHTML(data.userName || "User");
-
-        const flagHTML = flagEmoji
-          ? `<span class="tma-country-flag" title="${flagTitle}">${flagEmoji}</span>`
-          : "";
-
-        let replyHTML = "";
-        if (data.replyTo) {
-          const quotedColor = getColorForUser(data.replyTo.userId || data.replyTo.name);
-          replyHTML = `
-            <div class="tma-quoted-reply" style="border-left-color:${quotedColor};">
-              <strong style="color:${quotedColor};">${escapeHTML(data.replyTo.name || "")}:</strong>
-              <span>${escapeHTML(data.replyTo.text || "")}</span>
-            </div>
-          `;
-        }
-
-        bubble.innerHTML = `
-          <div class="tma-msg-header">
-            <div class="tma-user-row">
-              ${renderSmallCircle(data.userName || "User", userColor)}
-              <span class="tma-msg-author" style="color:${userColor};">${safeName}</span>
-              ${flagHTML}
-            </div>
-            <div class="tma-header-right">
-              <span class="tma-msg-time">${escapeHTML(sentTime)}</span>
-              <button type="button" class="tma-reply-btn">Reply</button>
-            </div>
-          </div>
-          ${replyHTML}
-          <div class="tma-msg-text">${safeText}</div>
-        `;
-
-        bubble.querySelector(".tma-reply-btn").addEventListener("click", () => {
-          replyingTo = {
-            userId: senderId,
-            name: data.userName || "User",
-            text: String(data.text || "").slice(0, 60)
-          };
-          replyTextEl.textContent = `Replying to ${replyingTo.name}: "${replyingTo.text}"`;
-          replyBarEl.style.display = "flex";
-          inputEl.focus();
-        });
-
-        messagesEl.appendChild(bubble);
-      });
-
-      messagesEl.scrollTop = messagesEl.scrollHeight;
-    }, (err) => {
-      messagesEl.innerHTML = `<div class="tma-status-note" style="color:#f87171;">Firestore error: ${escapeHTML(err.message)}</div>`;
+  if (parentPage) {
+    document.querySelectorAll(".page").forEach((p) => {
+      p.classList.remove("active-page", "active");
+      p.style.removeProperty("display"); // Never trap other tabs with inline display:none
     });
+    parentPage.classList.add("active-page");
+    parentPage.style.display = "block";
+  }
 
-    cancelReplyBtn.addEventListener("click", () => {
-      replyingTo = null;
-      replyBarEl.style.display = "none";
-    });
+  if (chatWrap) {
+    chatWrap.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  const msgs = document.getElementById("tma-messages");
+  if (msgs) msgs.scrollTop = msgs.scrollHeight;
+};
 
-    formEl.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const text = inputEl.value.trim();
-      if (!text) return;
+// Safety cleanup: Whenever ANY other nav/tab button (like "Today") is clicked,
+// clear any inline display style on the chat page so tab switching never gets stuck.
+document.addEventListener("click", (e) => {
+  const clickedBtn = e.target.closest("button, .nav-item, [data-tab], [data-page]");
+  if (!clickedBtn) return;
 
-      if (!currentUser.countryCode) {
-        await detectUserCountry();
-      }
-
-      inputEl.value = "";
-      const replyPayload = replyingTo;
-      replyingTo = null;
-      replyBarEl.style.display = "none";
-
-      try {
-        await addDoc(messagesRef, {
-          userId: currentUser.id,
-          userName: currentUser.name,
-          countryCode: currentUser.countryCode,
-          countryName: currentUser.countryName,
-          text: text,
-          replyTo: replyPayload,
-          clientTime: Date.now(),
-          createdAt: serverTimestamp()
-        });
-      } catch (err) {
-        alert("Message failed to send: " + err.message);
-      }
-    });
-  } catch (initErr) {
-    if (statusEl) {
-      statusEl.style.color = "#f87171";
-      statusEl.textContent = "Chat init error: " + initErr.message;
+  const isChatBtn = clickedBtn.getAttribute("onclick")?.includes("openChatRoom");
+  if (!isChatBtn) {
+    const chatWrap = document.getElementById("tma-chat-sticky-wrap");
+    const parentPage = chatWrap ? chatWrap.closest(".page") : null;
+    if (parentPage) {
+      parentPage.style.removeProperty("display");
     }
   }
+}, true);
+
+    if (chatWrap) {
+      chatWrap.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    const msgs = document.getElementById("tma-messages");
+    if (msgs) msgs.scrollTop = msgs.scrollHeight;
+  };
+
+  const tg = window.Telegram?.WebApp;
+  if (tg) {
+    tg.ready();
+    tg.expand();
+  }
+
+  const tgUser = tg?.initDataUnsafe?.user || {
+    id: "guest_" + Math.floor(Math.random() * 10000),
+    first_name: "Guest User"
+  };
+
+  const currentUser = {
+    id: String(tgUser.id),
+    name: tgUser.username ? `@${tgUser.username}` : tgUser.first_name,
+    countryCode: sessionStorage.getItem("tma_country_code") || "",
+    countryName: sessionStorage.getItem("tma_country_name") || ""
+  };
+
+  function countryCodeToFlag(code) {
+    const clean = String(code || "").trim().toUpperCase();
+    if (!/^[A-Z]{2}$/.test(clean)) return "";
+    return String.fromCodePoint(
+      ...[...clean].map((c) => 0x1F1E6 + c.charCodeAt(0) - 65)
+    );
+  }
+
+  async function detectUserCountry() {
+    if (currentUser.countryCode) return;
+    try {
+      const res = await fetch("https://ipwho.is/");
+      const data = await res.json();
+      if (data && data.success && typeof data.country_code === "string") {
+        currentUser.countryCode = data.country_code.toUpperCase();
+        currentUser.countryName = String(data.country || "");
+        sessionStorage.setItem("tma_country_code", currentUser.countryCode);
+        sessionStorage.setItem("tma_country_name", currentUser.countryName);
+      }
+    } catch (_) {}
+  }
+
+  detectUserCountry();
+
+  const USER_COLORS = [
+    "#f87171", "#fb923c", "#facc15", "#4ade80",
+    "#2dd4bf", "#38bdf8", "#818cf8", "#c084fc",
+    "#f472b6", "#a3e635", "#22d3ee", "#e879f9"
+  ];
+
+  function getColorForUser(userId) {
+    const str = String(userId || "user");
+    let hash = 0;
+    for (let i = 0; i < str.length; i++) {
+      hash = ((hash << 5) - hash) + str.charCodeAt(i);
+      hash |= 0;
+    }
+    return USER_COLORS[Math.abs(hash) % USER_COLORS.length];
+  }
+
+  function renderSmallCircle(name, color) {
+    const initial = (String(name || "U").replace(/^@/, "").trim()[0] || "U").toUpperCase();
+    return `<span class="tma-avatar-circle" style="background:${color};">${escapeHTML(initial)}</span>`;
+  }
+
+  function formatSentTime(createdAt, clientTime) {
+    let d = null;
+    if (createdAt && typeof createdAt.toDate === "function") {
+      d = createdAt.toDate();
+    } else if (typeof clientTime === "number" && clientTime > 0) {
+      d = new Date(clientTime);
+    } else {
+      d = new Date();
+    }
+    return d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  }
+
+  let replyingTo = null;
+  const messagesEl = document.getElementById("tma-messages");
+  const formEl = document.getElementById("tma-chat-form");
+  const inputEl = document.getElementById("tma-msg-input");
+  const replyBarEl = document.getElementById("tma-reply-preview");
+  const replyTextEl = document.getElementById("tma-reply-text");
+  const cancelReplyBtn = document.getElementById("tma-cancel-reply");
+
+  const q = query(messagesRef, orderBy("createdAt", "asc"), limit(50));
+  onSnapshot(q, (snapshot) => {
+    messagesEl.innerHTML = "";
+
+    if (snapshot.empty) {
+      messagesEl.innerHTML = `<div class="tma-status-note">No messages yet. Say hello!</div>`;
+      return;
+    }
+
+    snapshot.forEach((doc) => {
+      const data = doc.data();
+      const senderId = String(data.userId || "");
+      const isMine = senderId === currentUser.id;
+      const userColor = getColorForUser(senderId || data.userName);
+      const flagEmoji = countryCodeToFlag(data.countryCode);
+      const flagTitle = escapeHTML(data.countryName || data.countryCode || "");
+      const sentTime = formatSentTime(data.createdAt, data.clientTime);
+
+      const bubble = document.createElement("div");
+      bubble.className = `tma-msg ${isMine ? "mine" : ""}`;
+
+      const safeText = escapeHTML(data.text || "");
+      const safeName = escapeHTML(data.userName || "User");
+
+      const flagHTML = flagEmoji
+        ? `<span class="tma-country-flag" title="${flagTitle}">${flagEmoji}</span>`
+        : "";
+
+      let replyHTML = "";
+      if (data.replyTo) {
+        const quotedColor = getColorForUser(data.replyTo.userId || data.replyTo.name);
+        replyHTML = `
+          <div class="tma-quoted-reply" style="border-left-color:${quotedColor};">
+            <strong style="color:${quotedColor};">${escapeHTML(data.replyTo.name || "")}:</strong>
+            <span>${escapeHTML(data.replyTo.text || "")}</span>
+          </div>
+        `;
+      }
+
+      bubble.innerHTML = `
+        <div class="tma-msg-header">
+          <div class="tma-user-row">
+            ${renderSmallCircle(data.userName || "User", userColor)}
+            <span class="tma-msg-author" style="color:${userColor};">${safeName}</span>
+            ${flagHTML}
+          </div>
+          <div class="tma-header-right">
+            <span class="tma-msg-time">${escapeHTML(sentTime)}</span>
+            <button type="button" class="tma-reply-btn">Reply</button>
+          </div>
+        </div>
+        ${replyHTML}
+        <div class="tma-msg-text">${safeText}</div>
+      `;
+
+      bubble.querySelector(".tma-reply-btn").addEventListener("click", () => {
+        replyingTo = {
+          userId: senderId,
+          name: data.userName || "User",
+          text: String(data.text || "").slice(0, 60)
+        };
+        replyTextEl.textContent = `Replying to ${replyingTo.name}: "${replyingTo.text}"`;
+        replyBarEl.style.display = "flex";
+        inputEl.focus();
+      });
+
+      messagesEl.appendChild(bubble);
+    });
+
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+  }, (err) => {
+    messagesEl.innerHTML = `<div class="tma-status-note" style="color:#f87171;">Error loading chat: ${escapeHTML(err.message)}</div>`;
+  });
+
+  cancelReplyBtn.addEventListener("click", () => {
+    replyingTo = null;
+    replyBarEl.style.display = "none";
+  });
+
+  formEl.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const text = inputEl.value.trim();
+    if (!text) return;
+
+    if (!currentUser.countryCode) {
+      await detectUserCountry();
+    }
+
+    inputEl.value = "";
+    const replyPayload = replyingTo;
+    replyingTo = null;
+    replyBarEl.style.display = "none";
+
+    try {
+      await addDoc(messagesRef, {
+        userId: currentUser.id,
+        userName: currentUser.name,
+        countryCode: currentUser.countryCode,
+        countryName: currentUser.countryName,
+        text: text,
+        replyTo: replyPayload,
+        clientTime: Date.now(),
+        createdAt: serverTimestamp()
+      });
+    } catch (err) {
+      alert("Message failed to send: " + err.message);
+    }
+  });
 
   function escapeHTML(str) {
     return String(str).replace(/[&<>"']/g, (m) => ({
