@@ -2415,15 +2415,14 @@ font-weight:600;
   width: 100%;
   max-width: 100%;
   aspect-ratio: 16 / 9;
-  max-height: 220px;          /* ← prevents it from becoming too tall on phone */
+  max-height: 220px;
   border-radius: 12px;
   overflow: hidden;
   background: #111;
   margin: 10px 0 14px;
-  box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
 }
 
-/* Image stays sharp and fills the box properly */
 .preview-img {
   width: 100%;
   height: 100%;
@@ -2432,20 +2431,18 @@ font-weight:600;
   display: block;
 }
 
-/* Soft gradient so text stays readable */
 .preview-overlay {
   position: absolute;
   inset: 0;
   background: linear-gradient(
     to top,
-    rgba(0,0,0,0.82) 0%,
-    rgba(0,0,0,0.2) 50%,
-    rgba(0,0,0,0.1) 100%
+    rgba(0, 0, 0, 0.82) 0%,
+    rgba(0, 0, 0, 0.2) 50%,
+    rgba(0, 0, 0, 0.1) 100%
   );
   pointer-events: none;
 }
 
-/* Top badges – smaller & tighter */
 .preview-top {
   position: absolute;
   top: 10px;
@@ -2458,7 +2455,7 @@ font-weight:600;
 
 .live-badge {
   background: #e50914;
-  color: white;
+  color: #ffffff;
   font-size: 11px;
   font-weight: 800;
   padding: 3px 8px;
@@ -2467,8 +2464,8 @@ font-weight:600;
 }
 
 .competition-badge {
-  background: rgba(0,0,0,0.55);
-  color: #fff;
+  background: rgba(0, 0, 0, 0.55);
+  color: #ffffff;
   font-size: 10px;
   font-weight: 600;
   padding: 3px 8px;
@@ -2476,14 +2473,13 @@ font-weight:600;
   backdrop-filter: blur(4px);
 }
 
-/* Bottom info – compact */
 .preview-bottom {
   position: absolute;
   bottom: 10px;
   left: 12px;
   right: 12px;
   z-index: 2;
-  color: white;
+  color: #ffffff;
 }
 
 .preview-time {
@@ -2511,62 +2507,76 @@ font-weight:600;
 
 .preview-date {
   font-size: 12px;
-  color: #ccc;
+  color: #cccccc;
   font-weight: 500;
 }
 
-/* Extra safety for very small screens */
 @media (max-width: 380px) {
   .match-preview-card {
     max-height: 190px;
   }
-  
+
   .preview-time {
     font-size: 13px;
   }
-  
+
   .preview-date {
     font-size: 11.5px;
   }
 }
 
+/* ===== Sticky Live Stage (Stays pinned while messages scroll underneath) ===== */
+.sticky-live-stage {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: #0d0f12;
+  padding: 8px 10px 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
 .live-match-card {
-    width: 100%;
-    background: #101827;
-    border: 1px solid #26364d;
-    border-radius: 16px;
-    padding: 15px;
-    margin: 15px 0;
-    box-sizing: border-box;
+  width: 100%;
+  background: #101827;
+  border: 1px solid #26364d;
+  border-radius: 16px;
+  padding: 12px;
+  margin: 10px 0 0;
+  box-sizing: border-box;
 }
 
 .live-match-card .watch {
-    width: 100%;
-    padding: 14px;
-    border: none;
-    border-radius: 10px;
-    background: #16a34a;
-    color: white;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: #16a34a;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
 }
 
 .yt-player-wrap {
-    display: none;
-    width: 100%;
-    margin-top: 12px;
-    aspect-ratio: 16 / 9;
-    overflow: hidden;
-    border-radius: 10px;
-    background: #000;
+  display: none;
+  width: 100%;
+  margin-top: 10px;
+  aspect-ratio: 16 / 9;
+  max-height: 220px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #000000;
+}
+
+.yt-player-wrap.is-open {
+  display: block;
 }
 
 .yt-player-wrap iframe {
-    width: 100%;
-    height: 100%;
-    border: none;
-    display: block;
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
 }
 
 </style>
@@ -3234,115 +3244,74 @@ style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">
 
 <div id="contestPage" class="page">
 
-<div class="total-date-label" style="color:#16a34a; font-weight:700; text-align:center; width:100%;">
-    LIVE MATCH
-</div>
-
-<!-- ========================= -->
-<!-- LIVE MATCH 1 -->
-<!-- ========================= -->
-
-<div class="card ai-tip-card">
-        
- <div class="card-top">
-    <div class="left-info">
-      <div class="upcoming-badge">ENDED</div>
+<div class="sticky-live-stage" id="stickyLiveStage">
+  <div class="card ai-tip-card" style="margin:0;">
+    <div class="card-top">
+      <div class="left-info">
+        <div class="upcoming-badge">ENDED</div>
+      </div>
+      <div class="hot">UEFA🏆LEAGUE</div>
     </div>
-    <div class="hot">UEFA🏆LEAGUE</div>
+
+    <div class="match-area">
+      <div class="team">
+        <div class="team-logo">
+          <img loading="lazy" src="https://s.sporty.net/common/main/res/7781c74f5d4dcb2ef3fda2bbe4ed67fb.png" alt="Spain">
+        </div>
+        <div class="team-name">Spain</div>
+      </div>
+
+      <div class="center">
+        <div class="minute" style="color:#ffffff;font-size:12px;font-weight:700;text-align:center;line-height:1.2;letter-spacing:0.5px;">
+          FULL TIME<br>
+          <span style="font-size:17px;">2 - 3</span>
+        </div>
+        <div class="vs">VS</div>
+        <div class="odds-box">
+          <span>Ended match</span>
+          <strong>.</strong>
+        </div>
+      </div>
+
+      <div class="team">
+        <div class="team-logo">
+          <img loading="lazy" src="https://s.sporty.net/common/main/res/e735ef619538ff8044becf53eb987c9d.png" alt="England">
+        </div>
+        <div class="team-name">England</div>
+      </div>
+    </div>
+
+    <div id="player-today-5" class="yt-player-wrap">
+      <iframe
+        id="iframe-today-5"
+        src=""
+        title="Live Match Stream"
+        allow="autoplay; encrypted-media; picture-in-picture"
+        allowfullscreen>
+      </iframe>
+    </div>
+
+    <div class="live-match-card">
+      <div class="buttons">
+        <button type="button" class="watch" disabled style="background:#3b3b3b;color:#9ca3af;cursor:not-allowed;">
+          ⚡️LIVE BY SPOTY
+        </button>
+
+        <button
+          type="button"
+          id="today5LiveBtn"
+          class="watch"
+          onclick="window.toggleToday5Player('https://www.youtube-nocookie.com/embed/I6SBMmglvl0?autoplay=1&playsinline=1')"
+          style="background:#DC2626;color:#fff;cursor:pointer;">
+          ▶️PLAY HIGHLIGHT
+        </button>
+
+        <button type="button" class="watch" disabled style="background:#3b3b3b;color:#9ca3af;cursor:not-allowed;">
+          🔞BET ON SPOTY
+        </button>
+      </div>
+    </div>
   </div>
-
-  <div class="match-area">
-    <div class="team">
-      <div class="team-logo">
-        <img loading="lazy" src="https://s.sporty.net/common/main/res/7781c74f5d4dcb2ef3fda2bbe4ed67fb.png" alt="Spain">
-      </div>
-      <div class="team-name">
-        Spain
-      </div>
-    </div>
-
-    <div class="center">
-<div class="minute" style="
-    color:#ffffff;
-    font-size:12px;
-    font-weight:700;
-    text-align:center;
-    line-height:1.2;
-    letter-spacing:0.5px;
-">
-    FULL TIME<br>
-    <span style="font-size:17px;">2 - 3</span>
-</div>
-      <div class="vs">VS</div>
-      <div class="odds-box">
-        <span>Ended match</span>
-        <strong>.</strong>
-      </div>
-    </div>
-
-    <div class="team">
-      <div class="team-logo">
-        <img loading="lazy" src="https://s.sporty.net/common/main/res/e735ef619538ff8044becf53eb987c9d.png" alt="England">
-      </div>
-      <div class="team-name">
-        England
-      </div>
-    </div>
-  </div>
-
-<!-- COLLAPSIBLE YOUTUBE LIVE PLAYER -->
-
-<div id="player-today-5" class="yt-player-wrap"
-
-style="display:none;margin:12px 0;border-radius:10px;overflow:hidden;background:#111;">
-
-<iframe
-
-id="iframe-today-5"
-
-width="100%"
-
-height="210"
-
-src=""
-
-title="Live Match Stream"
-
-frameborder="0"
-
-allow="autoplay; encrypted-media; picture-in-picture"
-
-allowfullscreen>
-
-</iframe>
-
-</div>
-
-<div class="live-match-card">
-
-<div class="buttons">
-<!-- ENABLED LIVE STREAM BUTTON -->
-
-<button class="watch" disabled
-style="background:#3b3b3b;color:#9ca3af;cursor:not-allowed;">
-⚡️LIVE BY SPOTY
-</button>
-
-<button type="button" class="watch"
-onclick="window.toggleToday5Player()"
-style="background:#DC2626;color:#fff;cursor:pointer;">
-▶️STREAM
-</button>
-
-<button class="watch" disabled
-style="background:#3b3b3b;color:#9ca3af;cursor:not-allowed;">
-🔞BET ON SPOTY
-</button>
-
-</div>
-
-</div>
-
 </div>
 
 <!-- Chat Room Container (Add id="chatRoomPage" or place inside your chat page wrapper) -->
@@ -6112,6 +6081,35 @@ function toggleToday5Player() {
       }
     };
   })();
+</script>
+
+<script>
+  window.toggleToday5Player = function (embedUrl) {
+    var player = document.getElementById("player-today-5");
+    var iframe = document.getElementById("iframe-today-5");
+    var button = document.getElementById("today5LiveBtn");
+    if (!player || !iframe) return;
+
+    var isOpen = player.classList.contains("is-open");
+
+    if (!isOpen) {
+      player.classList.add("is-open");
+      iframe.src =
+        embedUrl ||
+        "https://www.youtube-nocookie.com/embed/I6SBMmglvl0?autoplay=1&playsinline=1";
+      if (button) {
+        button.innerHTML = "✕ CLOSE LIVE";
+        button.style.background = "#16a34a";
+      }
+    } else {
+      player.classList.remove("is-open");
+      iframe.src = "";
+      if (button) {
+        button.innerHTML = "▶️PLAY HIGHLIGHT";
+        button.style.background = "#DC2626";
+      }
+    }
+  };
 </script>
 
 </body>
