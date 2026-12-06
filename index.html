@@ -2217,19 +2217,34 @@ font-weight:600;
     50% { opacity: 0.5; }
 }
 
+/* ========== PROFESSIONAL CHAT ROOM ========== */
 #tma-chat-sticky-wrap {
   position: sticky;
-  top: 6px;
-  z-index: 10; /* Low enough that top/bottom nav buttons always stay clickable above it */
+  top: 0;
+  z-index: 20;
   width: 100%;
+  background: #0d0f12;
+  padding-top: 6px;
+}
+
+.chat-title {
+  color: #16a34a;
+  font-weight: 700;
+  text-align: center;
+  width: 100%;
+  padding: 10px 0 8px;
+  background: #0d0f12;
+  position: sticky;
+  top: 0;
+  z-index: 21;
 }
 
 #tma-chat-box {
   display: flex;
   flex-direction: column;
-  height: calc(100vh - 165px);
-  min-height: 690px;
-  margin: 8px 10px 0 10px;
+  height: calc(100vh - 175px);
+  min-height: 620px;
+  margin: 0 10px;
   border-radius: 14px;
   overflow: hidden;
   background: #14171c;
@@ -2245,6 +2260,7 @@ font-weight:600;
   flex-direction: column;
   gap: 10px;
   background: #0d0f12;
+  -webkit-overflow-scrolling: touch;
 }
 
 .tma-status-note {
@@ -2285,7 +2301,6 @@ font-weight:600;
   min-width: 0;
 }
 
-/* Very small circle next to username (no Telegram photo) */
 .tma-avatar-circle {
   width: 13px;
   height: 13px;
@@ -2334,7 +2349,6 @@ font-weight:600;
   opacity: 0.85;
   cursor: pointer;
   padding: 0;
-  flex-shrink: 0;
 }
 
 .tma-quoted-reply {
@@ -2401,12 +2415,11 @@ font-weight:600;
   cursor: pointer;
 }
 
-.nav-item,
-#nav-chat-btn {
-  position: relative;
-  z-index: 9999 !important;
-  pointer-events: auto !important;
-  cursor: pointer;
+@media (max-width: 480px) {
+  #tma-chat-box {
+    height: calc(100vh - 160px);
+    min-height: 580px;
+  }
 }
 
 </style>
@@ -3187,31 +3200,27 @@ style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">
 
 </div>
 
+<!-- CHAT ROOM -->
 <div id="contestPage" class="page">
+  <div id="tma-chat-sticky-wrap">
+    <div class="chat-title">CHAT ROOM</div>
 
-<!-- Chat Room Container (Add id="chatRoomPage" or place inside your chat page wrapper) -->
-<div id="tma-chat-sticky-wrap">
-  <div class="total-date-label" style="color:#16a34a;font-weight:700;text-align:center;width:100%;">
-    CHAT ROOM 2
-  </div>
+    <div id="tma-chat-box">
+      <div id="tma-messages">
+        <div class="tma-status-note">Connecting to live chat...</div>
+      </div>
 
-  <div id="tma-chat-box">
-    <div id="tma-messages">
-      <div class="tma-status-note">Connecting to live chat...</div>
+      <div id="tma-reply-preview">
+        <span id="tma-reply-text"></span>
+        <button type="button" id="tma-cancel-reply">✕</button>
+      </div>
+
+      <form id="tma-chat-form">
+        <input type="text" id="tma-msg-input" placeholder="Message community..." autocomplete="off" maxlength="300" />
+        <button type="submit" id="tma-send-btn">Send</button>
+      </form>
     </div>
-
-    <div id="tma-reply-preview">
-      <span id="tma-reply-text"></span>
-      <button type="button" id="tma-cancel-reply" aria-label="Cancel reply">✕</button>
-    </div>
-
-    <form id="tma-chat-form">
-      <input type="text" id="tma-msg-input" placeholder="Message community..." autocomplete="off" maxlength="300" />
-      <button type="submit" id="tma-send-btn">Send</button>
-    </form>
   </div>
-</div>
-
 </div>
 
 <div id="earnPage" class="page">
@@ -5158,14 +5167,7 @@ setInterval(updateMatchClocks, 1000);
 <script type="module">
   import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
   import {
-    getFirestore,
-    collection,
-    addDoc,
-    query,
-    orderBy,
-    limit,
-    onSnapshot,
-    serverTimestamp
+    getFirestore, collection, addDoc, query, orderBy, limit, onSnapshot, serverTimestamp
   } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
   const firebaseConfig = {
@@ -5181,57 +5183,15 @@ setInterval(updateMatchClocks, 1000);
   const db = getFirestore(app);
   const messagesRef = collection(db, "tma_chat");
 
-  // Keeps your Chat room nav button working globally
-  window.openChatRoom = function (btnEl) {
-  document.querySelectorAll(".nav-item").forEach((item) => item.classList.remove("active"));
-  if (btnEl) btnEl.classList.add("active");
-
-  const chatWrap = document.getElementById("tma-chat-sticky-wrap");
-  const parentPage = chatWrap ? chatWrap.closest(".page") : null;
-
-  if (parentPage) {
-    document.querySelectorAll(".page").forEach((p) => {
-      p.classList.remove("active-page", "active");
-      p.style.removeProperty("display"); // Never trap other tabs with inline display:none
-    });
-    parentPage.classList.add("active-page");
-    parentPage.style.display = "block";
-  }
-
-  if (chatWrap) {
-    chatWrap.scrollIntoView({ behavior: "smooth", block: "start" });
-  }
-  const msgs = document.getElementById("tma-messages");
-  if (msgs) msgs.scrollTop = msgs.scrollHeight;
-};
-
-// Safety cleanup: Whenever ANY other nav/tab button (like "Today") is clicked,
-// clear any inline display style on the chat page so tab switching never gets stuck.
-document.addEventListener("click", (e) => {
-  const clickedBtn = e.target.closest("button, .nav-item, [data-tab], [data-page]");
-  if (!clickedBtn) return;
-
-  const isChatBtn = clickedBtn.getAttribute("onclick")?.includes("openChatRoom");
-  if (!isChatBtn) {
-    const chatWrap = document.getElementById("tma-chat-sticky-wrap");
-    const parentPage = chatWrap ? chatWrap.closest(".page") : null;
-    if (parentPage) {
-      parentPage.style.removeProperty("display");
-    }
-  }
-}, true);
-
-    if (chatWrap) {
-      chatWrap.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-    const msgs = document.getElementById("tma-messages");
-    if (msgs) msgs.scrollTop = msgs.scrollHeight;
-  };
+  // ========== PUT YOUR BOT DETAILS HERE ==========
+  const BOT_TOKEN = "YOUR_BOT_TOKEN_HERE";
+  const BOT_USERNAME = "YourBotUsername";
+  const MINI_APP_NAME = "app";
+  // ==============================================
 
   const tg = window.Telegram?.WebApp;
   if (tg) {
-    tg.ready();
-    tg.expand();
+    try { tg.ready(); tg.expand(); } catch (_) {}
   }
 
   const tgUser = tg?.initDataUnsafe?.user || {
@@ -5249,9 +5209,7 @@ document.addEventListener("click", (e) => {
   function countryCodeToFlag(code) {
     const clean = String(code || "").trim().toUpperCase();
     if (!/^[A-Z]{2}$/.test(clean)) return "";
-    return String.fromCodePoint(
-      ...[...clean].map((c) => 0x1F1E6 + c.charCodeAt(0) - 65)
-    );
+    return String.fromCodePoint(...[...clean].map(c => 0x1F1E6 + c.charCodeAt(0) - 65));
   }
 
   async function detectUserCountry() {
@@ -5267,13 +5225,11 @@ document.addEventListener("click", (e) => {
       }
     } catch (_) {}
   }
-
   detectUserCountry();
 
   const USER_COLORS = [
-    "#f87171", "#fb923c", "#facc15", "#4ade80",
-    "#2dd4bf", "#38bdf8", "#818cf8", "#c084fc",
-    "#f472b6", "#a3e635", "#22d3ee", "#e879f9"
+    "#f87171","#fb923c","#facc15","#4ade80","#2dd4bf","#38bdf8",
+    "#818cf8","#c084fc","#f472b6","#a3e635","#22d3ee","#e879f9"
   ];
 
   function getColorForUser(userId) {
@@ -5293,14 +5249,35 @@ document.addEventListener("click", (e) => {
 
   function formatSentTime(createdAt, clientTime) {
     let d = null;
-    if (createdAt && typeof createdAt.toDate === "function") {
-      d = createdAt.toDate();
-    } else if (typeof clientTime === "number" && clientTime > 0) {
-      d = new Date(clientTime);
-    } else {
-      d = new Date();
-    }
+    if (createdAt && typeof createdAt.toDate === "function") d = createdAt.toDate();
+    else if (typeof clientTime === "number" && clientTime > 0) d = new Date(clientTime);
+    else d = new Date();
     return d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  }
+
+  async function sendReplyNotification(originalUserId, replierName) {
+    if (String(originalUserId) === String(currentUser.id)) return;
+    if (!BOT_TOKEN || BOT_TOKEN === "YOUR_BOT_TOKEN_HERE") return;
+
+    const deepLink = `https://t.me/${BOT_USERNAME}/${MINI_APP_NAME}?startapp=chat`;
+    const text = `💬 <b>${escapeHTML(replierName)}</b> replied to your message in AI Football Predictions`;
+
+    try {
+      await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          chat_id: originalUserId,
+          text: text,
+          parse_mode: "HTML",
+          reply_markup: {
+            inline_keyboard: [[{ text: "Open Chat Room", url: deepLink }]]
+          }
+        })
+      });
+    } catch (err) {
+      console.log("Notification failed:", err);
+    }
   }
 
   let replyingTo = null;
@@ -5314,7 +5291,6 @@ document.addEventListener("click", (e) => {
   const q = query(messagesRef, orderBy("createdAt", "asc"), limit(50));
   onSnapshot(q, (snapshot) => {
     messagesEl.innerHTML = "";
-
     if (snapshot.empty) {
       messagesEl.innerHTML = `<div class="tma-status-note">No messages yet. Say hello!</div>`;
       return;
@@ -5334,10 +5310,7 @@ document.addEventListener("click", (e) => {
 
       const safeText = escapeHTML(data.text || "");
       const safeName = escapeHTML(data.userName || "User");
-
-      const flagHTML = flagEmoji
-        ? `<span class="tma-country-flag" title="${flagTitle}">${flagEmoji}</span>`
-        : "";
+      const flagHTML = flagEmoji ? `<span class="tma-country-flag" title="${flagTitle}">${flagEmoji}</span>` : "";
 
       let replyHTML = "";
       if (data.replyTo) {
@@ -5346,8 +5319,7 @@ document.addEventListener("click", (e) => {
           <div class="tma-quoted-reply" style="border-left-color:${quotedColor};">
             <strong style="color:${quotedColor};">${escapeHTML(data.replyTo.name || "")}:</strong>
             <span>${escapeHTML(data.replyTo.text || "")}</span>
-          </div>
-        `;
+          </div>`;
       }
 
       bubble.innerHTML = `
@@ -5363,8 +5335,7 @@ document.addEventListener("click", (e) => {
           </div>
         </div>
         ${replyHTML}
-        <div class="tma-msg-text">${safeText}</div>
-      `;
+        <div class="tma-msg-text">${safeText}</div>`;
 
       bubble.querySelector(".tma-reply-btn").addEventListener("click", () => {
         replyingTo = {
@@ -5395,9 +5366,7 @@ document.addEventListener("click", (e) => {
     const text = inputEl.value.trim();
     if (!text) return;
 
-    if (!currentUser.countryCode) {
-      await detectUserCountry();
-    }
+    if (!currentUser.countryCode) await detectUserCountry();
 
     inputEl.value = "";
     const replyPayload = replyingTo;
@@ -5415,6 +5384,10 @@ document.addEventListener("click", (e) => {
         clientTime: Date.now(),
         createdAt: serverTimestamp()
       });
+
+      if (replyPayload && replyPayload.userId) {
+        sendReplyNotification(replyPayload.userId, currentUser.name);
+      }
     } catch (err) {
       alert("Message failed to send: " + err.message);
     }
@@ -5422,45 +5395,9 @@ document.addEventListener("click", (e) => {
 
   function escapeHTML(str) {
     return String(str).replace(/[&<>"']/g, (m) => ({
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#39;"
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
     }[m]));
   }
-</script>
-
-<script>
-function toggleToday5Player() {
-
-    const player = document.getElementById("player-today-5");
-    const iframe = document.getElementById("iframe-today-5");
-    const button = document.getElementById("today5LiveBtn");
-
-    if (player.style.display === "none" || player.style.display === "") {
-
-        // OPEN LIVE MATCH
-        player.style.display = "block";
-
-        iframe.src = "https://www.youtube-nocookie.com/embed/I6SBMmglvl0?autoplay=1";
-
-        button.innerHTML = "✕ CLOSE LIVE";
-        button.style.background = "#dc2626";
-
-    } else {
-
-        // CLOSE LIVE MATCH
-        player.style.display = "none";
-
-        // Stop video playback
-        iframe.src = "";
-
-        button.innerHTML = "▶️ WATCH LIVE";
-        button.style.background = "#16a34a";
-
-    }
-}
 </script>
 
 <script>
