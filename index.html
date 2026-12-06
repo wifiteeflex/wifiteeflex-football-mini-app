@@ -5186,11 +5186,11 @@ setInterval(updateMatchClocks, 1000);
   const db = getFirestore(app);
   const messagesRef = collection(db, "tma_chat");
 
-  // ========== PUT YOUR BOT DETAILS HERE ==========
+  // ========== BOT SETTINGS ==========
   const BOT_TOKEN = "8455848778:AAFQIScSNyhxvOxnRbm8eGqnGSzGeps3rRY";
-  const BOT_USERNAME = "LiveFootballMiniApp_bot";   // ← only the username (no https://)
-  const MINI_APP_NAME = "app";                      // ← change to your real short name if different
-  // ==============================================
+  const BOT_USERNAME = "LiveFootballMiniApp_bot";
+  const MINI_APP_NAME = "app";
+  // ==================================
 
   const tg = window.Telegram?.WebApp;
   if (tg) {
@@ -5204,7 +5204,7 @@ setInterval(updateMatchClocks, 1000);
 
   const currentUser = {
     id: String(tgUser.id),
-    name: tgUser.username ? `@${tgUser.username}` : tgUser.first_name,
+    name: tgUser.username ? `@${tgUser.username}` : (tgUser.first_name || "Guest"),
     countryCode: sessionStorage.getItem("tma_country_code") || "",
     countryName: sessionStorage.getItem("tma_country_name") || ""
   };
@@ -5258,9 +5258,15 @@ setInterval(updateMatchClocks, 1000);
     return d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
   }
 
+  function escapeHTML(str) {
+    return String(str).replace(/[&<>"']/g, (m) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[m]));
+  }
+
   async function sendReplyNotification(originalUserId, replierName) {
     if (String(originalUserId) === String(currentUser.id)) return;
-    if (!BOT_TOKEN || BOT_TOKEN === "YOUR_BOT_TOKEN_HERE") return;
+    if (!BOT_TOKEN) return;
 
     const deepLink = `https://t.me/${BOT_USERNAME}/${MINI_APP_NAME}?startapp=chat`;
     const text = `💬 <b>${escapeHTML(replierName)}</b> replied to your message in AI Football Predictions`;
@@ -5283,7 +5289,7 @@ setInterval(updateMatchClocks, 1000);
     }
   }
 
-  let replyingTo = null;
+  // ===== DOM ELEMENTS =====
   const messagesEl = document.getElementById("tma-messages");
   const formEl = document.getElementById("tma-chat-form");
   const inputEl = document.getElementById("tma-msg-input");
@@ -5291,171 +5297,131 @@ setInterval(updateMatchClocks, 1000);
   const replyTextEl = document.getElementById("tma-reply-text");
   const cancelReplyBtn = document.getElementById("tma-cancel-reply");
 
-  const q = query(messagesRef, orderBy("createdAt", "asc"), limit(50));
-  onSnapshot(q, (snapshot) => {
-    messagesEl.innerHTML = "";
-    if (snapshot.empty) {
-      messagesEl.innerHTML = `<div class="tma-status-note">No messages yet. Say hello!</div>`;
-      return;
-    }
+  let replyingTo = null;
 
-    snapshot.forEach((doc) => {
-      const data = doc.data();
-      const senderId = String(data.userId || "");
-      const isMine = senderId === currentUser.id;
-      const userColor = getColorForUser(senderId || data.userName);
-      const flagEmoji = countryCodeToFlag(data.countryCode);
-      const flagTitle = escapeHTML(data.countryName || data.countryCode || "");
-      const sentTime = formatSentTime(data.createdAt, data.clientTime);
+  // ===== LOAD MESSAGES =====
+  if (messagesEl) {
+    const q = query(messagesRef, orderBy("createdAt", "asc"), limit(50));
 
-      const bubble = document.createElement("div");
-      bubble.className = `tma-msg ${isMine ? "mine" : ""}`;
+    onSnapshot(q, (snapshot) => {
+      messagesEl.innerHTML = "";
 
-      const safeText = escapeHTML(data.text || "");
-      const safeName = escapeHTML(data.userName || "User");
-      const flagHTML = flagEmoji ? `<span class="tma-country-flag" title="${flagTitle}">${flagEmoji}</span>` : "";
-
-      let replyHTML = "";
-      if (data.replyTo) {
-        const quotedColor = getColorForUser(data.replyTo.userId || data.replyTo.name);
-        replyHTML = `
-          <div class="tma-quoted-reply" style="border-left-color:${quotedColor};">
-            <strong style="color:${quotedColor};">${escapeHTML(data.replyTo.name || "")}:</strong>
-            <span>${escapeHTML(data.replyTo.text || "")}</span>
-          </div>`;
+      if (snapshot.empty) {
+        messagesEl.innerHTML = `<div class="tma-status-note">No messages yet. Say hello!</div>`;
+        return;
       }
 
-      bubble.innerHTML = `
-        <div class="tma-msg-header">
-          <div class="tma-user-row">
-            ${renderSmallCircle(data.userName || "User", userColor)}
-            <span class="tma-msg-author" style="color:${userColor};">${safeName}</span>
-            ${flagHTML}
-          </div>
-          <div class="tma-header-right">
-            <span class="tma-msg-time">${escapeHTML(sentTime)}</span>
-            <button type="button" class="tma-reply-btn">Reply</button>
-          </div>
-        </div>
-        ${replyHTML}
-        <div class="tma-msg-text">${safeText}</div>`;
+      snapshot.forEach((doc) => {
+        const data = doc.data();
+        const senderId = String(data.userId || "");
+        const isMine = senderId === currentUser.id;
+        const userColor = getColorForUser(senderId || data.userName);
+        const flagEmoji = countryCodeToFlag(data.countryCode);
+        const flagTitle = escapeHTML(data.countryName || data.countryCode || "");
+        const sentTime = formatSentTime(data.createdAt, data.clientTime);
 
-      bubble.querySelector(".tma-reply-btn").addEventListener("click", () => {
-        replyingTo = {
-          userId: senderId,
-          name: data.userName || "User",
-          text: String(data.text || "").slice(0, 60)
-        };
-        replyTextEl.textContent = `Replying to ${replyingTo.name}: "${replyingTo.text}"`;
-        replyBarEl.style.display = "flex";
-        inputEl.focus();
+        const bubble = document.createElement("div");
+        bubble.className = `tma-msg ${isMine ? "mine" : ""}`;
+
+        const safeText = escapeHTML(data.text || "");
+        const safeName = escapeHTML(data.userName || "User");
+        const flagHTML = flagEmoji ? `<span class="tma-country-flag" title="${flagTitle}">${flagEmoji}</span>` : "";
+
+        let replyHTML = "";
+        if (data.replyTo) {
+          const quotedColor = getColorForUser(data.replyTo.userId || data.replyTo.name);
+          replyHTML = `
+            <div class="tma-quoted-reply" style="border-left-color:${quotedColor};">
+              <strong style="color:${quotedColor};">${escapeHTML(data.replyTo.name || "")}:</strong>
+              <span>${escapeHTML(data.replyTo.text || "")}</span>
+            </div>`;
+        }
+
+        bubble.innerHTML = `
+          <div class="tma-msg-header">
+            <div class="tma-user-row">
+              ${renderSmallCircle(data.userName || "User", userColor)}
+              <span class="tma-msg-author" style="color:${userColor};">${safeName}</span>
+              ${flagHTML}
+            </div>
+            <div class="tma-header-right">
+              <span class="tma-msg-time">${escapeHTML(sentTime)}</span>
+              <button type="button" class="tma-reply-btn">Reply</button>
+            </div>
+          </div>
+          ${replyHTML}
+          <div class="tma-msg-text">${safeText}</div>`;
+
+        const replyBtn = bubble.querySelector(".tma-reply-btn");
+        if (replyBtn) {
+          replyBtn.addEventListener("click", () => {
+            replyingTo = {
+              userId: senderId,
+              name: data.userName || "User",
+              text: String(data.text || "").slice(0, 60)
+            };
+            if (replyTextEl) replyTextEl.textContent = `Replying to ${replyingTo.name}: "${replyingTo.text}"`;
+            if (replyBarEl) replyBarEl.style.display = "flex";
+            if (inputEl) inputEl.focus();
+          });
+        }
+
+        messagesEl.appendChild(bubble);
       });
 
-      messagesEl.appendChild(bubble);
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    }, (err) => {
+      console.error("Firebase error:", err);
+      messagesEl.innerHTML = `<div class="tma-status-note" style="color:#f87171;">Error: ${escapeHTML(err.message)}</div>`;
     });
+  }
 
-    messagesEl.scrollTop = messagesEl.scrollHeight;
-  }, (err) => {
-    messagesEl.innerHTML = `<div class="tma-status-note" style="color:#f87171;">Error loading chat: ${escapeHTML(err.message)}</div>`;
-  });
+  // ===== CANCEL REPLY =====
+  if (cancelReplyBtn) {
+    cancelReplyBtn.addEventListener("click", () => {
+      replyingTo = null;
+      if (replyBarEl) replyBarEl.style.display = "none";
+    });
+  }
 
-  cancelReplyBtn.addEventListener("click", () => {
-    replyingTo = null;
-    replyBarEl.style.display = "none";
-  });
-
+  // ===== SEND MESSAGE =====
   if (formEl) {
-  formEl.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    e.stopPropagation();
+    formEl.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      e.stopPropagation();
 
-    const text = inputEl ? inputEl.value.trim() : "";
-    if (!text) {
-      alert("Please type a message");
-      return;
-    }
+      const text = inputEl ? inputEl.value.trim() : "";
+      if (!text) return;
 
-    // Make sure we have a user
-    if (!currentUser.id || currentUser.id.startsWith("guest_")) {
-      alert("Telegram user not detected. Please close and reopen the Mini App.");
-      return;
-    }
-
-    if (!currentUser.countryCode) {
-      await detectUserCountry();
-    }
-
-    if (inputEl) inputEl.value = "";
-    const replyPayload = replyingTo;
-    replyingTo = null;
-    if (replyBarEl) replyBarEl.style.display = "none";
-
-    try {
-      console.log("Sending message as:", currentUser);
-
-      await addDoc(messagesRef, {
-        userId: currentUser.id,
-        userName: currentUser.name,
-        countryCode: currentUser.countryCode || "",
-        countryName: currentUser.countryName || "",
-        text: text,
-        replyTo: replyPayload || null,
-        clientTime: Date.now(),
-        createdAt: serverTimestamp()
-      });
-
-      console.log("Message sent successfully");
-
-      if (replyPayload && replyPayload.userId) {
-        sendReplyNotification(replyPayload.userId, currentUser.name);
+      if (!currentUser.countryCode) {
+        await detectUserCountry();
       }
-    } catch (err) {
-      console.error("Send error:", err);
-      alert("Message failed to send: " + err.message);
-    }
-  });
-} else {
-  console.error("Chat form not found!");
-}
 
-    e.preventDefault();
-    const text = inputEl.value.trim();
-    if (!text) return;
+      if (inputEl) inputEl.value = "";
+      const replyPayload = replyingTo;
+      replyingTo = null;
+      if (replyBarEl) replyBarEl.style.display = "none";
 
-    if (!currentUser.countryCode) await detectUserCountry();
+      try {
+        await addDoc(messagesRef, {
+          userId: currentUser.id,
+          userName: currentUser.name,
+          countryCode: currentUser.countryCode || "",
+          countryName: currentUser.countryName || "",
+          text: text,
+          replyTo: replyPayload || null,
+          clientTime: Date.now(),
+          createdAt: serverTimestamp()
+        });
 
-console.log("Chat form found:", !!formEl);
-console.log("Current user:", currentUser);
-
-    inputEl.value = "";
-    const replyPayload = replyingTo;
-    replyingTo = null;
-    replyBarEl.style.display = "none";
-
-    try {
-      await addDoc(messagesRef, {
-        userId: currentUser.id,
-        userName: currentUser.name,
-        countryCode: currentUser.countryCode,
-        countryName: currentUser.countryName,
-        text: text,
-        replyTo: replyPayload,
-        clientTime: Date.now(),
-        createdAt: serverTimestamp()
-      });
-
-      if (replyPayload && replyPayload.userId) {
-        sendReplyNotification(replyPayload.userId, currentUser.name);
+        if (replyPayload && replyPayload.userId) {
+          sendReplyNotification(replyPayload.userId, currentUser.name);
+        }
+      } catch (err) {
+        console.error("Send error:", err);
+        alert("Message failed to send: " + err.message);
       }
-    } catch (err) {
-      alert("Message failed to send: " + err.message);
-    }
-  });
-
-  function escapeHTML(str) {
-    return String(str).replace(/[&<>"']/g, (m) => ({
-      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-    }[m]));
+    });
   }
 </script>
 
