@@ -2217,34 +2217,41 @@ font-weight:600;
     50% { opacity: 0.5; }
 }
 
-/* ===== FORCE PROFESSIONAL CHAT ===== */
+/* ========== PROFESSIONAL CHAT ROOM ========== */
 #tma-chat-sticky-wrap {
   position: sticky !important;
   top: 0 !important;
   z-index: 30 !important;
+  width: 100% !important;
   background: #0d0f12 !important;
-  padding-top: 8px !important;
+  padding-top: 6px !important;
 }
 
 .chat-title {
   color: #16a34a !important;
   font-weight: 700 !important;
   text-align: center !important;
+  width: 100% !important;
   padding: 12px 0 10px !important;
   background: #0d0f12 !important;
   font-size: 15px !important;
   letter-spacing: 0.5px !important;
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 31 !important;
 }
 
 #tma-chat-box {
   display: flex !important;
   flex-direction: column !important;
-  height: calc(100vh - 180px) !important;
+  height: calc(100vh - 175px) !important;
+  min-height: 600px !important;
   margin: 0 10px 10px !important;
   border-radius: 16px !important;
   overflow: hidden !important;
   background: #14171c !important;
-  border: 1px solid rgba(255,255,255,0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  color: #ffffff !important;
 }
 
 #tma-messages {
@@ -2255,6 +2262,15 @@ font-weight:600;
   flex-direction: column !important;
   gap: 12px !important;
   background: #0d0f12 !important;
+  -webkit-overflow-scrolling: touch !important;
+}
+
+.tma-status-note {
+  text-align: center !important;
+  font-size: 13px !important;
+  color: #9ca3af !important;
+  margin: auto 0 !important;
+  padding: 20px !important;
 }
 
 .tma-msg {
@@ -2263,25 +2279,63 @@ font-weight:600;
   border-radius: 16px !important;
   background: #1f242d !important;
   align-self: flex-start !important;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.25) !important;
+  word-wrap: break-word !important;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3) !important;
 }
 
 .tma-msg.mine {
   background: #153622 !important;
-  border: 1px solid rgba(22, 163, 74, 0.4) !important;
+  border: 1px solid rgba(22, 163, 74, 0.45) !important;
   align-self: flex-end !important;
 }
 
-.tma-msg-author {
-  font-size: 12px !important;
-  font-weight: 700 !important;
+.tma-msg-header {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  gap: 10px !important;
+  margin-bottom: 4px !important;
 }
 
-.tma-msg-text {
-  font-size: 14.5px !important;
-  line-height: 1.4 !important;
-  color: #f1f5f9 !important;
-  margin-top: 2px !important;
+.tma-user-row {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  min-width: 0 !important;
+}
+
+.tma-avatar-circle {
+  width: 14px !important;
+  height: 14px !important;
+  border-radius: 50% !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 8px !important;
+  font-weight: 800 !important;
+  color: #0d0f12 !important;
+  flex-shrink: 0 !important;
+}
+
+.tma-msg-author {
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+.tma-country-flag {
+  font-size: 13px !important;
+  line-height: 1 !important;
+  flex-shrink: 0 !important;
+}
+
+.tma-header-right {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  flex-shrink: 0 !important;
 }
 
 .tma-msg-time {
@@ -2291,9 +2345,11 @@ font-weight:600;
 
 .tma-reply-btn {
   font-size: 11px !important;
-  color: #94a3b8 !important;
   background: none !important;
   border: none !important;
+  color: #94a3b8 !important;
+  opacity: 0.9 !important;
+  cursor: pointer !important;
   padding: 0 !important;
 }
 
@@ -2302,8 +2358,34 @@ font-weight:600;
   padding: 5px 10px !important;
   margin-bottom: 6px !important;
   border-left: 3px solid #38bdf8 !important;
-  background: rgba(0,0,0,0.3) !important;
+  background: rgba(0, 0, 0, 0.3) !important;
   border-radius: 6px !important;
+}
+
+.tma-msg-text {
+  font-size: 14.5px !important;
+  line-height: 1.4 !important;
+  color: #f1f5f9 !important;
+  margin-top: 2px !important;
+}
+
+#tma-reply-preview {
+  display: none;
+  padding: 8px 12px !important;
+  background: #1f242d !important;
+  border-top: 1px solid rgba(255,255,255,0.1) !important;
+  font-size: 12px !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+#tma-cancel-reply {
+  background: none !important;
+  border: none !important;
+  color: #ffffff !important;
+  font-size: 16px !important;
+  cursor: pointer !important;
 }
 
 #tma-chat-form {
@@ -2319,19 +2401,28 @@ font-weight:600;
   padding: 11px 16px !important;
   border-radius: 22px !important;
   border: 1px solid rgba(255,255,255,0.12) !important;
+  outline: none !important;
   background: #0d0f12 !important;
-  color: #fff !important;
+  color: #ffffff !important;
   font-size: 14px !important;
 }
 
 #tma-send-btn {
   padding: 0 18px !important;
   border-radius: 22px !important;
-  background: #16a34a !important;
-  color: #fff !important;
-  font-weight: 700 !important;
   border: none !important;
+  background: #16a34a !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
   font-size: 14px !important;
+  cursor: pointer !important;
+}
+
+@media (max-width: 480px) {
+  #tma-chat-box {
+    height: calc(100vh - 165px) !important;
+    min-height: 560px !important;
+  }
 }
 
 </style>
@@ -3115,7 +3206,7 @@ style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">
 <!-- CHAT ROOM -->
 <div id="contestPage" class="page">
   <div id="tma-chat-sticky-wrap">
-    <div class="chat-title">CHAT ROOM</div>
+    <div class="chat-title">CHAT ROOM MATE</div>
 
     <div id="tma-chat-box">
       <div id="tma-messages">
@@ -5097,8 +5188,8 @@ setInterval(updateMatchClocks, 1000);
 
   // ========== PUT YOUR BOT DETAILS HERE ==========
   const BOT_TOKEN = "8455848778:AAFQIScSNyhxvOxnRbm8eGqnGSzGeps3rRY";
-  const BOT_USERNAME = "https://t.me/LiveFootballMiniApp_bot";
-  const MINI_APP_NAME = "AI Football Predictions";
+  const BOT_USERNAME = "LiveFootballMiniApp_bot";   // ← only the username (no https://)
+  const MINI_APP_NAME = "app";                      // ← change to your real short name if different
   // ==============================================
 
   const tg = window.Telegram?.WebApp;
