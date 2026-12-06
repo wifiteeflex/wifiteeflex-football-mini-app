@@ -5364,12 +5364,68 @@ setInterval(updateMatchClocks, 1000);
     replyBarEl.style.display = "none";
   });
 
+  if (formEl) {
   formEl.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+
+    const text = inputEl ? inputEl.value.trim() : "";
+    if (!text) {
+      alert("Please type a message");
+      return;
+    }
+
+    // Make sure we have a user
+    if (!currentUser.id || currentUser.id.startsWith("guest_")) {
+      alert("Telegram user not detected. Please close and reopen the Mini App.");
+      return;
+    }
+
+    if (!currentUser.countryCode) {
+      await detectUserCountry();
+    }
+
+    if (inputEl) inputEl.value = "";
+    const replyPayload = replyingTo;
+    replyingTo = null;
+    if (replyBarEl) replyBarEl.style.display = "none";
+
+    try {
+      console.log("Sending message as:", currentUser);
+
+      await addDoc(messagesRef, {
+        userId: currentUser.id,
+        userName: currentUser.name,
+        countryCode: currentUser.countryCode || "",
+        countryName: currentUser.countryName || "",
+        text: text,
+        replyTo: replyPayload || null,
+        clientTime: Date.now(),
+        createdAt: serverTimestamp()
+      });
+
+      console.log("Message sent successfully");
+
+      if (replyPayload && replyPayload.userId) {
+        sendReplyNotification(replyPayload.userId, currentUser.name);
+      }
+    } catch (err) {
+      console.error("Send error:", err);
+      alert("Message failed to send: " + err.message);
+    }
+  });
+} else {
+  console.error("Chat form not found!");
+}
+
     e.preventDefault();
     const text = inputEl.value.trim();
     if (!text) return;
 
     if (!currentUser.countryCode) await detectUserCountry();
+
+console.log("Chat form found:", !!formEl);
+console.log("Current user:", currentUser);
 
     inputEl.value = "";
     const replyPayload = replyingTo;
