@@ -3037,7 +3037,7 @@ setInterval(updateMatchClocks, 1000);
 })();
 </script>
 
-<!-- FIREBASE CHAT + REPLY + INSTANT SEND + DELETE -->
+<!-- FIREBASE CHAT + REPLY + INSTANT SEND + DELETE + PAGINATION + SENT & INCOMING SOUND -->
 <script type="module">
   import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
   import {
@@ -3049,6 +3049,8 @@ setInterval(updateMatchClocks, 1000);
     query,
     orderBy,
     limit,
+    startAfter,
+    getDocs,
     onSnapshot,
     serverTimestamp
   } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
@@ -3065,6 +3067,72 @@ setInterval(updateMatchClocks, 1000);
   const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
   const db = getFirestore(app);
   const messagesRef = collection(db, "tma_chat");
+
+  const INITIAL_LIMIT = 100;
+  const OLDER_BATCH_SIZE = 100;
+
+  let audioCtx = null;
+  function getAudioContext() {
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContextClass) return null;
+    if (!audioCtx) {
+      audioCtx = new AudioContextClass();
+    }
+    if (audioCtx.state === "suspended") {
+      audioCtx.resume();
+    }
+    return audioCtx;
+  }
+
+  function playSentSound() {
+    try {
+      const ctx = getAudioContext();
+      if (!ctx) return;
+
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(520, now);
+      osc.frequency.exponentialRampToValueAtTime(880, now + 0.09);
+
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.14, now + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.11);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+
+      osc.start(now);
+      osc.stop(now + 0.12);
+    } catch (_) {}
+  }
+
+  function playIncomingSound() {
+    try {
+      const ctx = getAudioContext();
+      if (!ctx) return;
+
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(640, now);
+      osc.frequency.exponentialRampToValueAtTime(480, now + 0.12);
+
+      gain.gain.setValueAtTime(0.0008, now);
+      gain.gain.linearRampToValueAtTime(0.06, now + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0005, now + 0.14);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+
+      osc.start(now);
+      osc.stop(now + 0.15);
+    } catch (_) {}
+  }
 
   const tg = window.Telegram?.WebApp;
   if (tg) {
@@ -3164,7 +3232,12 @@ setInterval(updateMatchClocks, 1000);
 
   let replyingTo = null;
   let serverMessages = [];
+  let olderMessages = [];
   let pendingMessages = [];
+  let hasMoreOlder = true;
+  let loadingOlder = false;
+  let hasLoadedInitialSnapshot = false;
+  const seenMessageIds = new Set();
 
   const messagesEl = document.getElementById("tma-messages");
   const formEl = document.getElementById("tma-chat-form");
@@ -3250,7 +3323,8 @@ setInterval(updateMatchClocks, 1000);
         try {
           await deleteDoc(doc(db, "tma_chat", id));
           serverMessages = serverMessages.filter((m) => m.id !== id);
-          renderAllMessages();
+          olderMessages = olderMessages.filter((m) => m.id !== id);
+          renderAllMessages({ scrollToBottom: false });
         } catch (err) {
           console.error("Delete error:", err);
           alert("Could not delete message: " + err.message);
@@ -3261,17 +3335,70 @@ setInterval(updateMatchClocks, 1000);
     return bubble;
   }
 
-  function renderAllMessages() {
+  async function loadOlderMessages() {
+    if (loadingOlder || !hasMoreOlder) return;
+    const allLoaded = [...olderMessages, ...serverMessages];
+    if (!allLoaded.length) return;
+
+    const earliestTime = Math.min(...allLoaded.map((m) => Number(m.data.clientTime || 0)).filter(Boolean));
+    if (!earliestTime) return;
+
+    loadingOlder = true;
+    renderAllMessages({ scrollToBottom: false });
+
+    try {
+      const olderQuery = query(
+        messagesRef,
+        orderBy("clientTime", "desc"),
+        startAfter(earliestTime),
+        limit(OLDER_BATCH_SIZE)
+      );
+      const snap = await getDocs(olderQuery);
+      if (snap.empty) {
+        hasMoreOlder = false;
+      } else {
+        const fetched = snap.docs.map((d) => {
+          seenMessageIds.add(d.id);
+          return {
+            id: d.id,
+            data: d.data(),
+            isPending: false
+          };
+        });
+        const existingIds = new Set([...olderMessages, ...serverMessages].map((m) => m.id));
+        const uniqueNew = fetched.filter((item) => !existingIds.has(item.id));
+        olderMessages = [...uniqueNew, ...olderMessages];
+        if (snap.docs.length < OLDER_BATCH_SIZE) {
+          hasMoreOlder = false;
+        }
+      }
+    } catch (err) {
+      console.error("Load older error:", err);
+    } finally {
+      loadingOlder = false;
+      renderAllMessages({ preserveScroll: true });
+    }
+  }
+
+  function renderAllMessages({ scrollToBottom = true, preserveScroll = false } = {}) {
     if (!messagesEl) return;
 
+    const prevScrollHeight = messagesEl.scrollHeight;
+    const prevScrollTop = messagesEl.scrollTop;
+
+    const byId = new Map();
+    [...olderMessages, ...serverMessages].forEach((m) => {
+      if (m.id) byId.set(m.id, m);
+    });
+
     const serverKeys = new Set(
-      serverMessages.map((m) => `${m.data.userId || ""}::${m.data.clientTime || ""}::${m.data.text || ""}`)
+      Array.from(byId.values()).map((m) => `${m.data.userId || ""}::${m.data.clientTime || ""}::${m.data.text || ""}`)
     );
     pendingMessages = pendingMessages.filter(
       (p) => !serverKeys.has(`${p.data.userId || ""}::${p.data.clientTime || ""}::${p.data.text || ""}`)
     );
 
-    const combined = [...serverMessages, ...pendingMessages].sort(
+    const combined = [...Array.from(byId.values()), ...pendingMessages].sort(
       (a, b) => Number(a.data.clientTime || 0) - Number(b.data.clientTime || 0)
     );
 
@@ -3281,34 +3408,67 @@ setInterval(updateMatchClocks, 1000);
       return;
     }
 
+    if (hasMoreOlder) {
+      const loadBtn = document.createElement("button");
+      loadBtn.type = "button";
+      loadBtn.textContent = loadingOlder ? "Loading older messages..." : "Load older messages";
+      loadBtn.disabled = loadingOlder;
+      loadBtn.style.cssText =
+        "align-self:center;padding:6px 12px;border-radius:12px;border:1px solid rgba(255,255,255,0.14);background:#1f242d;color:#e2e8f0;font-size:12px;cursor:pointer;";
+      loadBtn.addEventListener("click", loadOlderMessages);
+      messagesEl.appendChild(loadBtn);
+    }
+
     combined.forEach((item) => {
       messagesEl.appendChild(buildMessageBubble(item));
     });
 
-    messagesEl.scrollTop = messagesEl.scrollHeight;
-  }
-
-  // Expose a helper so opening the chat room always refreshes scroll & view
-  window.tmaRefreshChatView = function () {
-    renderAllMessages();
-    if (messagesEl) {
+    if (preserveScroll) {
+      messagesEl.scrollTop = Math.max(0, messagesEl.scrollHeight - prevScrollHeight + prevScrollTop);
+    } else if (scrollToBottom) {
       messagesEl.scrollTop = messagesEl.scrollHeight;
     }
+  }
+
+  window.tmaRefreshChatView = function () {
+    renderAllMessages({ scrollToBottom: true });
   };
 
-  const q = query(messagesRef, orderBy("clientTime", "asc"), limit(50));
+  const q = query(messagesRef, orderBy("clientTime", "asc"), limit(INITIAL_LIMIT));
 
   if (messagesEl) {
     onSnapshot(
       q,
       { includeMetadataChanges: true },
       (snapshot) => {
+        let shouldPlayIncoming = false;
+
+        snapshot.docs.forEach((d) => {
+          const isNewId = !seenMessageIds.has(d.id);
+          seenMessageIds.add(d.id);
+
+          if (hasLoadedInitialSnapshot && isNewId) {
+            const msgData = d.data();
+            const senderId = String(msgData.userId || "");
+            if (senderId && senderId !== currentUser.id) {
+              shouldPlayIncoming = true;
+            }
+          }
+        });
+
+        hasLoadedInitialSnapshot = true;
+
         serverMessages = snapshot.docs.map((d) => ({
           id: d.id,
           data: d.data(),
           isPending: false
         }));
-        renderAllMessages();
+
+        renderAllMessages({ scrollToBottom: true });
+
+        if (shouldPlayIncoming) {
+          playIncomingSound();
+        }
       },
       (err) => {
         console.error("Firestore chat error:", err);
@@ -3353,7 +3513,8 @@ setInterval(updateMatchClocks, 1000);
       if (replyBarEl) replyBarEl.style.display = "none";
 
       pendingMessages.push({ id: tempId, data: payload, isPending: true });
-      renderAllMessages();
+      renderAllMessages({ scrollToBottom: true });
+      playSentSound();
 
       try {
         await addDoc(messagesRef, {
@@ -3362,7 +3523,7 @@ setInterval(updateMatchClocks, 1000);
         });
       } catch (err) {
         pendingMessages = pendingMessages.filter((p) => p.id !== tempId);
-        renderAllMessages();
+        renderAllMessages({ scrollToBottom: true });
         console.error("Send error:", err);
         alert("Message failed to send: " + err.message);
       }
