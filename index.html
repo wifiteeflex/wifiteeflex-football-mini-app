@@ -3095,7 +3095,6 @@ setInterval(updateMatchClocks, 1000);
   const currentUser = {
     id: String(tgUser.id),
     name: resolvedName,
-    photoUrl: String(tgUser.photo_url || "").trim(),
     countryCode: sessionStorage.getItem("tma_country_code") || "",
     countryName: sessionStorage.getItem("tma_country_name") || ""
   };
@@ -3146,19 +3145,9 @@ setInterval(updateMatchClocks, 1000);
     return USER_COLORS[Math.abs(hash) % USER_COLORS.length];
   }
 
-  function renderSmallCircle(name, color, photoUrl) {
+  function renderSmallCircle(name, color) {
     const initial = (String(name || "U").replace(/^@/, "").trim()[0] || "U").toUpperCase();
-    const safeInitial = escapeHTML(initial);
-    const cleanPhoto = String(photoUrl || "").trim();
-
-    if (cleanPhoto && /^https?:\/\//i.test(cleanPhoto)) {
-      return `<span class="tma-avatar-circle" style="background:${color};">
-        <img src="${escapeHTML(cleanPhoto)}" alt="${safeInitial}" loading="lazy"
-             onerror="this.parentElement.textContent='${safeInitial}'">
-      </span>`;
-    }
-
-    return `<span class="tma-avatar-circle" style="background:${color};">${safeInitial}</span>`;
+    return `<span class="tma-avatar-circle" style="background:${color};">${escapeHTML(initial)}</span>`;
   }
 
   function formatSentTime(createdAt, clientTime) {
@@ -3222,7 +3211,7 @@ setInterval(updateMatchClocks, 1000);
     bubble.innerHTML = `
       <div class="tma-msg-header">
         <div class="tma-user-row">
-          ${renderSmallCircle(safeUserName, userColor, data.photoUrl)}
+          ${renderSmallCircle(safeUserName, userColor)}
           <span class="tma-msg-author" style="color:${userColor};">${safeName}</span>
           ${flagHTML}
         </div>
@@ -3273,7 +3262,6 @@ setInterval(updateMatchClocks, 1000);
   function renderAllMessages() {
     if (!messagesEl) return;
 
-    // Remove pending messages that already arrived from Firestore
     const serverClientTimes = new Set(
       serverMessages.map((m) => `${m.data.userId || ""}::${m.data.clientTime || ""}`)
     );
@@ -3342,7 +3330,6 @@ setInterval(updateMatchClocks, 1000);
       const payload = {
         userId: String(currentUser.id || ""),
         userName: String(currentUser.name || "Guest User").trim() || "Guest User",
-        photoUrl: String(currentUser.photoUrl || ""),
         countryCode: String(currentUser.countryCode || ""),
         countryName: String(currentUser.countryName || ""),
         text: text,
@@ -3354,7 +3341,6 @@ setInterval(updateMatchClocks, 1000);
       replyingTo = null;
       if (replyBarEl) replyBarEl.style.display = "none";
 
-      // Show immediately on screen
       pendingMessages.push({ id: tempId, data: payload, isPending: true });
       renderAllMessages();
 
