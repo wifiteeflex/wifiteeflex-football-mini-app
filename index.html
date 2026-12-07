@@ -3249,6 +3249,8 @@ setInterval(updateMatchClocks, 1000);
       deleteBtn.addEventListener("click", async () => {
         try {
           await deleteDoc(doc(db, "tma_chat", id));
+          serverMessages = serverMessages.filter((m) => m.id !== id);
+          renderAllMessages();
         } catch (err) {
           console.error("Delete error:", err);
           alert("Could not delete message: " + err.message);
@@ -3262,15 +3264,15 @@ setInterval(updateMatchClocks, 1000);
   function renderAllMessages() {
     if (!messagesEl) return;
 
-    const serverClientTimes = new Set(
-      serverMessages.map((m) => `${m.data.userId || ""}::${m.data.clientTime || ""}`)
+    const serverKeys = new Set(
+      serverMessages.map((m) => `${m.data.userId || ""}::${m.data.clientTime || ""}::${m.data.text || ""}`)
     );
-    const activePending = pendingMessages.filter(
-      (p) => !serverClientTimes.has(`${p.data.userId || ""}::${p.data.clientTime || ""}`)
+    pendingMessages = pendingMessages.filter(
+      (p) => !serverKeys.has(`${p.data.userId || ""}::${p.data.clientTime || ""}::${p.data.text || ""}`)
     );
 
-    const combined = [...serverMessages, ...activePending].sort(
-      (a, b) => (a.data.clientTime || 0) - (b.data.clientTime || 0)
+    const combined = [...serverMessages, ...pendingMessages].sort(
+      (a, b) => Number(a.data.clientTime || 0) - Number(b.data.clientTime || 0)
     );
 
     messagesEl.innerHTML = "";
@@ -3286,11 +3288,20 @@ setInterval(updateMatchClocks, 1000);
     messagesEl.scrollTop = messagesEl.scrollHeight;
   }
 
+  // Expose a helper so opening the chat room always refreshes scroll & view
+  window.tmaRefreshChatView = function () {
+    renderAllMessages();
+    if (messagesEl) {
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    }
+  };
+
   const q = query(messagesRef, orderBy("clientTime", "asc"), limit(50));
 
   if (messagesEl) {
     onSnapshot(
       q,
+      { includeMetadataChanges: true },
       (snapshot) => {
         serverMessages = snapshot.docs.map((d) => ({
           id: d.id,
@@ -3323,14 +3334,7 @@ setInterval(updateMatchClocks, 1000);
         detectUserCountry();
       }
 
-      const safeReplyPayload = replyingTo
-        ? {
-            userId: String(replyingTo.userId || ""),
-            name: String(replyingTo.name || "User").trim() || "User",
-            text: String(replyingTo.text || "").slice(0, 80)
-          }
-        : null;
-
+      const replyPayload = replyingTo ? { ...replyingTo } : null;
       const tempId = "pending_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
       const clientTime = Date.now();
 
@@ -3340,7 +3344,7 @@ setInterval(updateMatchClocks, 1000);
         countryCode: String(currentUser.countryCode || ""),
         countryName: String(currentUser.countryName || ""),
         text: text,
-        replyTo: safeReplyPayload,
+        replyTo: replyPayload,
         clientTime: clientTime
       };
 
