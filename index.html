@@ -3206,7 +3206,7 @@ style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">
 <!-- CHAT ROOM -->
 <div id="contestPage" class="page">
   <div id="tma-chat-sticky-wrap">
-    <div class="chat-title">CHAT ROOM MATE</div>
+    <div class="chat-title">CHAT ROOM MATE 1</div>
 
     <div id="tma-chat-box">
       <div id="tma-messages">
@@ -5385,45 +5385,66 @@ setInterval(updateMatchClocks, 1000);
   }
 
   // ===== SEND MESSAGE =====
-  if (formEl) {
-    formEl.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      e.stopPropagation();
+if (formEl && inputEl) {
+  formEl.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    e.stopPropagation();
 
-      const text = inputEl ? inputEl.value.trim() : "";
-      if (!text) return;
+    const text = inputEl.value.trim();
+    if (!text) {
+      alert("Please type a message");
+      return;
+    }
 
+    // Disable button temporarily
+    const sendBtn = document.getElementById("tma-send-btn");
+    if (sendBtn) {
+      sendBtn.disabled = true;
+      sendBtn.textContent = "Sending...";
+    }
+
+    try {
       if (!currentUser.countryCode) {
         await detectUserCountry();
       }
 
-      if (inputEl) inputEl.value = "";
       const replyPayload = replyingTo;
       replyingTo = null;
       if (replyBarEl) replyBarEl.style.display = "none";
 
-      try {
-        await addDoc(messagesRef, {
-          userId: currentUser.id,
-          userName: currentUser.name,
-          countryCode: currentUser.countryCode || "",
-          countryName: currentUser.countryName || "",
-          text: text,
-          replyTo: replyPayload || null,
-          clientTime: Date.now(),
-          createdAt: serverTimestamp()
-        });
+      inputEl.value = "";
 
-        if (replyPayload && replyPayload.userId) {
-          sendReplyNotification(replyPayload.userId, currentUser.name);
-        }
-      } catch (err) {
-        console.error("Send error:", err);
-        alert("Message failed to send: " + err.message);
+      await addDoc(messagesRef, {
+        userId: currentUser.id,
+        userName: currentUser.name || "User",
+        countryCode: currentUser.countryCode || "",
+        countryName: currentUser.countryName || "",
+        text: text,
+        replyTo: replyPayload || null,
+        clientTime: Date.now(),
+        createdAt: serverTimestamp()
+      });
+
+      console.log("Message sent successfully");
+
+      if (replyPayload && replyPayload.userId) {
+        sendReplyNotification(replyPayload.userId, currentUser.name);
       }
-    });
-  }
-</script>
+
+    } catch (err) {
+      console.error("Send error:", err);
+      alert("Failed to send: " + (err.message || "Unknown error"));
+    } finally {
+      if (sendBtn) {
+        sendBtn.disabled = false;
+        sendBtn.textContent = "Send";
+      }
+    }
+  });
+} else {
+  console.error("Form or input not found");
+  alert("Chat form not ready. Please refresh the page.");
+}
 
 <script>
   (function () {
