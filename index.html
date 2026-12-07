@@ -1,58 +1,79 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>AI FOOTBALL ⚽ PREDICTIONS</title>
 
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
 <script src="https://5gvci.com/act/files/tag.min.js?z=11078238" data-cfasync="false" async></script>
 
+<meta charset="UTF-8">
+<title>AI FOOTBALL ⚽ PREDICTIONS</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <!-- Monetag SDK -->
-<script src="//libtl.com/sdk.js" data-zone="10317085" data-sdk="show_10317085"></script>
+<script src="//libtl.com/sdk.js"
+data-zone="10317085"
+data-sdk="show_10317085"></script>
 
 <style>
+
 *{
 margin:0;
 padding:0;
 box-sizing:border-box;
 -webkit-tap-highlight-color:transparent;
 }
-
-html, body{
-touch-action:manipulation;
-overscroll-behavior:none;
--webkit-user-select:none;
-user-select:none;
--webkit-touch-callout:none;
-}
-
+        
 body{
 margin:0;
 font-family:Arial,sans-serif;
 color:#fff;
-padding-bottom:90px;
+padding-bottom:80px;
+
 background:
-linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.70)),
+linear-gradient(
+rgba(0,0,0,.45),
+rgba(0,0,0,.70)
+),
 url("https://upload.wikimedia.org/wikipedia/commons/4/49/A_black_image.jpg");
+
 background-size:cover;
 background-position:center;
 background-attachment:fixed;
 overflow-x:hidden;
 }
+        
+body::before{
+content:"";
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+pointer-events:none;
+}
 
 /* HEADER */
+
 header{
 position:sticky;
 top:0;
 z-index:999;
+
 background:
-linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.65)),
+linear-gradient(
+rgba(0,0,0,.45),
+rgba(0,0,0,.65)
+),
 url("https://upload.wikimedia.org/wikipedia/commons/4/42/Cristiano_Ronaldo_versus_Messi.png");
+
 background-size:cover;
 background-position:center;
 background-repeat:no-repeat;
+
 border-bottom:1px solid rgba(255,255,255,.08);
+
 backdrop-filter:blur(6px);
 }
 
@@ -70,13 +91,23 @@ margin-top:3px;
 font-size:10px;
 color:#2fff8f;
 font-weight:600;
+
 animation:glowblink 3s infinite;
 }
 
 @keyframes glowblink{
-0%{opacity:1;text-shadow:0 0 6px rgba(47,255,143,.6);}
-50%{opacity:0.6;text-shadow:0 0 2px rgba(47,255,143,.2);}
-100%{opacity:1;text-shadow:0 0 6px rgba(47,255,143,.6);}
+0%{
+opacity:1;
+text-shadow:0 0 6px rgba(47,255,143,.6);
+}
+50%{
+opacity:0.6;
+text-shadow:0 0 2px rgba(47,255,143,.2);
+}
+100%{
+opacity:1;
+text-shadow:0 0 6px rgba(47,255,143,.6);
+}
 }
 
 .tabs{
@@ -86,57 +117,104 @@ gap:8px;
 padding:10px 10px 12px;
 background:transparent;
 border-bottom:1px solid rgba(255,255,255,.05);
+position:sticky;
+top:70px;
+z-index:998;
 }
 
-.tabs::-webkit-scrollbar{display:none;}
+.tabs::-webkit-scrollbar{
+display:none;
+}
 
 .tab{
 min-width:max-content;
 padding:8px 14px;
 border-radius:12px;
-background:rgba(0,0,0,.15);
+
+background:rgba(0,0,0,.15); /* 👈 THIS is the text background */
+
 font-size:11px;
 font-weight:600;
-color:#fff !important;
+color:#fff;
 text-decoration:none;
+
 border:1px solid rgba(255,255,255,.08);
 transition:.3s;
 white-space:nowrap;
 backdrop-filter:blur(8px);
 }
 
+.tab:hover{
+background:transparent;
+}
+
 .tab.active{
 background:rgba(0,0,0,.20);
 border:1px solid rgba(0,255,120,.4);
+color:#fff;
 font-weight:700;
 }
 
-/* CONTAINER & CARD */
-.container{padding:8px;}
+/* CONTAINER */
+
+.container{
+padding:8px;
+}
+
+/* CARD */
 
 .card{
+
 background:
-linear-gradient(rgba(0,15,30,.45),rgba(0,15,30,.65)),
+linear-gradient(
+rgba(0,15,30,.45),
+rgba(0,15,30,.65)
+),
 url("https://upload.wikimedia.org/wikipedia/commons/3/3c/Wembley_Stadium.jpg");
+
 background-size:cover;
 background-position:center;
+
 border:1px solid rgba(22,217,111,.15);
+
 border-radius:20px;
-box-shadow:0 0 20px rgba(0,0,0,.35);
+
+box-shadow:
+0 0 20px rgba(0,0,0,.35);
+
 overflow:hidden;
+
 margin-bottom:12px;
+}
+
+.card{
 position:relative;
 }
 
 .card::before{
 content:"";
 position:absolute;
-top:0;left:0;right:0;bottom:0;
-background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.45));
+top:0;
+left:0;
+right:0;
+bottom:0;
+
+background:
+linear-gradient(
+180deg,
+rgba(0,0,0,.15),
+rgba(0,0,0,.45)
+);
+
 pointer-events:none;
 }
-
-.card > *{position:relative;z-index:2;}
+        
+.card > *{
+position:relative;
+z-index:2;
+}
+        
+/* CARD TOP */
 
 .card-top{
 display:flex;
@@ -163,12 +241,26 @@ font-size:9px;
 font-weight:600;
 }
 
-.live-badge{background:#ff2f3b;}
-.upcoming-badge{background:#111d25;color:#fff;border:1px solid rgba(255,255,255,.05);}
-.hot{background:#111d25;}
-.vip{background:#7c3aed;}
+.live-badge{
+background:#ff2f3b;
+}
+
+.upcoming-badge{
+background:#111d25;
+color:#fff;
+border:1px solid rgba(255,255,255,.05);
+}
+
+.hot{
+background:#111d25;
+}
+
+.vip{
+background:#7c3aed;
+}
 
 /* MATCH */
+
 .match-area{
 display:flex;
 justify-content:space-between;
@@ -176,7 +268,10 @@ align-items:center;
 padding:2px 10px 12px;
 }
 
-.team{width:34%;text-align:center;}
+.team{
+width:34%;
+text-align:center;
+}
 
 .team-logo{
 width:50px;
@@ -202,15 +297,19 @@ line-height:1.2;
 color:#f3f3f3;
 }
 
-.center{width:30%;text-align:center;}
+.center{
+width:30%;
+text-align:center;
+}
 
 .minute{
-font-size:13px;
-color:#22ff88;
-font-weight:800;
-margin-bottom:3px;
-transform:translateY(-17px);
-letter-spacing:0.5px;
+  font-size:13px;
+  color:#22ff88;
+  font-weight:800;
+  margin-bottom:3px;
+  transform:translateY(-17px);
+
+  letter-spacing:0.5px;
 }
 
 .vs{
@@ -244,7 +343,10 @@ color:#19ff82;
 }
 
 /* CONFIDENCE */
-.confidence-wrap{padding:0 10px 10px;}
+
+.confidence-wrap{
+padding:0 10px 10px;
+}
 
 .confidence-head{
 display:flex;
@@ -255,602 +357,138 @@ font-weight:500;
 margin-bottom:6px;
 }
 
-.percent{color:#ffffff;font-size:12px;}
+.percent{
+color:#ffffff;
+font-size:12px;
+}
 
 .progress{
-width:100%;
-height:1.5px;
-background:rgba(255,255,255,.05);
-border-radius:10px;
-overflow:hidden;
+    width:100%;
+    height:1.5px;
+    background:rgba(255,255,255,.05);
+    border-radius:10px;
+    overflow:hidden;
 }
 
 .progress-bar{
-height:100%;
-border-radius:10px;
+    height:100%;
+    border-radius:10px;
 }
 
-.progress-bar.low{background:linear-gradient(90deg,#D9534F,#C0392B);}
-.progress-bar.medium{background:linear-gradient(90deg,#F4C542,#D4A017);}
-.progress-bar.high{background:linear-gradient(90deg,#27AE60,#2ECC71);}
+.progress-bar.low{
+    background:linear-gradient(90deg,#D9534F,#C0392B);
+}
+
+.progress-bar.medium{
+    background:linear-gradient(90deg,#F4C542,#D4A017);
+}
+
+.progress-bar.high{
+    background:linear-gradient(90deg,#27AE60,#2ECC71);
+}
 
 /* PREDICTION */
+
 .prediction{
 display:none;
-align-items:center;
-justify-content:center;
 margin:0 10px 10px;
-background:linear-gradient(135deg,#00ff9d,#00b8ff);
+background:#0d2f22;
+border:1px solid rgba(0,255,120,.08);
 border-radius:10px;
-padding:8px 14px;
+padding:10px;
 text-align:center;
-font-size:15px;
+font-size:13px;
 font-weight:600;
-color:#071018;
-opacity:0;
-transform:translateY(20px) scale(.96);
-transition:all .5s ease;
+color:#ffd54a;
 }
-
+        
 /* BUTTONS */
+
 .buttons{
 display:flex;
 gap:8px;
 padding:0 10px 10px;
 }
 
-.bet, .watch{
+.bet{
 flex:1;
 height:38px;
 border-radius:10px;
+background:linear-gradient(90deg,#0d8f39,#19d95e);
 display:flex;
 align-items:center;
 justify-content:center;
 text-decoration:none;
 font-size:12px;
 font-weight:600;
-border:none;
-cursor:pointer;
-}
-
-.bet{
-background:linear-gradient(90deg,#0d8f39,#19d95e);
 color:#fff;
 }
 
 .watch{
+flex:1;
+height:38px;
+border:none;
+border-radius:10px;
 background:#ffcb05;
-color:#000;
-}
-
-/* MATCH TABS */
-.match-tabs{
-display:flex;
-justify-content:space-evenly;
-align-items:center;
-margin:-7px 0 1px;
-padding:4px 0;
-background:transparent;
-border-bottom:1px solid rgba(255,255,255,.08);
-}
-
-.match-tabs a{
-text-decoration:none;
-color:#d9d9d9;
 font-size:11px;
 font-weight:600;
-padding:4px 0;
-position:relative;
-transition:.3s;
-}
-
-.match-tabs a.active{
-color:#22aaff;
-font-weight:700;
-}
-
-.match-tabs a.active::after{
-content:"";
-position:absolute;
-left:0;
-bottom:-7px;
-width:100%;
-height:2px;
-background:#22aaff;
-border-radius:10px;
-}
-
-/* BOTTOM NAV */
-.bottom-nav{
-position:fixed;
-bottom:0;
-left:50%;
-transform:translateX(-50%);
-width:94%;
-height:82px;
-background:rgba(15,15,15,.85);
-backdrop-filter:blur(18px);
--webkit-backdrop-filter:blur(18px);
-border:1px solid rgba(255,255,255,.12);
-border-radius:45px;
-display:flex;
-align-items:center;
-justify-content:space-around;
-z-index:9999;
-box-shadow:0 10px 35px rgba(0,0,0,.5);
-}
-
-.nav-item, .grok-button{
-flex:1;
-height:100%;
-background:none;
-border:none;
-outline:none;
-display:flex;
-flex-direction:column;
-align-items:center;
-justify-content:center;
-color:#aaa;
-font-size:14px;
-cursor:pointer;
-position:relative;
-z-index:9999;
-pointer-events:auto;
-}
-
-.nav-icon{
-font-size:28px;
-line-height:1;
-margin-bottom:6px;
-}
-
-.nav-item span, .grok-button span{
-font-size:14px;
-font-weight:500;
-}
-
-.nav-item.active{
-color:#22e27a;
-}
-
-.nav-item.active::after{
-content:"";
-position:absolute;
-bottom:8px;
-width:32px;
-height:4px;
-background:#22e27a;
-border-radius:5px;
-box-shadow:0 0 12px #22e27a;
-}
-
-.grok-button{
-width:95px;
-height:95px;
-max-width:95px;
-margin-top:-20px;
-border-radius:35px;
-background:linear-gradient(135deg,#121212,#22e27a);
-color:white;
-border:1px solid rgba(34,226,122,.5);
-box-shadow:0 0 25px rgba(34,226,122,.35), inset 0 0 20px rgba(34,226,122,.15);
-}
-
-.grok-button .nav-icon{font-size:34px;}
-.grok-button span{font-weight:700;color:white;}
-
-/* HOME PAGE */
-#homePage{
-background:#050505;
-color:white;
-padding:15px;
-}
-
-.simple-profile{
-display:flex;
-align-items:center;
-gap:12px;
-background:#111;
-padding:15px;
-border-radius:18px;
-}
-
-.simple-profile img{
-width:55px;
-height:55px;
-border-radius:50%;
-object-fit:cover;
-}
-
-.simple-profile h3{margin:0;}
-.simple-profile p{color:#aaa;font-size:13px;}
-
-.coins{
-margin-left:auto;
-background:#1b1b1b;
-padding:10px 15px;
-border-radius:15px;
-color:#ffd700;
-}
-
-.simple-banner{
-margin-top:20px;
-background:linear-gradient(135deg,#0b7d2b,#002b10);
-padding:25px;
-border-radius:20px;
-}
-
-.simple-banner h1{font-size:28px;}
-.simple-banner p{margin:8px 0 15px;}
-.simple-banner button{
-background:#00e64d;
-border:none;
-padding:12px 20px;
-border-radius:12px;
 color:#000;
-font-weight:bold;
 cursor:pointer;
 }
 
-.simple-card{
-margin-top:20px;
-background:#111;
-padding:20px;
-border-radius:20px;
+/* MOBILE */
+
+@media(max-width:480px){
+
+.team-logo{
+width:50px !important;
+height:50px !important;
+margin:auto;
+overflow:hidden;
 }
 
-.simple-card h2{color:#ffd700;}
-
-.reward{
-background:#222;
-padding:15px;
-border-radius:12px;
-color:#00ff55;
-font-weight:bold;
-margin-top:10px;
-text-align:center;
-}
-
-.title{margin-top:25px;}
-
-.countries{
-display:flex;
-gap:12px;
-}
-
-.countries div{
-background:#111;
-padding:20px;
-border-radius:15px;
-text-align:center;
-flex:1;
-font-size:16px;
-}
-
-/* VOTE / EARN PAGE */
-.vote-balance{
-width:92%;
-margin:15px auto;
-padding:18px;
-border-radius:18px;
-background:linear-gradient(135deg, rgba(0,255,120,0.15), rgba(0,0,0,0.75));
-backdrop-filter:blur(14px);
-display:flex;
-justify-content:space-between;
-align-items:center;
-box-shadow:0 10px 30px rgba(0,0,0,0.5);
-border:1px solid rgba(255,255,255,0.08);
-color:#fff;
-}
-
-.balance-info .usd{
-font-size:28px;
-font-weight:900;
-margin:6px 0;
-color:#00ff9d;
-}
-
-.profit{
-font-size:12px;
-margin-top:5px;
-color:#ffd166;
-opacity:0.9;
-}
-
-.coin-icon{
-font-size:34px;
-background:rgba(255,255,255,0.08);
-padding:12px;
-border-radius:50%;
-}
-
-.vote-widget{
-width:100%;
-max-width:420px;
-margin:5px auto;
-padding:16px;
-border-radius:18px;
-background:rgba(0,0,0,0.65);
-backdrop-filter:blur(10px);
-color:#fff;
-box-sizing:border-box;
-}
-
-.vote-header{
-display:flex;
-justify-content:space-between;
-align-items:flex-start;
-}
-
-.vote-header h3{margin:0;font-size:16px;font-weight:700;}
-.vote-header p{margin:3px 0 0;font-size:12px;color:#aaa;}
-
-.vote-badge{
-background:linear-gradient(45deg,#ff4b2b,#ff8c00);
-padding:6px 12px;
-border-radius:20px;
-font-size:12px;
-font-weight:700;
-}
-
-.vote-info{
-width:100%;
-display:flex;
-justify-content:center;
-align-items:center;
-margin:10px 0;
-}
-
-.vote-date{
-font-size:14px;
-font-weight:600;
-color:#ffffff;
-background:rgba(0,0,0,0.45);
-padding:6px 14px;
-border-radius:20px;
-backdrop-filter:blur(8px);
-border:1px solid rgba(255,255,255,0.08);
-}
-
-.vote-match{
-display:flex;
-justify-content:space-around;
-align-items:center;
-text-align:center;
-margin:20px 0;
-}
-
-.vote-team img{
-width:60px;
-height:60px;
+.team-logo img{
+width:50px !important;
+height:50px !important;
+max-width:50px !important;
+max-height:50px !important;
 object-fit:contain;
-margin-bottom:8px;
+display:block;
 }
 
-.vote-team p{margin-top:6px;font-size:14px;}
+.team-logo{
+width:58px;
+height:58px;
+}
 
-.vote-odds{
-text-align:center;
-margin:10px 0;
+.team-name{
 font-size:13px;
-color:#aaa;
 }
 
-.vote-odds b{color:#00ff7f;font-size:18px;}
+.vs{
+font-size:28px;
+}
 
-.vote-question{
-text-align:center;
-margin:15px 0;
+.odds-box{
+width:75px;
+}
+
+.odds-box strong{
 font-size:18px;
-font-weight:800;
-color:#fff;
 }
 
-.vote-options{
-display:flex;
-gap:10px;
-justify-content:space-between;
-margin-top:10px;
+.bet,
+.watch{
+height:44px;
+font-size:13px;
 }
 
-.vote-options button{
-flex:1;
-padding:12px 8px;
-border:none;
-border-radius:10px;
-font-size:12px;
-font-weight:600;
-color:#fff;
-cursor:pointer;
 }
-
-.vote-options button:nth-child(1){background:linear-gradient(45deg,#ff2d2d,#b30000);}
-.vote-options button:nth-child(2){background:#2c2c2c;}
-.vote-options button:nth-child(3){background:linear-gradient(45deg,#0066ff,#0033aa);}
-.vote-options button:disabled{opacity:.5;cursor:not-allowed;}
-
-/* CHAT ROOM */
-#tma-chat-sticky-wrap{
-position:sticky;
-top:6px;
-z-index:10;
-width:100%;
-}
-
-#tma-chat-box{
-display:flex;
-flex-direction:column;
-height:calc(100vh - 165px);
-min-height:690px;
-margin:8px 10px 0 10px;
-border-radius:14px;
-overflow:hidden;
-background:#14171c;
-border:1px solid rgba(255,255,255,0.08);
-color:#ffffff;
-}
-
-#tma-messages{
-flex:1;
-overflow-y:auto;
-padding:12px;
-display:flex;
-flex-direction:column;
-gap:10px;
-background:#0d0f12;
-}
-
-.tma-status-note{
-text-align:center;
-font-size:12px;
-color:#9ca3af;
-margin:auto 0;
-padding:12px;
-}
-
-.tma-msg{
-max-width:84%;
-padding:8px 12px;
-border-radius:14px;
-background:#1f242d;
-align-self:flex-start;
-word-wrap:break-word;
-}
-
-.tma-msg.mine{
-background:#153622;
-border:1px solid rgba(22,163,74,0.45);
-align-self:flex-end;
-}
-
-.tma-msg-header{
-display:flex;
-justify-content:space-between;
-align-items:center;
-gap:10px;
-margin-bottom:4px;
-}
-
-.tma-user-row{
-display:flex;
-align-items:center;
-gap:5px;
-min-width:0;
-}
-
-.tma-avatar-circle{
-width:13px;
-height:13px;
-border-radius:50%;
-display:inline-flex;
-align-items:center;
-justify-content:center;
-font-size:7.5px;
-font-weight:800;
-color:#0d0f12;
-flex-shrink:0;
-}
-
-.tma-msg-author{
-font-size:12px;
-font-weight:700;
-white-space:nowrap;
-overflow:hidden;
-text-overflow:ellipsis;
-}
-
-.tma-country-flag{font-size:12px;line-height:1;flex-shrink:0;}
-
-.tma-header-right{
-display:flex;
-align-items:center;
-gap:6px;
-flex-shrink:0;
-}
-
-.tma-msg-time{
-font-size:10px;
-color:#94a3b8;
-font-variant-numeric:tabular-nums;
-}
-
-.tma-reply-btn{
-font-size:11px;
-background:none;
-border:none;
-color:#cbd5e1;
-opacity:0.85;
-cursor:pointer;
-padding:0;
-}
-
-.tma-quoted-reply{
-font-size:11px;
-padding:4px 8px;
-margin-bottom:6px;
-border-left:3px solid #38bdf8;
-background:rgba(0,0,0,0.28);
-border-radius:4px;
-}
-
-.tma-msg-text{
-font-size:14px;
-line-height:1.35;
-color:#f8fafc;
-}
-
-#tma-reply-preview{
-display:none;
-padding:7px 12px;
-background:#1f242d;
-border-top:1px solid rgba(255,255,255,0.1);
-font-size:12px;
-justify-content:space-between;
-align-items:center;
-gap:8px;
-}
-
-#tma-cancel-reply{
-background:none;
-border:none;
-color:#ffffff;
-font-size:15px;
-cursor:pointer;
-}
-
-#tma-chat-form{
-display:flex;
-gap:8px;
-padding:8px 10px;
-background:#14171c;
-border-top:1px solid rgba(255,255,255,0.08);
-}
-
-#tma-msg-input{
-flex:1;
-padding:10px 14px;
-border-radius:20px;
-border:1px solid rgba(255,255,255,0.12);
-outline:none;
-background:#0d0f12;
-color:#ffffff;
-font-size:14px;
-}
-
-#tma-send-btn{
-padding:0 18px;
-border-radius:20px;
-border:none;
-background:#16a34a;
-color:#ffffff;
-font-weight:700;
-font-size:14px;
-cursor:pointer;
-}
-
+        
 /* FOOTER */
+
 .site-footer{
-margin-top:20px;
+margin-top:1px;
 padding:25px 15px 35px;
 background:transparent;
 border-top:1px solid rgba(255,255,255,.06);
@@ -892,6 +530,10 @@ color:#d7d7d7;
 border:1px solid rgba(255,255,255,.05);
 }
 
+.footer-menu a:hover{
+background:#143244;
+}
+
 .footer-text{
 font-size:11px;
 line-height:1.7;
@@ -916,6 +558,7 @@ margin:20px 0;
 .icon{
 width:42px;
 height:42px;
+border:none;
 background:transparent;
 display:flex;
 align-items:center;
@@ -934,13 +577,119 @@ object-fit:contain;
 font-size:10px;
 color:#f5f5f5;
 margin-bottom:10px;
-text-shadow:0 0 6px rgba(255,255,255,.4);
+
+text-shadow:
+0 0 6px rgba(255,255,255,.4);
 }
 
 .copyright{
 font-size:10px;
 color:#ffffff;
-text-shadow:0 0 6px rgba(255,255,255,.4);
+
+text-shadow:
+0 0 6px rgba(255,255,255,.4);
+}
+
+.worldcup-header{
+display:flex;
+align-items:center;
+justify-content:center;
+gap:12px;
+
+margin:10px 0 8px 0;
+
+}
+
+.wc-line{
+flex:1;
+height:2px;
+background: linear-gradient(90deg,#0d8f39,#19d95e,#ff1a1a);
+opacity:.7;
+}
+
+.wc-title{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+/* 👇 This targets the cup/icon inside */
+.wc-title i,
+.wc-title svg,
+.wc-title img{
+width:48px;
+height:48px;
+transform:scale(1.2);
+}
+
+.wc-trophy{
+width:48px;
+height:58px;
+object-fit:contain;
+filter:none;
+}
+
+.wc-bar{
+display:flex;
+justify-content:center;
+align-items:center;
+gap:12px;
+
+margin:2px auto 6px;
+padding:10px 14px;
+
+width:fit-content;
+
+background:rgba(0,0,0,.35);
+backdrop-filter:blur(10px);
+
+border:1px solid rgba(22,217,111,.25);
+border-radius:30px;
+
+box-shadow:
+0 0 15px rgba(22,217,111,.12);
+
+transform:translateY(-9px);
+}
+
+.wc-label{
+font-size:10px;
+font-weight:700;
+letter-spacing:1px;
+color:#16d96f;
+white-space:nowrap;
+}
+
+.wc-time{
+font-size:14px;
+font-weight:900;
+color:#fff;
+letter-spacing:1px;
+}
+
+.wc-time span{
+color:#16d96f;
+text-shadow:0 0 10px rgba(22,217,111,.4);
+}
+
+.wc-bar{
+animation:pulseGlow 2.5s infinite;
+}
+
+@keyframes pulseGlow{
+0%{box-shadow:0 0 10px rgba(22,217,111,.10);}
+50%{box-shadow:0 0 18px rgba(22,217,111,.25);}
+100%{box-shadow:0 0 10px rgba(22,217,111,.10);}
+}
+
+.tab,
+.tab.active{
+color:#fff !important;
 }
 
 .lead-partner{
@@ -948,409 +697,2705 @@ display:flex;
 flex-direction:column;
 align-items:center;
 justify-content:center;
-padding:10px 0;
+
+padding:1px 0 2px;
+
+background:transparent;
 }
 
-.partner-logos img{
+.partner-logos{
+display:flex;
+align-items:center;
+justify-content:center;
+gap:8px;
+}
+
+.partner-logos img:first-child{
 height:30px;
 width:auto;
-filter:drop-shadow(0 0 6px rgba(255,255,255,.15));
+}
+
+.partner-logos img:last-child{
+height:34px;
+width:auto;
 }
 
 .partner-text{
 margin-top:6px;
+
 font-size:11px;
 font-weight:500;
+
 color:#ffffff;
+
+letter-spacing:.3px;
+
+text-align:center;
 }
 
-/* AI LOADER */
-.ai-loader{
-display:inline-block;
-width:14px;
-height:14px;
-margin-right:8px;
-border:2px solid rgba(255,255,255,.25);
-border-top:2px solid #00ff73;
+.partner-logos img{
+filter:
+drop-shadow(0 0 6px rgba(255,255,255,.15));
+}
+
+.partner-logos{
+margin-bottom:-8px;
+}
+
+.match-tabs{
+display:flex;
+justify-content:space-evenly;
+align-items:center;
+
+margin:-7px 01;
+padding:4px 0;
+
+background:transparent;
+
+border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+.match-tabs a{
+text-decoration:none;
+color:#d9d9d9;
+
+font-size:11px;
+font-weight:600;
+
+padding:4px 0;
+
+position:relative;
+
+transition:.3s;
+}
+
+.match-tabs a:hover{
+color:#fff;
+}
+
+.match-tabs a.active{
+color:#22aaff;
+font-weight:700;
+}
+
+.match-tabs a.active::after{
+content:"";
+position:absolute;
+left:0;
+bottom:-7px;
+
+width:100%;
+height:2px;
+
+background:#22aaff;
+border-radius:10px;
+}
+
+#livePanel{
+
+position:fixed;
+top:-100%;
+left:0;
+
+width:100%;
+height:100%;
+
+background:#000;
+
+z-index:99999;
+
+transition:.4s ease;
+
+}
+
+.bottom-nav{
+
+position:fixed;
+
+bottom:0px;
+
+left:50%;
+
+transform:translateX(-50%);
+
+width:94%;
+
+height:82px;
+
+background:rgba(15,15,15,.85);
+
+backdrop-filter:blur(18px);
+
+-webkit-backdrop-filter:blur(18px);
+
+border:1px solid rgba(255,255,255,.12);
+
+border-radius:45px;
+
+display:flex;
+
+align-items:center;
+
+justify-content:space-around;
+
+z-index:9999;
+
+box-shadow:
+0 10px 35px rgba(0,0,0,.5);
+
+}
+
+.nav-item,
+.grok-button{
+
+flex:1;
+
+height:100%;
+
+background:none;
+
+border:none;
+
+outline:none;
+
+display:flex;
+
+flex-direction:column;
+
+align-items:center;
+
+justify-content:center;
+
+color:#aaa;
+
+font-size:14px;
+
+cursor:pointer;
+
+position:relative;
+
+}
+
+.nav-icon{
+
+font-size:28px;
+
+line-height:1;
+
+margin-bottom:6px;
+
+}
+
+.nav-item span,
+.grok-button span{
+
+font-size:14px;
+
+font-weight:500;
+
+}
+
+.nav-item.active{
+
+color:#22e27a;
+
+}
+
+.nav-item.active::after{
+
+content:"";
+
+position:absolute;
+
+bottom:8px;
+
+width:32px;
+
+height:4px;
+
+background:#22e27a;
+
+border-radius:5px;
+
+box-shadow:
+0 0 12px #22e27a;
+
+}
+
+.grok-button{
+
+width:95px;
+
+height:95px;
+
+max-width:95px;
+
+margin-top:-20px;
+
+border-radius:35px;
+
+background:
+
+linear-gradient(
+135deg,
+#121212,
+#22e27a
+);
+
+color:white;
+
+border:1px solid rgba(34,226,122,.5);
+
+box-shadow:
+
+0 0 25px rgba(34,226,122,.35),
+
+inset 0 0 20px rgba(34,226,122,.15);
+
+}
+
+.grok-button .nav-icon{
+
+font-size:34px;
+
+}
+
+.grok-button span{
+
+font-weight:700;
+
+color:white;
+
+}
+
+.nav-item:hover,
+.grok-button:hover{
+
+transform:translateY(-3px);
+
+transition:.25s;
+
+}
+
+@media(max-width:480px){
+
+.bottom-nav{
+
+width:96%;
+
+height:75px;
+
+}
+
+.grok-button{
+
+width:80px;
+
+height:80px;
+
+margin-top:-25px;
+
+border-radius:30px;
+
+}
+
+.nav-icon{
+
+font-size:24px;
+
+}
+
+.grok-button .nav-icon{
+
+font-size:30px;
+
+}
+
+}
+
+.grok-chat{
+position:fixed;
+bottom:0;
+left:0;
+width:100%;
+height:60%;
+
+background:rgba(15,15,15,.95);
+backdrop-filter:blur(10px);
+
+border-top-left-radius:20px;
+border-top-right-radius:20px;
+
+display:none;
+flex-direction:column;
+
+z-index:99999;
+}
+
+.grok-header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:10px;
+color:#fff;
+border-bottom:1px solid rgba(255,255,255,.1);
+}
+
+.grok-body{
+flex:1;
+padding:10px;
+overflow-y:auto;
+color:#fff;
+}
+
+.grok-input{
+display:flex;
+padding:10px;
+gap:8px;
+}
+
+.grok-input input{
+flex:1;
+padding:10px;
+border-radius:10px;
+border:none;
+outline:none;
+}
+
+.grok-input button{
+padding:10px 15px;
+border:none;
+border-radius:10px;
+background:#16d96f;
+color:#fff;
+font-weight:600;
+}
+
+#homePage{
+
+background:#050505;
+color:white;
+padding:15px;
+
+font-family:Arial;
+
+}
+
+.simple-profile{
+
+display:flex;
+
+align-items:center;
+
+gap:12px;
+
+background:#111;
+
+padding:15px;
+
+border-radius:18px;
+
+}
+
+.simple-profile img{
+
+width:55px;
+
+height:55px;
+
 border-radius:50%;
+
+}
+
+.simple-profile h3{
+
+margin:0;
+
+}
+
+.simple-profile p{
+
+color:#aaa;
+
+font-size:13px;
+
+}
+
+.coins{
+
+margin-left:auto;
+
+background:#1b1b1b;
+
+padding:10px 15px;
+
+border-radius:15px;
+
+color:#ffd700;
+
+}
+
+.simple-banner{
+
+margin-top:20px;
+
+background:
+
+linear-gradient(
+135deg,
+#0b7d2b,
+#002b10
+);
+
+padding:25px;
+
+border-radius:20px;
+
+
+}
+
+.simple-banner h1{
+
+font-size:28px;
+
+}
+
+.simple-banner button{
+
+background:#00e64d;
+
+border:none;
+
+padding:12px 20px;
+
+border-radius:12px;
+
+color:#000;
+
+font-weight:bold;
+
+}
+
+.simple-card{
+
+margin-top:20px;
+
+background:#111;
+
+padding:20px;
+
+border-radius:20px;
+
+}
+
+.simple-card h2{
+
+color:#ffd700;
+
+}
+
+.reward{
+
+background:#222;
+
+padding:15px;
+
+border-radius:12px;
+
+color:#00ff55;
+
+font-weight:bold;
+
+}
+
+.title{
+
+margin-top:25px;
+
+}
+
+.countries{
+
+display:flex;
+
+gap:12px;
+
+}
+
+.countries div{
+
+background:#111;
+
+padding:20px;
+
+border-radius:15px;
+
+text-align:center;
+
+flex:1;
+
+font-size:16px;
+
+}
+
+.vote-header{
+
+padding:10px;
+
+}
+
+.vote-header h1{
+
+font-size:28px;
+
+margin-bottom:5px;
+
+}
+
+.vote-header p{
+
+color:#aaa;
+
+}
+
+.vote-balance{
+
+background:
+
+linear-gradient(
+135deg,
+#075e24,
+#00c853
+);
+
+border-radius:20px;
+
+padding:20px;
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+}
+
+.vote-balance span{
+
+color:#ddd;
+
+}
+
+.vote-balance h2{
+
+font-size:32px;
+
+margin:10px 0;
+
+}
+
+.vote-balance p{
+
+margin:0;
+
+}
+
+.featured-vote .vote-match h2,
+.vote-match h2,
+.vote-match .vs{
+
+  font-size:50px !important;
+
+  font-weight:900 !important;
+
+  color:#ffffff !important;
+
+  text-align:center;
+
+  letter-spacing:2px;
+
+  line-height:1;
+
+}
+
+.coin-icon{
+
+font-size:50px;
+
+}
+
+.featured-vote,
+.reward-vote,
+.community-card{
+
+background:#111;
+
+margin-top:15px;
+
+padding:20px;
+
+border-radius:20px;
+
+border:1px solid #222;
+
+}
+
+.vote-match{
+
+display:flex;
+
+justify-content:space-around;
+
+align-items:center;
+
+text-align:center;
+
+margin:20px 0;
+
+font-size:18px;
+
+}
+
+.vote-options{
+
+display:flex;
+
+gap:10px;
+
+}
+
+.vote-options button{
+
+flex:1;
+
+background:#00c853;
+
+border:0;
+
+color:#000;
+
+padding:12px;
+
+border-radius:12px;
+
+font-weight:bold;
+
+}
+
+.reward-status{
+
+background:#1c1c1c;
+
+padding:15px;
+
+border-radius:12px;
+
+display:flex;
+
+justify-content:space-between;
+
+margin:15px 0;
+
+}
+
+.reward-vote button{
+
+width:100%;
+
+padding:15px;
+
+border:0;
+
+border-radius:15px;
+
+background:#00c853;
+
+font-weight:bold;
+
+}
+
+.community-btn{
+
+width:100%;
+
+background:#181818;
+
+color:white;
+
+border:1px solid #333;
+
+padding:15px;
+
+border-radius:15px;
+
+margin-top:10px;
+
+display:flex;
+
+justify-content:space-between;
+
+}
+
+.community-btn span{
+
+color:#00c853;
+
+}
+
+/* ===== SLIDER ===== */
+.match-slider{
+  width:92%;
+  margin:auto;
+  display:flex;
+  gap:12px;
+  overflow-x:auto;
+  padding-bottom:10px;
+}
+
+.match-slider .match-card{
+  min-width:260px;
+}
+
+.vote-widget{
+  width:100%;
+  max-width:420px;
+  margin:5px auto;
+  padding:16px;
+  border-radius:18px;
+  background:rgba(0,0,0,0.65);
+  backdrop-filter:blur(10px);
+  color:#fff;
+  font-family:Arial, sans-serif;
+  box-sizing:border-box;
+}
+
+/* HEADER */
+.vote-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+}
+
+.vote-header h3{
+  margin:0;
+  font-size:16px;
+  font-weight:700;
+}
+
+.vote-header p{
+  margin:3px 0 0;
+  font-size:12px;
+  color:#aaa;
+}
+
+.vote-badge{
+  background:linear-gradient(45deg,#ff4b2b,#ff8c00);
+  padding:6px 12px;
+  border-radius:20px;
+  font-size:12px;
+  font-weight:700;
+}
+
+/* INFO */
+.vote-info{
+  width:100%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  margin:10px 0;
+}
+
+/* DATE STYLE (BETTING STYLE HEADER) */
+.vote-date{
+  font-size:14px;
+  font-weight:600;
+  color:#ffffff;
+  background:rgba(0,0,0,0.45);
+  padding:6px 14px;
+  border-radius:20px;
+
+  backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,0.08);
+
+  letter-spacing:0.5px;
+  text-align:center;
+}
+
+.featured-vote .team{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  flex:1;
+}
+
+.vote-team img{
+  width:60px;
+  height:60px;
+  object-fit:contain;
+  margin-bottom:12px;
+}
+
+.vote-team p{
+  margin-top:10px;
+  font-size:14px;
+}
+
+.featured-vote .vote-match h2{
+
+  font-size:48px;
+
+  font-weight:900;
+
+  text-align:center;
+
+  margin:0;
+
+  color:#ffffff;
+
+  letter-spacing:2px;
+
+  line-height:1;
+
+}
+/* ODDS */
+.vote-odds{
+  text-align:center;
+  margin:10px 0;
+  font-size:13px;
+  color:#aaa;
+}
+
+.vote-odds b{
+  color:#00ff7f;
+  font-size:18px;
+}
+
+/* QUESTION */
+.vote-question{
+  text-align:center;
+  margin:15px 0;
+  font-size:18px;
+  font-weight:800;
+  color:#fff;
+  letter-spacing:0.5px;
+}
+
+/* OPTIONS */
+.vote-options{
+  display:flex;
+  gap:10px;
+  justify-content:space-between;
+  margin-top:10px;
+}
+
+.vote-options button{
+  flex:1;
+  padding:10px;
+  border:none;
+  border-radius:10px;
+  font-size:12px;
+  font-weight:600;
+  color:#fff;
+  cursor:pointer;
+}
+
+/* BUTTON COLORS */
+.vote-options button:nth-child(1){
+  background:linear-gradient(45deg,#ff2d2d,#b30000);
+}
+
+.vote-options button:nth-child(2){
+  background:#2c2c2c;
+}
+
+.vote-options button:nth-child(3){
+  background:linear-gradient(45deg,#0066ff,#0033aa);
+}
+
+/* FOOTER */
+.vote-footer{
+  display:flex;
+  justify-content:space-between;
+  margin-top:12px;
+  font-size:11px;
+  color:#aaa;
+}
+
+.vote-results{
+margin-top:15px;
+}
+
+
+.vote-line{
+display:flex;
+justify-content:space-between;
+font-size:13px;
+margin-bottom:5px;
+color:#ddd;
+}
+
+
+.bar{
+height:8px;
+background:#222;
+border-radius:20px;
+overflow:hidden;
+margin-bottom:12px;
+}
+
+
+.bar div{
+height:100%;
+width:0%;
+transition:.5s;
+border-radius:20px;
+}
+
+
+#arsenalBar{
+background:#ff3030;
+}
+
+
+#drawBar{
+background:#aaa;
+}
+
+
+#coventryBar{
+background:#0066ff;
+}
+
+
+
+.vote-options button:disabled{
+opacity:.5;
+cursor:not-allowed;
+}
+
+/* ===== VOTE HEADER ===== */
+.vote-header{
+  text-align:center;
+  margin:15px 0;
+  color:#fff;
+}
+
+.vote-header h1{
+  font-size:22px;
+  font-weight:800;
+  margin:0;
+}
+
+.vote-header p{
+  font-size:13px;
+  opacity:0.7;
+  margin-top:5px;
+}
+
+/* ===== BALANCE CARD ===== */
+.vote-balance{
+  width:92%;
+  margin:15px auto;
+  padding:18px;
+  border-radius:18px;
+  background:linear-gradient(135deg, rgba(0,255,120,0.15), rgba(0,0,0,0.75));
+  backdrop-filter:blur(14px);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  box-shadow:0 10px 30px rgba(0,0,0,0.5);
+  border:1px solid rgba(255,255,255,0.08);
+  color:#fff;
+  transition:0.3s;
+}
+
+/* USD */
+.balance-info .usd{
+  font-size:28px;
+  font-weight:900;
+  margin:6px 0;
+  color:#00ff9d;
+  transition:0.3s;
+}
+
+/* GLow effect when updated */
+.glow{
+  text-shadow:0 0 10px #00ff9d, 0 0 20px #00ff9d;
+  transform:scale(1.05);
+}
+
+/* Profit today */
+.profit{
+  font-size:12px;
+  margin-top:5px;
+  color:#ffd166;
+  opacity:0.9;
+}
+
+/* coin */
+.coin-icon{
+  font-size:34px;
+  background:rgba(255,255,255,0.08);
+  padding:12px;
+  border-radius:50%;
+}
+
+.featured-vote .vote-match h2{
+  font-size:52px;        /* BIG VS */
+  font-weight:900;
+  color:#fff;
+  text-transform:uppercase;
+  letter-spacing:3px;
+  margin:0 20px;
+}
+
+.ai-header{
+text-align:center;
+color:#fff;
+margin:20px;
+}
+
+.ai-header h1{
+font-size:24px;
+font-weight:900;
+}
+
+.ai-header p{
+color:#aaa;
+font-size:13px;
+}
+
+.ai-pick-card,
+.ask-ai-card,
+.premium-tip{
+
+width:92%;
+margin:15px auto;
+
+background:rgba(0,0,0,.65);
+
+border-radius:18px;
+
+padding:18px;
+
+color:#fff;
+
+border:1px solid rgba(255,255,255,.08);
+
+}
+
+.pick-title{
+
+color:#00ff88;
+
+font-weight:900;
+
+font-size:13px;
+
+}
+
+.ai-pick-card h2{
+
+text-align:center;
+
+font-size:18px;
+
+margin:15px 0;
+
+}
+
+.confidence span{
+
+font-size:12px;
+
+color:#aaa;
+
+}
+
+.progress{
+
+height:10px;
+
+background:#222;
+
+border-radius:20px;
+
+margin-top:8px;
+
+overflow:hidden;
+
+}
+
+.progress-fill{
+
+width:82%;
+
+height:100%;
+
+background:#00ff88;
+
+text-align:center;
+
+font-size:9px;
+
+font-weight:bold;
+
+}
+
+.prediction-box{
+
+background:rgba(0,255,136,.12);
+
+padding:12px;
+
+border-radius:12px;
+
+margin-top:15px;
+
+}
+
+.analysis p{
+
+color:#ccc;
+
+font-size:13px;
+
+line-height:1.5;
+
+}
+
+.ask-ai-card input{
+
+width:100%;
+
+padding:12px;
+
+border-radius:12px;
+
+border:none;
+
+margin-top:10px;
+
+background:#111;
+
+color:#fff;
+
+box-sizing:border-box;
+
+}
+
+.ask-ai-card button{
+
+width:100%;
+
+margin-top:10px;
+
+padding:12px;
+
+border:none;
+
+border-radius:12px;
+
+background:#00ff88;
+
+font-weight:900;
+
+}
+
+.premium-tip span{
+
+color:#00ff88;
+
+font-weight:bold;
+
+}
+
+.live-header{
+  text-align:center;
+  color:#fff;
+
+  margin-top:190px;
+
+  padding:10px;
+
+}
+
+.live-header h1{
+  font-size:22px;
+  font-weight:900;
+}
+
+.live-header p{
+  font-size:13px;
+  opacity:0.7;
+}
+
+/* LIVE STATUS */
+.live-status-bar{
+  margin-top:8px;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  font-size:11px;
+  font-weight:800;
+  color:#00ff88;
+}
+
+/* BLINK DOT */
+.dot{
+  width:8px;
+  height:8px;
+  background:red;
+  border-radius:50%;
+  animation:blink 1s infinite;
+}
+
+@keyframes blink{
+  0%{opacity:1;}
+  50%{opacity:0.2;}
+  100%{opacity:1;}
+}
+
+/* COUNTDOWN */
+.global-countdown{
+  margin-top:10px;
+  font-size:13px;
+  font-weight:700;
+  color:#fff;
+}
+
+/* REMIND BUTTON */
+.remind-btn{
+  margin-top:10px;
+  padding:8px 12px;
+  border:none;
+  border-radius:10px;
+  background:#00ff88;
+  color:#000;
+  font-weight:900;
+  cursor:pointer;
+}
+
+html,
+body{
+
+touch-action:manipulation;
+
+overscroll-behavior:none;
+
+-webkit-user-select:none;
+user-select:none;
+
+-webkit-touch-callout:none;
+
+}
+
+.ai-loader{
+
+display:inline-block;
+
+width:14px;
+
+height:14px;
+
+margin-right:8px;
+
+border:2px solid rgba(255,255,255,.25);
+
+border-top:2px solid #00ff73;
+
+border-radius:50%;
+
 animation:aiSpin .8s linear infinite;
+
 vertical-align:middle;
+
 }
 
 @keyframes aiSpin{
-0%{transform:rotate(0deg);}
-100%{transform:rotate(360deg);}
+
+0%{
+
+transform:rotate(0deg);
+
 }
 
-/* LIVE INDICATORS */
-.live-indicator{
-color:#ff2020;
-animation:liveDotBlink 1s infinite;
+100%{
+
+transform:rotate(360deg);
+
 }
 
-@keyframes liveDotBlink{
-0%,100%{opacity:1;}
-50%{opacity:0.2;}
 }
 
-.live-blink{
-background:#dc2626 !important;
-color:#ffffff !important;
-animation:liveButtonBlink 1s infinite;
+.prediction{
+    display:none;
+    align-items:center;
+    justify-content:center;
+
+    font-size:15px !important;
+    font-weight:600 !important;
+
+    padding:8px 14px !important;
+
+    background:linear-gradient(135deg,#00ff9d,#00b8ff);
+
+    color:#071018;
+
+    box-shadow:none !important;
+    text-shadow:none !important;
+
+    opacity:0;
+    transform:translateY(20px) scale(.96);
+    transition:all .5s ease;
 }
 
-@keyframes liveButtonBlink{
-0%,100%{opacity:1;}
-50%{opacity:0.5;}
+.premier-bg1 {
+  background:
+    linear-gradient(
+      rgba(0,0,0,0.35),
+      rgba(0,0,0,0.35)
+    ),
+    url("https://i.imgur.com/UHZY3T3.jpeg");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  border-radius: 30px;
+  overflow: hidden;
+  position: relative;
 }
 
-/* MOBILE */
-@media(max-width:480px){
-.team-logo{width:50px !important;height:50px !important;}
-.team-logo img{width:50px !important;height:50px !important;object-fit:contain;}
-.team-name{font-size:13px;}
-.vs{font-size:18px;}
-.odds-box{width:75px;}
-.odds-box strong{font-size:18px;}
-.bet,.watch{height:44px;font-size:13px;}
-.bottom-nav{width:96%;height:75px;}
-.grok-button{width:80px;height:80px;margin-top:-25px;border-radius:30px;}
-.nav-icon{font-size:24px;}
-.grok-button .nav-icon{font-size:30px;}
+.premier-bg2{
+
+background:
+
+linear-gradient(
+rgba(0,0,0,.45),
+rgba(0,0,0,.80)
+),
+
+url("https://i.imgur.com/l9fvnau.jpeg");
+
+background-size:cover;
+
+background-position:center;
+
+background-repeat:no-repeat;
+
+border-radius:30px;
+
+overflow:hidden;
+
 }
 
-.page{display:none;}
-.page.active{display:block;}
+.ai-banner{
+
+position:relative;
+
+width:100%;
+
+height:260px;
+
+border-radius:28px;
+
+overflow:hidden;
+
+margin-top:15px;
+
+box-shadow:
+0 15px 40px rgba(0,0,0,.45);
+
+}
+
+.ai-banner img{
+
+width:100%;
+height:100%;
+
+object-fit:cover;
+
+}
+
+.ai-overlay{
+
+position:absolute;
+
+top:0;
+left:0;
+
+width:100%;
+height:100%;
+
+background:
+linear-gradient(
+to top,
+rgba(0,0,0,.85),
+rgba(0,0,0,.25)
+);
+
+display:flex;
+
+flex-direction:column;
+
+justify-content:flex-end;
+
+padding:25px;
+
+}
+
+.ai-overlay h1{
+
+color:#fff;
+
+font-size:30px;
+
+font-weight:800;
+
+margin:0;
+
+text-shadow:
+0 5px 15px rgba(0,0,0,.5);
+
+}
+
+.ai-overlay p{
+
+margin-top:8px;
+
+color:#00ff9d;
+
+font-size:15px;
+
+font-weight:600;
+
+}
+
+.grok-watermark{
+    position:absolute;
+    top: -38px;
+    left:50%;
+    transform:translateX(-50%);
+    font-size:10px;
+    font-weight:700;
+    color: rgba(255,255
+    text-transform:uppercase;
+    letter-spacing:10px;
+    background:none;
+    border:none;
+    box-shadow:none;
+    pointer-events:none;
+    user-select:none;
+}
+
+/* White match clock */
+.match-clock-text {
+    color: #ffffff !important;
+}
+
+/* Red blinking LIVE dot */
+.live-indicator {
+    color: #ff2020;
+    animation: liveDotBlink 1s infinite;
+}
+
+@keyframes liveDotBlink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.2; }
+}
+
+/* Red blinking LIVE button */
+.live-blink {
+    background: #dc2626 !important;
+    color: #ffffff !important;
+    animation: liveButtonBlink 1s infinite;
+}
+
+@keyframes liveButtonBlink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+#tma-chat-sticky-wrap {
+  position: sticky;
+  top: 6px;
+  z-index: 10; /* Low enough that top/bottom nav buttons always stay clickable above it */
+  width: 100%;
+}
+
+#tma-chat-box {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 165px);
+  min-height: 690px;
+  margin: 8px 10px 0 10px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #14171c;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+
+#tma-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: #0d0f12;
+}
+
+.tma-status-note {
+  text-align: center;
+  font-size: 12px;
+  color: #9ca3af;
+  margin: auto 0;
+  padding: 12px;
+}
+
+.tma-msg {
+  max-width: 84%;
+  padding: 8px 12px;
+  border-radius: 14px;
+  background: #1f242d;
+  align-self: flex-start;
+  word-wrap: break-word;
+}
+
+.tma-msg.mine {
+  background: #153622;
+  border: 1px solid rgba(22, 163, 74, 0.45);
+  align-self: flex-end;
+}
+
+.tma-msg-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.tma-user-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+/* Very small circle next to username (no Telegram photo) */
+.tma-avatar-circle {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 7.5px;
+  font-weight: 800;
+  color: #0d0f12;
+  flex-shrink: 0;
+}
+
+.tma-msg-author {
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tma-country-flag {
+  font-size: 12px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.tma-header-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.tma-msg-time {
+  font-size: 10px;
+  color: #94a3b8;
+  font-variant-numeric: tabular-nums;
+}
+
+.tma-reply-btn {
+  font-size: 11px;
+  background: none;
+  border: none;
+  color: #cbd5e1;
+  opacity: 0.85;
+  cursor: pointer;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.tma-quoted-reply {
+  font-size: 11px;
+  padding: 4px 8px;
+  margin-bottom: 6px;
+  border-left: 3px solid #38bdf8;
+  background: rgba(0, 0, 0, 0.28);
+  border-radius: 4px;
+}
+
+.tma-msg-text {
+  font-size: 14px;
+  line-height: 1.35;
+  color: #f8fafc;
+}
+
+#tma-reply-preview {
+  display: none;
+  padding: 7px 12px;
+  background: #1f242d;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 12px;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+#tma-cancel-reply {
+  background: none;
+  border: none;
+  color: #ffffff;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+#tma-chat-form {
+  display: flex;
+  gap: 8px;
+  padding: 8px 10px;
+  background: #14171c;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+#tma-msg-input {
+  flex: 1;
+  padding: 10px 14px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  outline: none;
+  background: #0d0f12;
+  color: #ffffff;
+  font-size: 14px;
+}
+
+#tma-send-btn {
+  padding: 0 18px;
+  border-radius: 20px;
+  border: none;
+  background: #16a34a;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.nav-item,
+#nav-chat-btn {
+  position: relative;
+  z-index: 9999 !important;
+  pointer-events: auto !important;
+  cursor: pointer;
+}
+
 </style>
 </head>
+        
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 
-<body>
+</body>
 
-<!-- BOTTOM NAV -->
 <div class="bottom-nav">
-  <button onclick="showPage('homePage', this)" class="nav-item active">
-    <div class="nav-icon">🏠</div>
-    <span>Home</span>
-  </button>
 
-  <button onclick="showPage('matchesPage', this)" class="nav-item">
-    <div class="nav-icon">⚽</div>
-    <span>Weekend</span>
-  </button>
+<button onclick="showPage('homePage', this)" class="nav-item active">
 
-  <button onclick="showPage('aiTipsPage', this)" class="grok-button">
-    <div class="nav-icon">🏆</div>
-    <span>Today</span>
-  </button>
+<div class="nav-icon">
+🏠
+</div>
 
-  <button onclick="showPage('earnPage', this)" class="nav-item">
-    <div class="nav-icon">$</div>
-    <span>Vote</span>
-  </button>
+<span>Home</span>
 
-  <button type="button" onclick="openChatRoom(this)" class="nav-item">
+</button>
+
+<button onclick="showPage('matchesPage', this)" class="nav-item">
+
+<div class="nav-icon">
+⚽
+</div>
+
+<span>Weekend</span>
+
+</button>
+
+<button onclick="showPage('aiTipsPage', this)" class="grok-button">
+
+<div class="nav-icon grok-icon">
+🏆
+</div>
+
+<span>Today</span>
+
+</button>
+
+<button onclick="showPage('earnPage', this)" class="nav-item">
+
+<div class="nav-icon">
+$
+</div>
+
+<span>Vote</span>
+
+</button>
+
+<button type="button" onclick="openChatRoom(this)" class="nav-item">
     <div class="nav-icon">💬</div>
     <span>Chat room</span>
-  </button>
+</button>
+
 </div>
 
-<!-- HEADER -->
 <header>
-  <div class="header-top">
-    <div class="logo-title">AI football 🤖 predictions</div>
-    <div class="powered">POWERED BY GROK ENGINE</div>
-  </div>
 
-  <div class="tabs">
-    <a class="tab active" href="https://omg10.com/4/7461956">⚽ All Matches</a>
-    <a class="tab" href="https://omg10.com/4/7461956">🇺🇸 Premier League</a>
-    <a class="tab" href="https://omg10.com/4/7461956">🇩🇪 Bundesliga</a>
-    <a class="tab" href="https://omg10.com/4/7461956">🇮🇹 Serie A</a>
-    <a class="tab" href="https://omg10.com/4/7461956">🇪🇸 LaLiga</a>
-    <a class="tab" href="https://omg10.com/4/7461956">🇫🇷 Ligue 1</a>
-    <a class="tab" href="https://omg10.com/4/7461956">🇵🇹 Liga Portugal</a>
-    <a class="tab" href="https://omg10.com/4/7461956">🇳🇱 Eredivisie</a>
-    <a class="tab" href="https://omg10.com/4/7461956">🇹🇷 Süper Lig</a>
-    <a class="tab" href="https://omg10.com/4/7461956">🏴 Championship</a>
-    <a class="tab" href="https://omg10.com/4/7461956">🏆 UEFA Champions League</a>
-    <a class="tab" href="https://omg10.com/4/7461956">🌍 UEFA Europa League</a>
-    <a class="tab" href="https://omg10.com/4/7461956">🌐 UEFA Conference League</a>
-  </div>
+<div class="header-top">
+
+<div class="logo-title">
+AI football 🤖 predictions
+</div>
+
+<div class="powered">
+POWERED BY GROK ENGINE
+</div>
+
+</div>
+
+<div class="tabs">
+
+<a class="tab active" href="https://omg10.com/4/7461956">
+⚽ All Matches
+</a>
+
+<a class="tab" href="https://omg10.com/4/7461956">
+🇺🇸 Premier League
+</a>
+
+<a class="tab" href="https://omg10.com/4/7461956">
+🇩🇪 Bundesliga
+</a>
+
+<a class="tab" href="https://omg10.com/4/7461956">
+🇮🇹 Serie A
+</a>
+
+<a class="tab" href="https://omg10.com/4/7461956">
+🇮🇹 Serie B
+</a>
+
+<a class="tab" href="https://omg10.com/4/7461956">
+🇪🇸 LaLiga
+</a>
+
+<a class="tab" href="https://omg10.com/4/7461956">
+🇫🇷 Ligue 1
+</a>
+
+<a class="tab" href="https://omg10.com/4/7461956">
+🇵🇹 Liga Portugal
+</a>
+
+<a class="tab" href="https://omg10.com/4/7461956">
+🇳🇱 Eredivisie
+</a>
+
+<a class="tab" href="https://omg10.com/4/7461956">
+🇧🇪 Belgian Pro League
+</a>
+
+<a class="tab" href="https://omg10.com/4/7461956">
+🇹🇷 Süper Lig
+</a>
+
+<a class="tab" href="https://omg10.com/4/7461956">
+🏴 Championship
+</a>
+
+<a class="tab" href="https://omg10.com/4/7461956">
+🇦🇹 Austrian Bundesliga
+</a>
+
+<a class="tab" href="https://omg10.com/4/7461956">
+🇨🇭 Swiss Super League
+</a>
+
+<a class="tab" href="https://omg10.com/4/7461956">
+🇬🇷 Greek Super League
+</a>
+
+<a class="tab" href="https://omg10.com/4/7461956">
+🇩🇰 Danish Superliga
+</a>
+
+<a class="tab" href="https://omg10.com/4/7461956">
+🇸🇪 Swedish Allsvenskan
+</a>
+
+<a class="tab" href="https://omg10.com/4/7461956">
+🇳🇴 Eliteserien
+</a>
+
+<a class="tab" href="https://omg10.com/4/7461956">
+🇵🇱 Ekstraklasa
+</a>
+
+<a class="tab" href="https://omg10.com/4/7461956">
+🏆 UEFA Champions League
+</a>
+
+<a class="tab" href="https://omg10.com/4/7461956">
+🌍 UEFA Europa League
+</a>
+
+<a class="tab" href="https://omg10.com/4/7461956">
+🌐 UEFA Conference League
+</a>
+
+<a class="tab" href="https://omg10.com/4/7461956">
+🌎 FIFA Club World Cup
+</a>
+
+<a class="tab" href="https://omg10.com/4/7461956">
+🏴 League One
+</a>
+
+<a class="tab" href="https://omg10.com/4/7461956">
+🏴 League Two
+</a>
+
+<a class="tab" href="https://omg10.com/4/7461956">
+🇧🇪 Belgian Pro League
+</a>
+
+<a class="tab" href="https://omg10.com/4/7461956">
+🏴 Scottish Premiership
+</a>
+
+<a class="tab" href="https://omg10.com/4/7461956">
+🇨🇭 Swiss Super League
+</a>
+
+<a class="tab" href="https://omg10.com/4/7461956">
+🇦🇹 Austrian Bundesliga
+</a>
+
+<a class="tab" href="https://omg10.com/4/7461956">
+🇬🇷 Greek Super League
+</a>
+
+</div>
+
+</div>
+
 </header>
 
-<!-- ===================== TODAY PAGE ===================== -->
 <div id="aiTipsPage" class="page">
-  <div style="color:#16a34a;font-weight:700;text-align:center;width:100%;padding:12px 0 6px;">
+
+<div class="total-odds-box">
+
+<div class="total-date-label" style="color:#16a34a; font-weight:700; text-align:center; width:100%;">
     TODAY MATCH PREDICTIONS
-  </div>
-
-  <!-- TODAY 1 -->
-  <div class="card ai-tip-card">
-    <div class="card-top">
-      <div class="left-info"><div class="upcoming-badge">TODAY</div></div>
-      <div class="hot">Super Lig</div>
-    </div>
-    <div class="match-area">
-      <div class="team">
-        <div class="team-logo"><img loading="lazy" src="https://s.sporty.net/ng/main/res/b883105277451e9df8777a92691709c4.png"></div>
-        <div class="team-name">Galatasaray</div>
-      </div>
-      <div class="center">
-        <div class="minute" data-kickoff="2026-12-04T18:01:00+01:00">Today 18:01</div>
-        <div class="vs">VS</div>
-        <div class="odds-box"><span>Odds</span><strong>1.41</strong></div>
-      </div>
-      <div class="team">
-        <div class="team-logo"><img loading="lazy" src="https://s.football.com/common/main/res/aa48eaa234ed0309cace3c349b57619b.png"></div>
-        <div class="team-name">Caykur Rizespor</div>
-      </div>
-    </div>
-    <div class="confidence-wrap">
-      <div class="confidence-head"><span>🤖AI confidence</span><span class="percent">59</span></div>
-      <div class="progress"><div class="progress-bar medium" style="width:59%;"></div></div>
-      <div class="match-tabs">
-        <a href="https://omg10.com/4/7461956">Overview</a>
-        <a href="https://omg10.com/4/7461956">H2H</a>
-        <a href="https://omg10.com/4/7461956" class="active">Chat</a>
-        <a href="https://omg10.com/4/7461956">Lineups</a>
-        <a href="https://omg10.com/4/7461956">Odds</a>
-      </div>
-    </div>
-    <div class="prediction">HOME or OVER 2.5 GOALS (Yes)</div>
-    <div class="buttons">
-      <button class="watch" type="button" onclick="showPage('contestPage', this)" style="background:#3b3b3b;color:#d1d5db;">💬 LIVE CHAT</button>
-      <button class="watch" onclick="unlockPrediction(this)" style="background:#16a34a;color:#ffffff;">🔒 SEE PREDICTION</button>
-      <button class="watch" type="button" onclick="window.open('https://refpa-65760.com/L?tag=d_4362235m_1599c_&site=4362235&ad=1599','_blank')" style="background:#3b3b3b;color:#d1d5db;">🔞 BET ON 1XBET</button>
-    </div>
-  </div>
-
-  <!-- TODAY 2 -->
-  <div class="card ai-tip-card">
-    <div class="card-top">
-      <div class="left-info"><div class="upcoming-badge">TODAY</div></div>
-      <div class="hot">Saudi Pro League</div>
-    </div>
-    <div class="match-area">
-      <div class="team">
-        <div class="team-logo"><img loading="lazy" src="https://s.sporty.net/ng/main/res/3065827055e2857dbc8e58a155465e69.png"></div>
-        <div class="team-name">Al Nassr Club</div>
-      </div>
-      <div class="center">
-        <div class="minute" data-kickoff="2026-12-04T18:31:00+01:00">Today 18:31</div>
-        <div class="vs">VS</div>
-        <div class="odds-box"><span>Odds</span><strong>2.35</strong></div>
-      </div>
-      <div class="team">
-        <div class="team-logo"><img loading="lazy" src="https://s.sporty.net/ng/main/res/820a25e3306e4b9bacf3864644919b3b.png"></div>
-        <div class="team-name">Al Qadsiah</div>
-      </div>
-    </div>
-    <div class="confidence-wrap">
-      <div class="confidence-head"><span>🤖AI confidence</span><span class="percent">100</span></div>
-      <div class="progress"><div class="progress-bar high" style="width:100%;"></div></div>
-      <div class="match-tabs">
-        <a href="https://omg10.com/4/7461956">Overview</a>
-        <a href="https://omg10.com/4/7461956">H2H</a>
-        <a href="https://omg10.com/4/7461956" class="active">Chat</a>
-        <a href="https://omg10.com/4/7461956">Lineups</a>
-        <a href="https://omg10.com/4/7461956">Odds</a>
-      </div>
-    </div>
-    <div class="prediction">HOME WIN (2up)</div>
-    <div class="buttons">
-      <button class="watch" type="button" onclick="showPage('contestPage', this)" style="background:#3b3b3b;color:#d1d5db;">💬 LIVE CHAT</button>
-      <button class="watch" onclick="unlockPrediction(this)" style="background:#16a34a;color:#ffffff;">🔒 SEE PREDICTION</button>
-      <button class="watch" type="button" onclick="window.open('https://refpa-65760.com/L?tag=d_4362235m_1599c_&site=4362235&ad=1599','_blank')" style="background:#3b3b3b;color:#d1d5db;">🔞 BET ON 1XBET</button>
-    </div>
-  </div>
-
-  <!-- TODAY 3 -->
-  <div class="card ai-tip-card">
-    <div class="card-top">
-      <div class="left-info"><div class="upcoming-badge">TODAY</div></div>
-      <div class="hot">Bundesliga</div>
-    </div>
-    <div class="match-area">
-      <div class="team">
-        <div class="team-logo"><img loading="lazy" src="https://s.sporty.net/common/main/res/ea12d97814faff4b08be1aff2fbad474.png"></div>
-        <div class="team-name">Bayern Munich</div>
-      </div>
-      <div class="center">
-        <div class="minute" data-kickoff="2026-12-04T20:31:00+01:00">Today 20:31</div>
-        <div class="vs">VS</div>
-        <div class="odds-box"><span>Odds</span><strong>1.17</strong></div>
-      </div>
-      <div class="team">
-        <div class="team-logo"><img loading="lazy" src="https://s.sporty.net/common/main/res/6d599233da165a0cf0c89ed97a5cc58a.png"></div>
-        <div class="team-name">Paderborn</div>
-      </div>
-    </div>
-    <div class="confidence-wrap">
-      <div class="confidence-head"><span>🤖AI confidence</span><span class="percent">100</span></div>
-      <div class="progress"><div class="progress-bar high" style="width:100%;"></div></div>
-      <div class="match-tabs">
-        <a href="https://omg10.com/4/7461956">Overview</a>
-        <a href="https://omg10.com/4/7461956">H2H</a>
-        <a href="https://omg10.com/4/7461956" class="active">Chat</a>
-        <a href="https://omg10.com/4/7461956">Lineups</a>
-        <a href="https://omg10.com/4/7461956">Odds</a>
-      </div>
-    </div>
-    <div class="prediction">HOME & OVER 1.5 GOALS</div>
-    <div class="buttons">
-      <button class="watch" type="button" onclick="showPage('contestPage', this)" style="background:#3b3b3b;color:#d1d5db;">💬 LIVE CHAT</button>
-      <button class="watch" onclick="unlockPrediction(this)" style="background:#16a34a;color:#ffffff;">🔒 SEE PREDICTION</button>
-      <button class="watch" type="button" onclick="window.open('https://refpa-65760.com/L?tag=d_4362235m_1599c_&site=4362235&ad=1599','_blank')" style="background:#3b3b3b;color:#d1d5db;">🔞 BET ON 1XBET</button>
-    </div>
-  </div>
-
-  <!-- TODAY 4 -->
-  <div class="card ai-tip-card">
-    <div class="card-top">
-      <div class="left-info"><div class="upcoming-badge">TODAY</div></div>
-      <div class="hot">Ligue 1</div>
-    </div>
-    <div class="match-area">
-      <div class="team">
-        <div class="team-logo"><img loading="lazy" src="https://s.sporty.net/common/main/res/2e7060207009b49b7befa1e3ad77edfa.png"></div>
-        <div class="team-name">Toulouse</div>
-      </div>
-      <div class="center">
-        <div class="minute" data-kickoff="2026-12-04T20:46:00+01:00">Today 20:46</div>
-        <div class="vs">VS</div>
-        <div class="odds-box"><span>Odds</span><strong>1.45</strong></div>
-      </div>
-      <div class="team">
-        <div class="team-logo"><img loading="lazy" src="https://s.sporty.net/common/main/res/6e207e79a55a77df87a3428655ba773d.png"></div>
-        <div class="team-name">PSG</div>
-      </div>
-    </div>
-    <div class="confidence-wrap">
-      <div class="confidence-head"><span>🤖AI confidence</span><span class="percent">100</span></div>
-      <div class="progress"><div class="progress-bar high" style="width:100%;"></div></div>
-      <div class="match-tabs">
-        <a href="https://omg10.com/4/7461956">Overview</a>
-        <a href="https://omg10.com/4/7461956">H2H</a>
-        <a href="https://omg10.com/4/7461956" class="active">Chat</a>
-        <a href="https://omg10.com/4/7461956">Lineups</a>
-        <a href="https://omg10.com/4/7461956">Odds</a>
-      </div>
-    </div>
-    <div class="prediction">BTTS (Yes)</div>
-    <div class="buttons">
-      <button class="watch" type="button" onclick="showPage('contestPage', this)" style="background:#3b3b3b;color:#d1d5db;">💬 LIVE CHAT</button>
-      <button class="watch" onclick="unlockPrediction(this)" style="background:#16a34a;color:#ffffff;">🔒 SEE PREDICTION</button>
-      <button class="watch" type="button" onclick="window.open('https://refpa-65760.com/L?tag=d_4362235m_1599c_&site=4362235&ad=1599','_blank')" style="background:#3b3b3b;color:#d1d5db;">🔞 BET ON 1XBET</button>
-    </div>
-  </div>
 </div>
 
-<!-- ===================== CHAT PAGE ===================== -->
+<!-- ========================= -->
+<!-- TODAY 1 -->
+<!-- ========================= -->
+
+<div class="card ai-tip-card">
+
+<div class="card-top">
+
+<div class="left-info">
+<div class="upcoming-badge">TODAY</div>
+</div>
+
+<div class="hot">Premier League</div>
+
+</div>
+
+<div class="match-area">
+
+<div class="team">
+
+<div class="team-logo">
+<img loading="lazy" src="https://s.sporty.net/common/main/res/e86d8b9393df565ab929dded460f86b1.png">
+</div>
+
+<div class="team-name">
+Tottenham
+</div>
+
+</div>
+
+<div class="center">
+
+<div class="minute" data-kickoff="2026-12-06T17:31:00+01:00">
+    Today 17:31
+</div>
+
+<div class="vs">VS</div>
+
+<div class="odds-box">
+<span>Odds</span>
+<strong>2.01</strong>
+</div>
+
+</div>
+
+<div class="team">
+
+<div class="team-logo">
+<img loading="lazy" src="https://s.sporty.net/common/main/res/f26fb30eb018ee320992fb547ae5c96e.png">
+</div>
+
+<div class="team-name">
+Arsenal
+</div>
+
+</div>
+
+</div>
+
+<div class="confidence-wrap">
+
+<div class="confidence-head">
+<span>🤖AI confidence</span>
+<span class="percent">59</span>
+</div>
+
+<div class="progress">
+    <div class="progress-bar medium" style="width:⚡️59;"></div>
+</div>
+
+<div class="match-tabs">
+
+<a href="https://omg10.com/4/7461956">Overview</a>
+
+<a href="https://omg10.com/4/7461956">H2H</a>
+
+<a href="https://omg10.com/4/7461956" class="active">Chat</a>
+
+<a href="https://omg10.com/4/7461956">Lineups</a>
+
+<a href="https://omg10.com/4/7461956">Odds</a>
+
+</div>
+
+</div>
+
+<div class="prediction">
+HOME WIN
+</div>
+
+<div class="buttons">
+
+<button class="watch" type="button"
+onclick="showPage('contestPage', this)"
+style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">
+💬 LIVE CHAT
+</button>
+
+<button class="watch" onclick="unlockPrediction(this)"
+style="background:#16a34a;color:#ffffff;cursor:pointer;">
+🔒 SEE PREDICTION
+</button>
+
+<button class="watch" type="button"
+onclick="window.open('https://refpa-65760.com/L?tag=d_4362235m_1599c_&site=4362235&ad=1599', '_blank')"
+style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">
+🔞 BET ON 1XBET
+</button>
+
+</div>
+
+</div>
+
+<!-- ========================= -->
+<!-- TODAY 2 -->
+<!-- ========================= -->
+
+<div class="card ai-tip-card">
+
+<div class="card-top">
+
+<div class="left-info">
+<div class="upcoming-badge">TODAY</div>
+</div>
+
+<div class="hot">Seria A</div>
+
+</div>
+
+<div class="match-area">
+
+<div class="team">
+
+<div class="team-logo">
+<img loading="lazy" src="https://s.sporty.net/common/main/res/d494406f1da6616a560e42091e2dc896.png">
+</div>
+
+<div class="team-name">
+Lazio
+</div>
+
+</div>
+
+<div class="center">
+
+<div class="minute" data-kickoff="2026-12-06T15:01:00+01:00">
+    Today 15:01
+</div>
+
+<div class="vs">VS</div>
+
+<div class="odds-box">
+<span>Odds</span>
+<strong>1.13</strong>
+</div>
+
+</div>
+
+<div class="team">
+
+<div class="team-logo">
+<img loading="lazy" src="https://s.sporty.net/common/main/res/e8835d10a12e39f2f7170ffe1be219a0.png">
+</div>
+
+<div class="team-name">
+Atalanta
+</div>
+
+</div>
+
+</div>
+
+<div class="confidence-wrap">
+
+<div class="confidence-head">
+<span>🤖AI confidence</span>
+<span class="percent">100</span>
+</div>
+
+<div class="progress">
+    <div class="progress-bar medium" style="width:⚡️100;"></div>
+</div>
+
+<div class="match-tabs">
+
+<a href="https://omg10.com/4/7461956">Overview</a>
+
+<a href="https://omg10.com/4/7461956">H2H</a>
+
+<a href="https://omg10.com/4/7461956" class="active">Chat</a>
+
+<a href="https://omg10.com/4/7461956">Lineups</a>
+
+<a href="https://omg10.com/4/7461956">Odds</a>
+
+</div>
+
+</div>
+
+<div class="prediction">
+OVER 1.5 GOALS (early goals)
+</div>
+
+<div class="buttons">
+
+<button class="watch" type="button"
+onclick="showPage('contestPage', this)"
+style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">
+💬 LIVE CHAT
+</button>
+
+<button class="watch" onclick="unlockPrediction(this)"
+style="background:#16a34a;color:#ffffff;cursor:pointer;">
+🔒 SEE PREDICTION
+</button>
+
+<button class="watch" type="button"
+onclick="window.open('https://refpa-65760.com/L?tag=d_4362235m_1599c_&site=4362235&ad=1599', '_blank')"
+style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">
+🔞 BET ON 1XBET
+</button>
+
+</div>
+
+</div>
+
+<!-- ========================= -->
+<!-- TODAY 3 -->
+<!-- ========================= -->
+
+<div class="card ai-tip-card">
+
+<div class="card-top">
+
+<div class="left-info">
+<div class="upcoming-badge">TODAY</div>
+</div>
+
+<div class="hot">Premier league</div>
+
+</div>
+
+<div class="match-area">
+
+<div class="team">
+
+<div class="team-logo">
+<img loading="lazy" src="https://s.sporty.net/common/main/res/e07dd2bba3eaef49c8b9e14658307d02.png">
+</div>
+
+<div class="team-name">
+Schalke
+</div>
+
+</div>
+
+<div class="center">
+
+<div class="minute" data-kickoff="2026-12-06T15:31:00+01:00">
+    Today 15:31
+</div>
+
+<div class="vs">VS</div>
+
+<div class="odds-box">
+<span>Odds</span>
+<strong>1.14</strong>
+</div>
+
+</div>
+
+<div class="team">
+
+<div class="team-logo">
+<img loading="lazy" src="https://s.sporty.net/common/main/res/62fdb6f4ddbda82f334670205830d44a.png">
+</div>
+
+<div class="team-name">
+Borussia Dortmund
+</div>
+
+</div>
+
+</div>
+
+<div class="confidence-wrap">
+
+<div class="confidence-head">
+<span>🤖AI confidence</span>
+<span class="percent">100</span>
+</div>
+
+<div class="progress">
+    <div class="progress-bar medium" style="width:⚡️100;"></div>
+</div>
+
+<div class="match-tabs">
+
+<a href="https://omg10.com/4/7461956">Overview</a>
+
+<a href="https://omg10.com/4/7461956">H2H</a>
+
+<a href="https://omg10.com/4/7461956" class="active">Chat</a>
+
+<a href="https://omg10.com/4/7461956">Lineups</a>
+
+<a href="https://omg10.com/4/7461956">Odds</a>
+
+</div>
+
+</div>
+
+<div class="prediction">
+Borussia Dortmun OVER 0.5 GOALS
+</div>
+
+<div class="buttons">
+
+<button class="watch" type="button"
+onclick="showPage('contestPage', this)"
+style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">
+💬 LIVE CHAT
+</button>
+
+<button class="watch" onclick="unlockPrediction(this)"
+style="background:#16a34a;color:#ffffff;cursor:pointer;">
+🔒 SEE PREDICTION
+</button>
+
+<button class="watch" type="button"
+onclick="window.open('https://refpa-65760.com/L?tag=d_4362235m_1599c_&site=4362235&ad=1599', '_blank')"
+style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">
+🔞 BET ON 1XBET
+</button>
+
+</div>
+
+</div>
+
+<!-- ========================= -->
+<!-- TODAY 4 -->
+<!-- ========================= -->
+
+<div class="card ai-tip-card">
+
+<div class="card-top">
+
+<div class="left-info">
+<div class="upcoming-badge">TODAY</div>
+</div>
+
+<div class="hot">Seria A</div>
+
+</div>
+
+<div class="match-area">
+
+<div class="team">
+
+<div class="team-logo">
+<img loading="lazy" src="https://s.sporty.net/common/main/res/22b579b33ac6283d18e9c1af1bf2eb36.png">
+</div>
+
+<div class="team-name">
+AC Milan
+</div>
+
+</div>
+
+<div class="center">
+
+<div class="minute" data-kickoff="2026-12-06T20:46:00+01:00">
+    Today 20:46
+</div>
+
+<div class="vs">VS</div>
+
+<div class="odds-box">
+<span>Odds</span>
+<strong>1.29</strong>
+</div>
+
+</div>
+
+<div class="team">
+
+<div class="team-logo">
+<img loading="lazy" src="https://s.sporty.net/ng/main/res/e03ce6435e5d4dff7e561b1b204c15ed.png">
+</div>
+
+<div class="team-name">
+Parma Calcio
+</div>
+
+</div>
+
+</div>
+
+<div class="confidence-wrap">
+
+<div class="confidence-head">
+<span>🤖AI confidence</span>
+<span class="percent">100</span>
+</div>
+
+<div class="progress">
+    <div class="progress-bar medium" style="width:⚡️100;"></div>
+</div>
+
+<div class="match-tabs">
+
+<a href="https://omg10.com/4/7461956">Overview</a>
+
+<a href="https://omg10.com/4/7461956">H2H</a>
+
+<a href="https://omg10.com/4/7461956" class="active">Chat</a>
+
+<a href="https://omg10.com/4/7461956">Lineups</a>
+
+<a href="https://omg10.com/4/7461956">Odds</a>
+
+</div>
+
+</div>
+
+<div class="prediction">
+HOME (2up)
+</div>
+
+<div class="buttons">
+
+<button class="watch" type="button"
+onclick="showPage('contestPage', this)"
+style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">
+💬 LIVE CHAT
+</button>
+
+<button class="watch" onclick="unlockPrediction(this)"
+style="background:#16a34a;color:#ffffff;cursor:pointer;">
+🔒 SEE PREDICTION
+</button>
+
+<button class="watch" type="button"
+onclick="window.open('https://refpa-65760.com/L?tag=d_4362235m_1599c_&site=4362235&ad=1599', '_blank')"
+style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">
+🔞 BET ON 1XBET
+</button>
+
+</div>
+
+</div>
+
+<!-- ========================= -->
+<!-- TODAY 5 -->
+<!-- ========================= -->
+
+<div class="card ai-tip-card">
+
+<div class="card-top">
+
+<div class="left-info">
+<div class="upcoming-badge">TODAY</div>
+</div>
+
+<div class="hot">Spain LaLiga</div>
+
+</div>
+
+<div class="match-area">
+
+<div class="team">
+
+<div class="team-logo">
+<img loading="lazy" src="https://s.sporty.net/common/main/res/45218c3319a02a128c8345160fe82f77.png">
+</div>
+
+<div class="team-name">
+Atletico Madrid
+</div>
+
+</div>
+
+<div class="center">
+
+<div class="minute" data-kickoff="2026-12-06T21:01:00+01:00">
+    Today 21:01
+</div>
+
+<div class="vs">VS</div>
+
+<div class="odds-box">
+<span>Odds</span>
+<strong>1.20</strong>
+</div>
+
+</div>
+
+<div class="team">
+
+<div class="team-logo">
+<img loading="lazy" src="https://s.sporty.net/common/main/res/92dcd7a86477b3b8cef206007b7aca50.png">
+</div>
+
+<div class="team-name">
+Betis
+</div>
+
+</div>
+
+</div>
+
+<div class="confidence-wrap">
+
+<div class="confidence-head">
+<span>🤖AI confidence</span>
+<span class="percent">100</span>
+</div>
+
+<div class="progress">
+    <div class="progress-bar medium" style="width:⚡️100;"></div>
+</div>
+
+<div class="match-tabs">
+
+<a href="https://omg10.com/4/7461956">Overview</a>
+
+<a href="https://omg10.com/4/7461956">H2H</a>
+
+<a href="https://omg10.com/4/7461956" class="active">Chat</a>
+
+<a href="https://omg10.com/4/7461956">Lineups</a>
+
+<a href="https://omg10.com/4/7461956">Odds</a>
+
+</div>
+
+</div>
+
+<div class="prediction">
+OVER 1.5 GOALS
+</div>
+
+<div class="buttons">
+
+<button class="watch" type="button"
+onclick="showPage('contestPage', this)"
+style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">
+💬 LIVE CHAT
+</button>
+
+<button class="watch" onclick="unlockPrediction(this)"
+style="background:#16a34a;color:#ffffff;cursor:pointer;">
+🔒 SEE PREDICTION
+</button>
+
+<button class="watch" type="button"
+onclick="window.open('https://refpa-65760.com/L?tag=d_4362235m_1599c_&site=4362235&ad=1599', '_blank')"
+style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">
+🔞 BET ON 1XBET
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
 <div id="contestPage" class="page">
-  <div id="tma-chat-sticky-wrap">
-    <div style="color:#16a34a;font-weight:700;text-align:center;width:100%;padding:10px 0;">
-      CHAT ROOM
+
+<!-- Chat Room Container (Add id="chatRoomPage" or place inside your chat page wrapper) -->
+<div id="tma-chat-sticky-wrap">
+  <div class="total-date-label" style="color:#16a34a;font-weight:700;text-align:center;width:100%;">
+    CHAT ROOM 2
+  </div>
+
+  <div id="tma-chat-box">
+    <div id="tma-messages">
+      <div class="tma-status-note">Connecting to live chat...</div>
     </div>
-    <div id="tma-chat-box">
-      <div id="tma-messages">
-        <div class="tma-status-note">Connecting to live chat...</div>
-      </div>
-      <div id="tma-reply-preview">
-        <span id="tma-reply-text"></span>
-        <button type="button" id="tma-cancel-reply" aria-label="Cancel reply">✕</button>
-      </div>
-      <form id="tma-chat-form">
-        <input type="text" id="tma-msg-input" placeholder="Message community..." autocomplete="off" maxlength="300" />
-        <button type="submit" id="tma-send-btn">Send</button>
-      </form>
+
+    <div id="tma-reply-preview">
+      <span id="tma-reply-text"></span>
+      <button type="button" id="tma-cancel-reply" aria-label="Cancel reply">✕</button>
     </div>
+
+    <form id="tma-chat-form">
+      <input type="text" id="tma-msg-input" placeholder="Message community..." autocomplete="off" maxlength="300" />
+      <button type="submit" id="tma-send-btn">Send</button>
+    </form>
   </div>
 </div>
 
-<!-- ===================== VOTE / EARN PAGE ===================== -->
+</div>
+
 <div id="earnPage" class="page">
-  <div class="vote-balance">
-    <div class="balance-info">
-      <span class="label">Your daily reward</span>
-      <h2 class="usd">$<span id="usdBalance">3.65</span></h2>
-      <p class="naira">≈ ₦<span id="nairaBalance">5,000.95</span></p>
-      <div class="profit">💰 COMING SOON: +0.00</div>
+
+<div class="vote-balance">
+  <div class="balance-info">
+    
+    <span class="label">Your daily reward</span>
+
+    <h2 class="usd">
+      $<span id="usdBalance">3.65</span>
+    </h2>
+
+    <p class="naira">
+      ≈ ₦<span id="nairaBalance">5,000.95</span>
+    </p>
+
+    <!-- PROFIT TODAY -->
+    <div class="profit">
+      💰 COMING SOON: <span id="Coming soon">+0.00</span>
     </div>
-    <div class="coin-icon">🪙</div>
+
   </div>
 
-  <div class="vote-widget">
-    <div class="vote-header">
-      <div>
-        <h3>🔥 $150 NEXT HOT VOTE</h3>
-        <p>Get correctly and withdraw rewards</p>
-      </div>
-      <span class="vote-badge">🔥 HOT</span>
-    </div>
-
-    <div class="vote-info">
-      <span class="vote-date">📅 05/12 15:30</span>
-    </div>
-
-    <div class="vote-match">
-      <div class="vote-team">
-        <img src="https://s.sporty.net/common/main/res/ec6e985bf4559f858e4720670a935179.png">
-        <p>Bayer Leverkusen</p>
-      </div>
-      <div style="font-weight:900;font-size:32px;">VS</div>
-      <div class="vote-team">
-        <img src="https://s.sporty.net/common/main/res/b71482922c99b33ccd36f1fe901e954e.png">
-        <p>Borussia M´gladbach</p>
-      </div>
-    </div>
-
-    <div class="vote-odds">Odds <b>1.35</b></div>
-    <div class="vote-question">Who will win?</div>
-
-    <div class="vote-options">
-      <button onclick="castVote('Bayer Leverkusen')">Bayer Leverkusen</button>
-      <button onclick="castVote('Draw')">Draw</button>
-      <button onclick="castVote('Borussia M´gladbach')">Borussia M´gladbach</button>
-    </div>
-  </div>
+  <div class="coin-icon">🪙</div>
 </div>
 
-<!-- ===================== HOME PAGE ===================== -->
-<div id="homePage" class="page active">
-  <div class="simple-profile">
-    <img id="userPhoto" src="">
+<div class="vote-widget">
+
+  <div class="vote-header">
     <div>
-      <h3>Welcome <span id="userName">User</span></h3>
-      <p>AI Football Predictions</p>
+      <h3>🔥$150 NEXT HOT VOTE</h3>
+      <p>Get correctly and withdraw rewards</p>
     </div>
-    <div class="coins">🪙 <span id="coinBalance">0</span></div>
+
+    <span class="vote-badge">🔥 HOT</span>
   </div>
 
-  <div class="simple-banner">
-    <h1>🤖 AI Match Predictions</h1>
-    <p>Smart football analysis powered by Grok</p>
-    <button onclick="showPage('matchesPage', this)">🔞 Open All Predictions</button>
-  </div>
-
-  <div class="simple-card">
-    <h2>🏆 Daily 2 odds</h2>
-    <p>Come back daily and get your 2 odds</p>
-    <div class="reward" id="dailyRewardBox" onclick="handleDailyBooking()" style="cursor:pointer;">
-      🪙 <span id="dailyRewardText">GET CODE</span>
-    </div>
-  </div>
-
-  <h2 class="title">Popular Countries 🌍</h2>
-  <div class="countries">
-    <div>🇬🇧<br>England</div>
-    <div>🇺🇸<br>USA</div>
-    <div>🇪🇸<br>Spain</div>
-  </div>
+<div class="vote-info">
+  <span class="vote-date">📅 05/12 15:30</span>
 </div>
 
-<!-- ===================== WEEKEND / MATCHES PAGE ===================== -->
+  <div class="vote-match">
+
+    <div class="vote-team">
+      <img src="https://s.sporty.net/common/main/res/ec6e985bf4559f858e4720670a935179.png">
+      <p>Bayer Leverkusen</p>
+    </div>
+
+    <div class="vote-vs" style="font-weight: 900; font-size: 32px;">VS</div>
+
+    <div class="vote-team">
+      <img src="https://s.sporty.net/common/main/res/b71482922c99b33ccd36f1fe901e954e.png">
+      <p>Borussia M´gladbach</p>
+    </div>
+
+  </div>
+
+  <div class="vote-odds">
+    Odds <b>1.35</b>
+  </div>
+
+<div class="vote-question">
+Who will win?
+</div>
+
+<div class="vote-options">
+
+<button onclick="castVote('Bayer Leverkusen')">
+Bayer Leverkusen
+</button>
+
+
+<button onclick="castVote('Draw')">
+Draw
+</button>
+
+
+<button onclick="castVote('Borussia M´gladbach')">
+Borussia M´gladbach
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<div id="homePage" class="page active">
+
+<div class="simple-profile">
+
+<img id="userPhoto" src="">
+
+<div>
+<h3>
+Welcome <span id="userName">User</span>
+</h3>
+
+<p>
+AI Football Predictions
+</p>
+</div>
+
+<div class="coins">
+
+🪙 <span id="coinBalance"></span>
+
+</div>
+
+</div>
+
+<div class="simple-banner">
+
+<h1>
+🤖 AI Match Predictions
+</h1>
+
+<p>
+Smart football analysis powered by Grok
+</p>
+
+<button onclick="showPage('matchesPage', this)">
+   🔞 Open All Predictions
+</button>
+
+</div>
+
+
+<div class="simple-card">
+
+    <h2>🏆 Daily 2 odds</h2>
+
+    <p>Come back daily and get your 2 odds</p>
+
+    <div class="reward"
+         id="dailyRewardBox"
+         onclick="handleDailyBooking()"
+         style="cursor:pointer;">
+
+        🪙 <span id="dailyRewardText">GET CODE</span>
+
+    </div>
+
+</div>
+
+<h2 class="title">
+
+Popular Countries🌍
+
+</h2>
+
+<div class="countries">
+
+<div>
+🇬🇧
+<br>
+England
+</div>
+
+<div>
+🇺🇸
+<br>
+USA
+</div>
+
+<div>
+🇪🇸
+<br>
+Spain
+</div>
+
+</div>
+
+</div>
+
 <div id="matchesPage" class="page">
-  <div class="container">
+
+<div class="container">
+
+</div>
+
+<div id="premierLeague" class="league-page">
 
 <!-- UPCOMING CARD 1 -->
 
@@ -1448,7 +3493,7 @@ style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">
 
 <button class="watch lock-countdown" disabled
 style="background:#1E293B;color:#FFFFFF;cursor:not-allowed;">
-🔒 OPEN <span class="countdown" style="color:#FFFFFF;">5d 00h 00m 00s</span>
+🔒 OPEN IN <span class="countdown" style="color:#FFFFFF;">5d 00h 00m 00s</span>
 </button>
 
 <button class="watch" type="button"
@@ -1461,365 +3506,555 @@ style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">
 
 </div>
 
-    <!-- UPCOMING 2 -->
-    <div class="card">
-      <div class="card-top">
-        <div class="left-info"><div class="upcoming-badge">UPCOMING</div></div>
-        <div class="hot">Spain LaLiga</div>
-      </div>
-      <div class="match-area">
-        <div class="team">
-          <div class="team-logo"><img loading="lazy" src="https://s.sporty.net/ng/main/res/b4435e3f0b0ef5071882034e56aa0c00.png"></div>
-          <div class="team-name">Racing Santander</div>
-        </div>
-        <div class="center">
-          <div class="minute">05/12 14:00</div>
-          <div class="vs">VS</div>
-          <div class="odds-box"><span>Odds</span><strong>1.50</strong></div>
-        </div>
-        <div class="team">
-          <div class="team-logo"><img loading="lazy" src="https://s.sporty.net/ng/main/res/43648e6155d401890f8a67b379e6d158.png"></div>
-          <div class="team-name">RC Deportivo</div>
-        </div>
-      </div>
-      <div class="confidence-wrap">
-        <div class="confidence-head"><span>🤖AI confidence</span><span class="percent">100</span></div>
-        <div class="progress"><div class="progress-bar high" style="width:100%;"></div></div>
-        <div class="match-tabs">
-          <a href="https://omg10.com/4/7461956">Overview</a>
-          <a href="https://omg10.com/4/7461956">H2H</a>
-          <a href="https://omg10.com/4/7461956" class="active">Chat</a>
-          <a href="https://omg10.com/4/7461956">Lineups</a>
-          <a href="https://omg10.com/4/7461956">Odds</a>
-        </div>
-      </div>
-      <div class="prediction">BTTS (Yes)</div>
-      <div class="buttons">
-        <button class="watch" disabled style="background:#3b3b3b;color:#9ca3af;cursor:not-allowed;">▶️LIVE STREAM</button>
-        <button class="watch" onclick="unlockPrediction(this)" style="background:#16a34a;color:#ffffff;">🔒 SEE PREDICTION</button>
-        <button class="watch" disabled style="background:#3b3b3b;color:#9ca3af;cursor:not-allowed;">🔞BET ON 1XBET</button>
-      </div>
-    </div>
+<!-- UPCOMING CARD 2 -->
 
-    <!-- UPCOMING 3 -->
-    <div class="card">
-      <div class="card-top">
-        <div class="left-info"><div class="upcoming-badge">UPCOMING</div></div>
-        <div class="hot">Bundesliga</div>
-      </div>
-      <div class="match-area">
-        <div class="team">
-          <div class="team-logo"><img loading="lazy" src="https://s.sporty.net/common/main/res/ec6e985bf4559f858e4720670a935179.png"></div>
-          <div class="team-name">Bayer Leverkusen</div>
-        </div>
-        <div class="center">
-          <div class="minute">05/12 15:30</div>
-          <div class="vs">VS</div>
-          <div class="odds-box"><span>Odds</span><strong>1.31</strong></div>
-        </div>
-        <div class="team">
-          <div class="team-logo"><img loading="lazy" src="https://s.sporty.net/common/main/res/b71482922c99b33ccd36f1fe901e954e.png"></div>
-          <div class="team-name">Borussia M´gladbach</div>
-        </div>
-      </div>
-      <div class="confidence-wrap">
-        <div class="confidence-head"><span>🤖AI confidence</span><span class="percent">100</span></div>
-        <div class="progress"><div class="progress-bar high" style="width:100%;"></div></div>
-        <div class="match-tabs">
-          <a href="https://omg10.com/4/7461956">Overview</a>
-          <a href="https://omg10.com/4/7461956">H2H</a>
-          <a href="https://omg10.com/4/7461956" class="active">Chat</a>
-          <a href="https://omg10.com/4/7461956">Lineups</a>
-          <a href="https://omg10.com/4/7461956">Odds</a>
-        </div>
-      </div>
-      <div class="prediction">HOME WIN (2up)</div>
-      <div class="buttons">
-        <button class="watch" disabled style="background:#3b3b3b;color:#9ca3af;cursor:not-allowed;">▶️LIVE STREAM</button>
-        <button class="watch" onclick="unlockPrediction(this)" style="background:#16a34a;color:#ffffff;">🔒 SEE PREDICTION</button>
-        <button class="watch" disabled style="background:#3b3b3b;color:#9ca3af;cursor:not-allowed;">🔞BET ON 1XBET</button>
-      </div>
-    </div>
+<div class="card special-card">
 
-    <!-- UPCOMING 4 -->
-    <div class="card">
-      <div class="card-top">
-        <div class="left-info"><div class="upcoming-badge">UPCOMING</div></div>
-        <div class="hot">Bundesliga</div>
-      </div>
-      <div class="match-area">
-        <div class="team">
-          <div class="team-logo"><img loading="lazy" src="https://s.sporty.net/common/main/res/201eed181c387e63e827f159f7362d23.png"></div>
-          <div class="team-name">Freiburg</div>
-        </div>
-        <div class="center">
-          <div class="minute">05/12 15:30</div>
-          <div class="vs">VS</div>
-          <div class="odds-box"><span>Odds</span><strong>2.13</strong></div>
-        </div>
-        <div class="team">
-          <div class="team-logo"><img loading="lazy" src="https://s.sporty.net/common/main/res/fb374b3ea8478f90fa242311ae27f2eb.png"></div>
-          <div class="team-name">Hoffenheim</div>
-        </div>
-      </div>
-      <div class="confidence-wrap">
-        <div class="confidence-head"><span>🤖AI confidence</span><span class="percent">89</span></div>
-        <div class="progress"><div class="progress-bar medium" style="width:89%;"></div></div>
-        <div class="match-tabs">
-          <a href="https://omg10.com/4/7461956">Overview</a>
-          <a href="https://omg10.com/4/7461956">H2H</a>
-          <a href="https://omg10.com/4/7461956" class="active">Chat</a>
-          <a href="https://omg10.com/4/7461956">Lineups</a>
-          <a href="https://omg10.com/4/7461956">Odds</a>
-        </div>
-      </div>
-      <div class="prediction">HOME WIN</div>
-      <div class="buttons">
-        <button class="watch" disabled style="background:#3b3b3b;color:#9ca3af;cursor:not-allowed;">▶️LIVE STREAM</button>
-        <button class="watch" onclick="unlockPrediction(this)" style="background:#16a34a;color:#ffffff;">🔒 SEE PREDICTION</button>
-        <button class="watch" disabled style="background:#3b3b3b;color:#9ca3af;cursor:not-allowed;">🔞BET ON 1XBET</button>
-      </div>
-    </div>
+<div class="card-top">
 
-    <!-- UPCOMING 5 -->
-    <div class="card">
-      <div class="card-top">
-        <div class="left-info"><div class="upcoming-badge">UPCOMING</div></div>
-        <div class="hot">Bundesliga</div>
-      </div>
-      <div class="match-area">
-        <div class="team">
-          <div class="team-logo"><img loading="lazy" src="https://s.sporty.net/common/main/res/cefcc8051d4bcc0b2a15cf58bc887bc.png"></div>
-          <div class="team-name">RB Leipzig</div>
-        </div>
-        <div class="center">
-          <div class="minute">05/12 15:30</div>
-          <div class="vs">VS</div>
-          <div class="odds-box"><span>Odds</span><strong>1.59</strong></div>
-        </div>
-        <div class="team">
-          <div class="team-logo"><img loading="lazy" src="https://s.sporty.net/common/main/res/fc73c670338bedcea51a418a621d97c7.png"></div>
-          <div class="team-name">Mainz</div>
-        </div>
-      </div>
-      <div class="confidence-wrap">
-        <div class="confidence-head"><span>🤖AI confidence</span><span class="percent">59</span></div>
-        <div class="progress"><div class="progress-bar medium" style="width:59%;"></div></div>
-        <div class="match-tabs">
-          <a href="https://omg10.com/4/7461956">Overview</a>
-          <a href="https://omg10.com/4/7461956">H2H</a>
-          <a href="https://omg10.com/4/7461956" class="active">Chat</a>
-          <a href="https://omg10.com/4/7461956">Lineups</a>
-          <a href="https://omg10.com/4/7461956">Odds</a>
-        </div>
-      </div>
-      <div class="prediction">HOME TEAM or GG (Yes)</div>
-      <div class="buttons">
-        <button class="watch" disabled style="background:#3b3b3b;color:#9ca3af;cursor:not-allowed;">▶️LIVE STREAM</button>
-        <button class="watch" onclick="unlockPrediction(this)" style="background:#16a34a;color:#ffffff;">🔒 SEE PREDICTION</button>
-        <button class="watch" disabled style="background:#3b3b3b;color:#9ca3af;cursor:not-allowed;">🔞BET ON 1XBET</button>
-      </div>
-    </div>
+<div class="left-info">
+    <div class="upcoming-badge rotating-upcoming">UPCOMING</div>
+</div>
 
-    <!-- UPCOMING 6 -->
-    <div class="card">
-      <div class="card-top">
-        <div class="left-info"><div class="upcoming-badge">UPCOMING</div></div>
-        <div class="hot">Bundesliga</div>
-      </div>
-      <div class="match-area">
-        <div class="team">
-          <div class="team-logo"><img loading="lazy" src="https://s.sporty.net/common/main/res/419af5fa7e4009da65ee6642f55a8188.png"></div>
-          <div class="team-name">Union Berlin</div>
-        </div>
-        <div class="center">
-          <div class="minute">05/12 15:30</div>
-          <div class="vs">VS</div>
-          <div class="odds-box"><span>Odds</span><strong>1.31</strong></div>
-        </div>
-        <div class="team">
-          <div class="team-logo"><img loading="lazy" src="https://s.sporty.net/common/main/res/7cb0837fa80190a899388ee3938df398.png"></div>
-          <div class="team-name">Hamburger SV</div>
-        </div>
-      </div>
-      <div class="confidence-wrap">
-        <div class="confidence-head"><span>🤖AI confidence</span><span class="percent">49</span></div>
-        <div class="progress"><div class="progress-bar low" style="width:49%;"></div></div>
-        <div class="match-tabs">
-          <a href="https://omg10.com/4/7461956">Overview</a>
-          <a href="https://omg10.com/4/7461956">H2H</a>
-          <a href="https://omg10.com/4/7461956" class="active">Chat</a>
-          <a href="https://omg10.com/4/7461956">Lineups</a>
-          <a href="https://omg10.com/4/7461956">Odds</a>
-        </div>
-      </div>
-      <div class="prediction">HOME or AWAY (12)</div>
-      <div class="buttons">
-        <button class="watch" disabled style="background:#3b3b3b;color:#9ca3af;cursor:not-allowed;">▶️LIVE STREAM</button>
-        <button class="watch" onclick="unlockPrediction(this)" style="background:#16a34a;color:#ffffff;">🔒 SEE PREDICTION</button>
-        <button class="watch" disabled style="background:#3b3b3b;color:#9ca3af;cursor:not-allowed;">🔞BET ON 1XBET</button>
-      </div>
-    </div>
+<div class="hot rotating-laliga">Spain LaLiga</div>
 
-    <!-- UPCOMING 7 -->
-    <div class="card">
-      <div class="card-top">
-        <div class="left-info"><div class="upcoming-badge">UPCOMING</div></div>
-        <div class="hot">Spain LaLiga</div>
-      </div>
-      <div class="match-area">
-        <div class="team">
-          <div class="team-logo"><img loading="lazy" src="https://s.sporty.net/common/main/res/d49b27a8e6cafa89d6dac9916f67a1d0.png"></div>
-          <div class="team-name">Rayo Vallecano</div>
-        </div>
-        <div class="center">
-          <div class="minute">05/12 16:15</div>
-          <div class="vs">VS</div>
-          <div class="odds-box"><span>Odds</span><strong>1.21</strong></div>
-        </div>
-        <div class="team">
-          <div class="team-logo"><img loading="lazy" src="https://s.sporty.net/common/main/res/c87b7e223dccc7558b02604cb54322e6.png"></div>
-          <div class="team-name">Levante</div>
-        </div>
-      </div>
-      <div class="confidence-wrap">
-        <div class="confidence-head"><span>🤖AI confidence</span><span class="percent">100</span></div>
-        <div class="progress"><div class="progress-bar high" style="width:100%;"></div></div>
-        <div class="match-tabs">
-          <a href="https://omg10.com/4/7461956">Overview</a>
-          <a href="https://omg10.com/4/7461956">H2H</a>
-          <a href="https://omg10.com/4/7461956" class="active">Chat</a>
-          <a href="https://omg10.com/4/7461956">Lineups</a>
-          <a href="https://omg10.com/4/7461956">Odds</a>
-        </div>
-      </div>
-      <div class="prediction">HOME WIN (HT)</div>
-      <div class="buttons">
-        <button class="watch" disabled style="background:#3b3b3b;color:#9ca3af;cursor:not-allowed;">▶️LIVE STREAM</button>
-        <button class="watch" onclick="unlockPrediction(this)" style="background:#16a34a;color:#ffffff;">🔒 SEE PREDICTION</button>
-        <button class="watch" disabled style="background:#3b3b3b;color:#9ca3af;cursor:not-allowed;">🔞BET ON 1XBET</button>
-      </div>
-    </div>
+</div>
 
-    <!-- UPCOMING 8 -->
-    <div class="card">
-      <div class="card-top">
-        <div class="left-info"><div class="upcoming-badge">UPCOMING</div></div>
-        <div class="hot">Spain LaLiga</div>
-      </div>
-      <div class="match-area">
-        <div class="team">
-          <div class="team-logo"><img loading="lazy" src="https://s.sporty.net/common/main/res/25e40441d42cce317a28037f85af13c1.png"></div>
-          <div class="team-name">Barcelona</div>
-        </div>
-        <div class="center">
-          <div class="minute">05/12 21:00</div>
-          <div class="vs">VS</div>
-          <div class="odds-box"><span>Odds</span><strong>1.59</strong></div>
-        </div>
-        <div class="team">
-          <div class="team-logo"><img loading="lazy" src="https://s.sporty.net/common/main/res/499db74fbb79a88f6eee8493a5e04ab4.png"></div>
-          <div class="team-name">Celta</div>
-        </div>
-      </div>
-      <div class="confidence-wrap">
-        <div class="confidence-head"><span>🤖AI confidence</span><span class="percent">49</span></div>
-        <div class="progress"><div class="progress-bar low" style="width:49%;"></div></div>
-        <div class="match-tabs">
-          <a href="https://omg10.com/4/7461956">Overview</a>
-          <a href="https://omg10.com/4/7461956">H2H</a>
-          <a href="https://omg10.com/4/7461956" class="active">Chat</a>
-          <a href="https://omg10.com/4/7461956">Lineups</a>
-          <a href="https://omg10.com/4/7461956">Odds</a>
-        </div>
-      </div>
-      <div class="prediction">HOME win (HT/FT)</div>
-      <div class="buttons">
-        <button class="watch" disabled style="background:#3b3b3b;color:#9ca3af;cursor:not-allowed;">▶️LIVE STREAM</button>
-        <button class="watch" onclick="unlockPrediction(this)" style="background:#16a34a;color:#ffffff;">🔒 SEE PREDICTION</button>
-        <button class="watch" disabled style="background:#3b3b3b;color:#9ca3af;cursor:not-allowed;">🔞BET ON 1XBET</button>
-      </div>
-    </div>
+<div class="match-area">
 
-    <!-- UPCOMING 9 -->
-    <div class="card">
-      <div class="card-top">
-        <div class="left-info"><div class="upcoming-badge">UPCOMING</div></div>
-        <div class="hot">Serie A</div>
-      </div>
-      <div class="match-area">
-        <div class="team">
-          <div class="team-logo"><img loading="lazy" src="https://s.sporty.net/common/main/res/229d0ba8d7385add06b50d2281c0e23e.png"></div>
-          <div class="team-name">Frosinone</div>
-        </div>
-        <div class="center">
-          <div class="minute">05/12 18:00</div>
-          <div class="vs">VS</div>
-          <div class="odds-box"><span>Odds</span><strong>1.35</strong></div>
-        </div>
-        <div class="team">
-          <div class="team-logo"><img loading="lazy" src="https://s.sporty.net/common/main/res/dbbb1df2aba5ef051129c58516ecc332.png"></div>
-          <div class="team-name">Inter</div>
-        </div>
-      </div>
-      <div class="confidence-wrap">
-        <div class="confidence-head"><span>🤖AI confidence</span><span class="percent">49</span></div>
-        <div class="progress"><div class="progress-bar low" style="width:49%;"></div></div>
-        <div class="match-tabs">
-          <a href="https://omg10.com/4/7461956">Overview</a>
-          <a href="https://omg10.com/4/7461956">H2H</a>
-          <a href="https://omg10.com/4/7461956" class="active">Chat</a>
-          <a href="https://omg10.com/4/7461956">Lineups</a>
-          <a href="https://omg10.com/4/7461956">Odds</a>
-        </div>
-      </div>
-      <div class="prediction">HOME or AWAY (HT)</div>
-      <div class="buttons">
-        <button class="watch" disabled style="background:#3b3b3b;color:#9ca3af;cursor:not-allowed;">▶️LIVE STREAM</button>
-        <button class="watch" onclick="unlockPrediction(this)" style="background:#16a34a;color:#ffffff;">🔒 SEE PREDICTION</button>
-        <button class="watch" disabled style="background:#3b3b3b;color:#9ca3af;cursor:not-allowed;">🔞BET ON 1XBET</button>
-      </div>
-    </div>
+<div class="team">
 
-    <!-- UPCOMING 10 -->
-    <div class="card">
-      <div class="card-top">
-        <div class="left-info"><div class="upcoming-badge">UPCOMING</div></div>
-        <div class="hot">Ligue 1</div>
-      </div>
-      <div class="match-area">
-        <div class="team">
-          <div class="team-logo"><img loading="lazy" src="https://s.sporty.net/common/main/res/70b16b819fbb07ddefead2f5d3a8a6f6.png"></div>
-          <div class="team-name">Lille</div>
-        </div>
-        <div class="center">
-          <div class="minute">05/12 17:15</div>
-          <div class="vs">VS</div>
-          <div class="odds-box"><span>Odds</span><strong>1.24</strong></div>
-        </div>
-        <div class="team">
-          <div class="team-logo"><img loading="lazy" src="https://s.sporty.net/common/main/res/869cac782236c2d64232e585c66fc086.png"></div>
-          <div class="team-name">AJ Auxerre</div>
-        </div>
-      </div>
-      <div class="confidence-wrap">
-        <div class="confidence-head"><span>🤖AI confidence</span><span class="percent">49</span></div>
-        <div class="progress"><div class="progress-bar low" style="width:49%;"></div></div>
-        <div class="match-tabs">
-          <a href="https://omg10.com/4/7461956">Overview</a>
-          <a href="https://omg10.com/4/7461956">H2H</a>
-          <a href="https://omg10.com/4/7461956" class="active">Chat</a>
-          <a href="https://omg10.com/4/7461956">Lineups</a>
-          <a href="https://omg10.com/4/7461956">Odds</a>
-        </div>
-      </div>
-      <div class="prediction">OVER 1.5 GOALS</div>
-      <div class="buttons">
-        <button class="watch" disabled style="background:#3b3b3b;color:#9ca3af;cursor:not-allowed;">▶️LIVE STREAM</button>
-        <button class="watch" onclick="unlockPrediction(this)" style="background:#16a34a;color:#ffffff;">🔒 SEE PREDICTION</button>
-        <button class="watch" disabled style="background:#3b3b3b;color:#9ca3af;cursor:not-allowed;">🔞BET ON 1XBET</button>
-      </div>
-    </div>
+<div class="team-logo">
+<img loading="lazy" src="https://s.sporty.net/common/main/res/c824a3e5ef3ccc07478f13125413cc8d.png">
+</div>
+
+<div class="team-name">
+Malaga CF
+</div>
+
+</div>
+
+<div class="center">
+
+<div class="minute">12/12 18:30</div>
+
+<div class="vs">VS</div>
+
+<div class="odds-box">
+<span>Odds</span>
+<strong>1.55</strong>
+</div>
+
+</div>
+
+<div class="team">
+
+<div class="team-logo">
+<img loading="lazy" src="https://s.sporty.net/common/main/res/25e40441d42cce317a28037f85af13c1.png">
+</div>
+
+<div class="team-name">
+Barcelona
+</div>
+
+</div>
+
+</div>
+
+<div class="confidence-wrap">
+
+<div class="confidence-head">
+<span>🤖AI confidence</span>
+<span class="percent">100</span>
+</div>
+
+<div class="progress">
+    <div class="progress-bar medium" style="width:⚡️100;"></div>
+</div>
+
+<div class="match-tabs">
+
+<a href="https://omg10.com/4/7461956">Overview</a>
+
+<a href="https://omg10.com/4/7461956">H2H</a>
+
+<a href="https://omg10.com/4/7461956" class="active">Chat</a>
+
+<a href="https://omg10.com/4/7461956">Lineups</a>
+
+<a href="https://omg10.com/4/7461956">Odds</a>
+
+</div>
+
+</div>
+
+<div class="prediction">
+OVER 3.5 GOALS (early goals)
+</div>
+
+<div class="buttons">
+
+<button class="watch" type="button"
+onclick="showPage('contestPage', this)"
+style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">
+💬 LIVE CHAT
+</button>
+
+<button class="watch lock-countdown" disabled
+style="background:#1E293B;color:#FFFFFF;cursor:not-allowed;">
+🔒 OPEN IN <span class="countdown" style="color:#FFFFFF;">5d 00h 00m 00s</span>
+</button>
+
+<button class="watch" type="button"
+onclick="window.open('https://refpa-65760.com/L?tag=d_4362235m_1599c_&site=4362235&ad=1599', '_blank')"
+style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">
+🔞 BET ON 1XBET
+</button>
+
+</div>
+
+</div>
+
+<!-- UPCOMING CARD 3-->
+
+<div class="card special-card">
+
+<div class="card-top">
+
+<div class="left-info">
+    <div class="upcoming-badge rotating-upcoming">UPCOMING</div>
+</div>
+
+<div class="hot rotating-bundesliga">Bundesliga</div>
+
+</div>
+
+<div class="match-area">
+
+<div class="team">
+
+<div class="team-logo">
+<img loading="lazy" src="https://s.sporty.net/common/main/res/8782aa644746aa1506cf699039c6f193.png">
+</div>
+
+<div class="team-name">
+Cologne
+</div>
+
+</div>
+
+<div class="center">
+
+<div class="minute">12/12 15:30</div>
+
+<div class="vs">VS</div>
+
+<div class="odds-box">
+<span>Odds</span>
+<strong>1.24</strong>
+</div>
+
+</div>
+
+<div class="team">
+
+<div class="team-logo">
+<img loading="lazy" src="https://s.sporty.net/common/main/res/cefcc8051d4bcc0b2a15cf58bc887bc.png">
+</div>
+
+<div class="team-name">
+RB Leipzig
+</div>
+
+</div>
+
+</div>
+
+<div class="confidence-wrap">
+
+<div class="confidence-head">
+<span>🤖AI confidence</span>
+<span class="percent">100</span>
+</div>
+
+<div class="progress">
+    <div class="progress-bar medium" style="width:⚡️100;"></div>
+</div>
+
+<div class="match-tabs">
+
+<a href="https://omg10.com/4/7461956">Overview</a>
+
+<a href="https://omg10.com/4/7461956">H2H</a>
+
+<a href="https://omg10.com/4/7461956" class="active">Chat</a>
+
+<a href="https://omg10.com/4/7461956">Lineups</a>
+
+<a href="https://omg10.com/4/7461956">Odds</a>
+
+</div>
+
+</div>
+
+<div class="prediction">
+HOME or AWAY (12)
+</div>
+
+<div class="buttons">
+
+<button class="watch" type="button"
+onclick="showPage('contestPage', this)"
+style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">
+💬 LIVE CHAT
+</button>
+
+<button class="watch lock-countdown" disabled
+style="background:#1E293B;color:#FFFFFF;cursor:not-allowed;">
+🔒 OPEN IN <span class="countdown" style="color:#FFFFFF;">5d 00h 00m 00s</span>
+</button>
+
+<button class="watch" type="button"
+onclick="window.open('https://refpa-65760.com/L?tag=d_4362235m_1599c_&site=4362235&ad=1599', '_blank')"
+style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">
+🔞 BET ON 1XBET
+</button>
+
+</div>
+
+</div>
+
+<!-- UPCOMING CARD 4-->
+
+<div class="card special-card">
+
+<div class="card-top">
+
+<div class="left-info">
+    <div class="upcoming-badge rotating-upcoming">UPCOMING</div>
+</div>
+
+<div class="hot rotating-bundesliga">Bundesliga</div>
+
+</div>
+
+<div class="match-area">
+
+<div class="team">
+
+<div class="team-logo">
+<img loading="lazy" src="https://s.sporty.net/common/main/res/c09dea833e599ae1024e0ec741d6c5d3.png">
+</div>
+
+<div class="team-name">
+Stuttgart
+</div>
+
+</div>
+
+<div class="center">
+
+<div class="minute">12/12 15:30</div>
+
+<div class="vs">VS</div>
+
+<div class="odds-box">
+<span>Odds</span>
+<strong>1.35</strong>
+</div>
+
+</div>
+
+<div class="team">
+
+<div class="team-logo">
+<img loading="lazy" src="https://s.sporty.net/common/main/res/419af5fa7e4009da65ee6642f55a8188.png">
+</div>
+
+<div class="team-name">
+Union Berlin
+</div>
+
+</div>
+
+</div>
+
+<div class="confidence-wrap">
+
+<div class="confidence-head">
+<span>🤖AI confidence</span>
+<span class="percent">89</span>
+</div>
+
+<div class="progress">
+    <div class="progress-bar medium" style="width:⚡️89;"></div>
+</div>
+
+<div class="match-tabs">
+
+<a href="https://omg10.com/4/7461956">Overview</a>
+
+<a href="https://omg10.com/4/7461956">H2H</a>
+
+<a href="https://omg10.com/4/7461956" class="active">Chat</a>
+
+<a href="https://omg10.com/4/7461956">Lineups</a>
+
+<a href="https://omg10.com/4/7461956">Odds</a>
+
+</div>
+
+</div>
+
+<div class="prediction">
+HOME WIN
+</div>
+
+<button class="watch" type="button"
+onclick="showPage('contestPage', this)"
+style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">
+💬 LIVE CHAT
+</button>
+
+<button class="watch lock-countdown" disabled
+style="background:#1E293B;color:#FFFFFF;cursor:not-allowed;">
+🔒 OPEN IN <span class="countdown" style="color:#FFFFFF;">5d 00h 00m 00s</span>
+</button>
+
+<button class="watch" type="button"
+onclick="window.open('https://refpa-65760.com/L?tag=d_4362235m_1599c_&site=4362235&ad=1599', '_blank')"
+style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">
+🔞 BET ON 1XBET
+</button>
+
+<button class="watch" type="button"
+onclick="window.open('https://refpa-65760.com/L?tag=d_4362235m_1599c_&site=4362235&ad=1599', '_blank')"
+style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">
+🔞 BET ON 1XBET
+</button>
+
+</div>
+
+</div>
+
+<!-- UPCOMING CARD 5-->
+
+<div class="card special-card">
+
+<div class="card-top">
+
+<div class="left-info">
+    <div class="upcoming-badge rotating-upcoming">UPCOMING</div>
+</div>
+
+<div class="hot rotating-bundesliga">Bundesliga</div>
+
+</div>
+
+<div class="match-area">
+
+<div class="team">
+
+<div class="team-logo">
+<img loading="lazy" src="https://s.sporty.net/common/main/res/6d599233da165a0cf0c89ed97a5cc58a.png">
+</div>
+
+<div class="team-name">
+Paderborn
+</div>
+
+</div>
+
+<div class="center">
+
+<div class="minute">12/12 15:30</div>
+
+<div class="vs">VS</div>
+
+<div class="odds-box">
+<span>Odds</span>
+<strong>1.14</strong>
+</div>
+
+</div>
+
+<div class="team">
+
+<div class="team-logo">
+<img loading="lazy" src="https://s.sporty.net/common/main/res/2128f6eca3897488d4ff53dbe97a6799.png">
+</div>
+
+<div class="team-name">
+SV 07 Elversberg
+</div>
+
+</div>
+
+</div>
+
+<div class="confidence-wrap">
+
+<div class="confidence-head">
+<span>🤖AI confidence</span>
+<span class="percent">59</span>
+</div>
+
+<div class="progress">
+    <div class="progress-bar medium" style="width:⚡️59;"></div>
+</div>
+
+<div class="match-tabs">
+
+<a href="https://omg10.com/4/7461956">Overview</a>
+
+<a href="https://omg10.com/4/7461956">H2H</a>
+
+<a href="https://omg10.com/4/7461956" class="active">Chat</a>
+
+<a href="https://omg10.com/4/7461956">Lineups</a>
+
+<a href="https://omg10.com/4/7461956">Odds</a>
+
+</div>
+
+</div>
+
+<div class="prediction">
+OVER 1.5 GOALS (early goals)
+</div>
+
+<div class="buttons">
+
+<button class="watch" type="button"
+onclick="showPage('contestPage', this)"
+style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">
+💬 LIVE CHAT
+</button>
+
+<button class="watch lock-countdown" disabled
+style="background:#1E293B;color:#FFFFFF;cursor:not-allowed;">
+🔒 OPEN IN <span class="countdown" style="color:#FFFFFF;">5d 00h 00m 00s</span>
+</button>
+
+<button class="watch" type="button"
+onclick="window.open('https://refpa-65760.com/L?tag=d_4362235m_1599c_&site=4362235&ad=1599', '_blank')"
+style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">
+🔞 BET ON 1XBET
+</button>
+
+</div>
+
+</div>
+
+<!-- UPCOMING CARD 6-->
+
+<div class="card special-card">
+
+<div class="card-top">
+
+<div class="left-info">
+    <div class="upcoming-badge rotating-upcoming">UPCOMING</div>
+</div>
+
+<div class="hot rotating-bundesliga">Bundesliga</div>
+
+</div>
+
+<div class="match-area">
+
+<div class="team">
+
+<div class="team-logo">
+<img loading="lazy" src="https://s.sporty.net/common/main/res/419af5fa7e4009da65ee6642f55a8188.png">
+</div>
+
+<div class="team-name">
+Borussia M
+</div>
+
+</div>
+
+<div class="center">
+
+<div class="minute">12/12 18:30</div>
+
+<div class="vs">VS</div>
+
+<div class="odds-box">
+<span>Odds</span>
+<strong>1.31</strong>
+</div>
+
+</div>
+
+<div class="team">
+
+<div class="team-logo">
+<img loading="lazy" src="https://s.sporty.net/common/main/res/f833e48e5339450f8ed4d5ef5a87fa4c.png">
+</div>
+
+<div class="team-name">
+Eintracht Frankfurt
+</div>
+
+</div>
+
+</div>
+
+<div class="confidence-wrap">
+
+<div class="confidence-head">
+<span>🤖AI confidence</span>
+<span class="percent">49</span>
+</div>
+
+<div class="progress">
+    <div class="progress-bar medium" style="width:⚡️49;"></div>
+</div>
+
+<div class="match-tabs">
+
+<a href="https://omg10.com/4/7461956">Overview</a>
+
+<a href="https://omg10.com/4/7461956">H2H</a>
+
+<a href="https://omg10.com/4/7461956" class="active">Chat</a>
+
+<a href="https://omg10.com/4/7461956">Lineups</a>
+
+<a href="https://omg10.com/4/7461956">Odds</a>
+
+</div>
+
+</div>
+
+<div class="prediction">
+HOME or AWAY (12)
+</div>
+
+<div class="buttons">
+
+<button class="watch" type="button"
+onclick="showPage('contestPage', this)"
+style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">
+💬 LIVE CHAT
+</button>
+
+<button class="watch lock-countdown" disabled
+style="background:#1E293B;color:#FFFFFF;cursor:not-allowed;">
+🔒 OPEN IN <span class="countdown" style="color:#FFFFFF;">5d 00h 00m 00s</span>
+</button>
+
+<button class="watch" type="button"
+onclick="window.open('https://refpa-65760.com/L?tag=d_4362235m_1599c_&site=4362235&ad=1599', '_blank')"
+style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">
+🔞 BET ON 1XBET
+</button>
+
+</div>
+
+</div>
+
 <!-- ===================== FOOTER ===================== -->
 <div class="site-footer">
   <div class="footer-logo">
