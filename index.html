@@ -3037,7 +3037,7 @@ setInterval(updateMatchClocks, 1000);
 })();
 </script>
 
-<!-- FIREBASE CHAT + REPLY + INSTANT SEND + DELETE + PAGINATION + SENT & INCOMING SOUND -->
+<!-- FIREBASE CHAT + REPLY + INSTANT SEND + DELETE + PAGINATION + SOUNDS + REPLY NOTIFY -->
 <script type="module">
   import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
   import {
@@ -3063,6 +3063,9 @@ setInterval(updateMatchClocks, 1000);
     messagingSenderId: "938233912418",
     appId: "1:938233912418:web:57d84d517d5f96eccc053b"
   };
+
+  // Replace with your backend endpoint that holds BOT_TOKEN securely on the server
+  const REPLY_WEBHOOK_URL = "";
 
   const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
   const db = getFirestore(app);
@@ -3166,6 +3169,30 @@ setInterval(updateMatchClocks, 1000);
     countryCode: sessionStorage.getItem("tma_country_code") || "",
     countryName: sessionStorage.getItem("tma_country_name") || ""
   };
+
+  async function notifyRepliedUser(replyPayload, messagePayload) {
+    if (!REPLY_WEBHOOK_URL) return;
+    if (!replyPayload || !replyPayload.userId) return;
+
+    const targetId = String(replyPayload.userId);
+    if (targetId === currentUser.id || targetId.startsWith("guest_")) return;
+
+    try {
+      await fetch(REPLY_WEBHOOK_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          recipientUserId: targetId,
+          replierId: currentUser.id,
+          replierName: messagePayload.userName,
+          replyText: messagePayload.text,
+          quotedText: replyPayload.text
+        })
+      });
+    } catch (err) {
+      console.error("Reply notification failed:", err);
+    }
+  }
 
   function escapeHTML(str) {
     return String(str ?? "").replace(/[&<>"']/g, (m) => ({
@@ -3521,6 +3548,7 @@ setInterval(updateMatchClocks, 1000);
           ...payload,
           createdAt: serverTimestamp()
         });
+        notifyRepliedUser(replyPayload, payload);
       } catch (err) {
         pendingMessages = pendingMessages.filter((p) => p.id !== tempId);
         renderAllMessages({ scrollToBottom: true });
