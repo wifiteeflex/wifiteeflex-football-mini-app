@@ -1352,45 +1352,114 @@ animation:liveButtonBlink 1s infinite;
 <div id="matchesPage" class="page">
   <div class="container">
 
-    <!-- UPCOMING 1 -->
-    <div class="card">
-      <div class="card-top">
-        <div class="left-info"><div class="upcoming-badge">UPCOMING</div></div>
-        <div class="hot">Bundesliga</div>
-      </div>
-      <div class="match-area">
-        <div class="team">
-          <div class="team-logo"><img loading="lazy" src="https://s.sporty.net/common/main/res/3ac2d766b5632f7c48bc19b283228d01.png"></div>
-          <div class="team-name">Augsburg</div>
-        </div>
-        <div class="center">
-          <div class="minute">05/12 15:30</div>
-          <div class="vs">VS</div>
-          <div class="odds-box"><span>Odds</span><strong>1.49</strong></div>
-        </div>
-        <div class="team">
-          <div class="team-logo"><img loading="lazy" src="https://s.sporty.net/common/main/res/8782aa644746aa1506cf699039c6f193.png"></div>
-          <div class="team-name">Cologne</div>
-        </div>
-      </div>
-      <div class="confidence-wrap">
-        <div class="confidence-head"><span>🤖AI confidence</span><span class="percent">100</span></div>
-        <div class="progress"><div class="progress-bar high" style="width:100%;"></div></div>
-        <div class="match-tabs">
-          <a href="https://omg10.com/4/7461956">Overview</a>
-          <a href="https://omg10.com/4/7461956">H2H</a>
-          <a href="https://omg10.com/4/7461956" class="active">Chat</a>
-          <a href="https://omg10.com/4/7461956">Lineups</a>
-          <a href="https://omg10.com/4/7461956">Odds</a>
-        </div>
-      </div>
-      <div class="prediction">HOME or AWAY (12)</div>
-      <div class="buttons">
-        <button class="watch" disabled style="background:#3b3b3b;color:#9ca3af;cursor:not-allowed;">▶️LIVE STREAM</button>
-        <button class="watch" onclick="unlockPrediction(this)" style="background:#16a34a;color:#ffffff;">🔒 SEE PREDICTION</button>
-        <button class="watch" disabled style="background:#3b3b3b;color:#9ca3af;cursor:not-allowed;">🔞BET ON 1XBET</button>
-      </div>
-    </div>
+<!-- UPCOMING CARD 1 -->
+
+<div class="card special-card">
+
+<div class="card-top">
+
+<div class="left-info">
+    <div class="upcoming-badge rotating-upcoming">UPCOMING</div>
+</div>
+
+<div class="hot rotating-bundesliga">Bundesliga</div>
+
+</div>
+
+<div class="match-area">
+
+<div class="team">
+
+<div class="team-logo">
+<img loading="lazy" src="https://s.sporty.net/common/main/res/62fdb6f4ddbda82f334670205830d44a.png">
+</div>
+
+<div class="team-name">
+Borussia Dortmund
+</div>
+
+</div>
+
+<div class="center">
+
+<div class="minute">12/12 15:30</div>
+
+<div class="vs">VS</div>
+
+<div class="odds-box">
+<span>Odds</span>
+<strong>1.40</strong>
+</div>
+
+</div>
+
+<div class="team">
+
+<div class="team-logo">
+<img loading="lazy" src="https://s.sporty.net/common/main/res/3ac2d766b5632f7c48bc19b283228d01.png">
+</div>
+
+<div class="team-name">
+Augsburg
+</div>
+
+</div>
+
+</div>
+
+<div class="confidence-wrap">
+
+<div class="confidence-head">
+<span>🤖AI confidence</span>
+<span class="percent">100</span>
+</div>
+
+<div class="progress">
+    <div class="progress-bar medium" style="width:⚡️100;"></div>
+</div>
+
+<div class="match-tabs">
+
+<a href="https://omg10.com/4/7461956">Overview</a>
+
+<a href="https://omg10.com/4/7461956">H2H</a>
+
+<a href="https://omg10.com/4/7461956" class="active">Chat</a>
+
+<a href="https://omg10.com/4/7461956">Lineups</a>
+
+<a href="https://omg10.com/4/7461956">Odds</a>
+
+</div>
+
+</div>
+
+<div class="prediction">
+HOME (2up)
+</div>
+
+<div class="buttons">
+
+<button class="watch" type="button"
+onclick="showPage('contestPage', this)"
+style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">
+💬 LIVE CHAT
+</button>
+
+<button class="watch lock-countdown" disabled
+style="background:#1E293B;color:#FFFFFF;cursor:not-allowed;">
+🔒 OPEN IN <span class="countdown" style="color:#FFFFFF;">5d 00h 00m 00s</span>
+</button>
+
+<button class="watch" type="button"
+onclick="window.open('https://refpa-65760.com/L?tag=d_4362235m_1599c_&site=4362235&ad=1599', '_blank')"
+style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">
+🔞 BET ON 1XBET
+</button>
+
+</div>
+
+</div>
 
     <!-- UPCOMING 2 -->
     <div class="card">
@@ -1752,9 +1821,6 @@ animation:liveButtonBlink 1s infinite;
       </div>
     </div>
 
-  </div>
-</div>
-
 <!-- ===================== FOOTER ===================== -->
 <div class="site-footer">
   <div class="footer-logo">
@@ -1800,6 +1866,9 @@ animation:liveButtonBlink 1s infinite;
     <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/7/78/Fc-25-logo-white.png" alt="EA Sports">
   </div>
   <div class="partner-text">Official Lead Partner</div>
+</div>
+
+  </div>
 </div>
 
 <!-- ===================== SCRIPTS ===================== -->
