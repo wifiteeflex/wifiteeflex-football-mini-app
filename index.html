@@ -1467,7 +1467,7 @@ style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">
 <div class="upcoming-badge">TODAY</div>
 </div>
 
-<div class="hot">Premier league</div>
+<div class="hot">Italy - Serie A</div>
 
 </div>
 
@@ -1476,26 +1476,26 @@ style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">
 <div class="team">
 
 <div class="team-logo">
-<img loading="lazy" src="https://s.sporty.net/common/main/res/e07dd2bba3eaef49c8b9e14658307d02.png">
+<img loading="lazy" src="https://s.sporty.net/ng/main/res/a344c125f597f6097a789f03a40bda26.png">
 </div>
 
 <div class="team-name">
-Schalke
+Venezia FC
 </div>
 
 </div>
 
 <div class="center">
 
-<div class="minute" data-kickoff="2026-12-06T15:31:00+01:00">
-    Today 15:31
+<div class="minute" data-kickoff="2026-12-07T18:31:00+01:00">
+    Today 18:31
 </div>
 
 <div class="vs">VS</div>
 
 <div class="odds-box">
 <span>Odds</span>
-<strong>1.14</strong>
+<strong>1.27</strong>
 </div>
 
 </div>
@@ -1503,11 +1503,11 @@ Schalke
 <div class="team">
 
 <div class="team-logo">
-<img loading="lazy" src="https://s.sporty.net/common/main/res/62fdb6f4ddbda82f334670205830d44a.png">
+<img loading="lazy" src="https://s.sporty.net/common/main/res/9d57e3891d715c4c6a8fbcd69f94ace5.png">
 </div>
 
 <div class="team-name">
-Borussia Dortmund
+Sassuolo
 </div>
 
 </div>
@@ -1542,7 +1542,7 @@ Borussia Dortmund
 </div>
 
 <div class="prediction">
-Borussia Dortmun OVER 0.5 GOALS
+OVER 1.5 GOALS
 </div>
 
 <div class="buttons">
@@ -1589,18 +1589,18 @@ style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">
 <div class="team">
 
 <div class="team-logo">
-<img loading="lazy" src="https://s.sporty.net/common/main/res/22b579b33ac6283d18e9c1af1bf2eb36.png">
+<img loading="lazy" src="https://s.sporty.net/common/main/res/a4f01d058d84c09413f9a102bba10777.png">
 </div>
 
 <div class="team-name">
-AC Milan
+Fiorentina
 </div>
 
 </div>
 
 <div class="center">
 
-<div class="minute" data-kickoff="2026-12-06T20:46:00+01:00">
+<div class="minute" data-kickoff="2026-12-07T20:46:00+01:00">
     Today 20:46
 </div>
 
@@ -1608,7 +1608,7 @@ AC Milan
 
 <div class="odds-box">
 <span>Odds</span>
-<strong>1.29</strong>
+<strong>1.67</strong>
 </div>
 
 </div>
@@ -1616,11 +1616,11 @@ AC Milan
 <div class="team">
 
 <div class="team-logo">
-<img loading="lazy" src="https://s.sporty.net/ng/main/res/e03ce6435e5d4dff7e561b1b204c15ed.png">
+<img loading="lazy" src="https://s.sporty.net/common/main/res/ec1de18699a1afbcac780cabda9fe846.png">
 </div>
 
 <div class="team-name">
-Parma Calcio
+Cagliari
 </div>
 
 </div>
@@ -1702,18 +1702,18 @@ style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">
 <div class="team">
 
 <div class="team-logo">
-<img loading="lazy" src="https://s.sporty.net/common/main/res/45218c3319a02a128c8345160fe82f77.png">
+<img loading="lazy" src="https://s.sporty.net/common/main/res/f8ce36d28014e18baac839f4060dd90e.png">
 </div>
 
 <div class="team-name">
-Atletico Madrid
+Sevilla
 </div>
 
 </div>
 
 <div class="center">
 
-<div class="minute" data-kickoff="2026-12-06T21:01:00+01:00">
+<div class="minute" data-kickoff="2026-12-07T21:01:00+01:00">
     Today 21:01
 </div>
 
@@ -1721,7 +1721,7 @@ Atletico Madrid
 
 <div class="odds-box">
 <span>Odds</span>
-<strong>1.20</strong>
+<strong>1.48</strong>
 </div>
 
 </div>
@@ -1729,11 +1729,11 @@ Atletico Madrid
 <div class="team">
 
 <div class="team-logo">
-<img loading="lazy" src="https://s.sporty.net/common/main/res/92dcd7a86477b3b8cef206007b7aca50.png">
+<img loading="lazy" src="https://s.sporty.net/common/main/res/c824a3e5ef3ccc07478f13125413cc8d.png">
 </div>
 
 <div class="team-name">
-Betis
+Malaga CF
 </div>
 
 </div>
@@ -1768,7 +1768,7 @@ Betis
 </div>
 
 <div class="prediction">
-OVER 1.5 GOALS
+HOME WIN
 </div>
 
 <div class="buttons">
@@ -3037,13 +3037,15 @@ setInterval(updateMatchClocks, 1000);
 })();
 </script>
 
-<!-- FIREBASE CHAT + REPLY -->
+<!-- FIREBASE CHAT + REPLY + INSTANT SEND + DELETE -->
 <script type="module">
   import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
   import {
     getFirestore,
     collection,
     addDoc,
+    deleteDoc,
+    doc,
     query,
     orderBy,
     limit,
@@ -3093,6 +3095,7 @@ setInterval(updateMatchClocks, 1000);
   const currentUser = {
     id: String(tgUser.id),
     name: resolvedName,
+    photoUrl: String(tgUser.photo_url || "").trim(),
     countryCode: sessionStorage.getItem("tma_country_code") || "",
     countryName: sessionStorage.getItem("tma_country_name") || ""
   };
@@ -3143,9 +3146,19 @@ setInterval(updateMatchClocks, 1000);
     return USER_COLORS[Math.abs(hash) % USER_COLORS.length];
   }
 
-  function renderSmallCircle(name, color) {
+  function renderSmallCircle(name, color, photoUrl) {
     const initial = (String(name || "U").replace(/^@/, "").trim()[0] || "U").toUpperCase();
-    return `<span class="tma-avatar-circle" style="background:${color};">${escapeHTML(initial)}</span>`;
+    const safeInitial = escapeHTML(initial);
+    const cleanPhoto = String(photoUrl || "").trim();
+
+    if (cleanPhoto && /^https?:\/\//i.test(cleanPhoto)) {
+      return `<span class="tma-avatar-circle" style="background:${color};">
+        <img src="${escapeHTML(cleanPhoto)}" alt="${safeInitial}" loading="lazy"
+             onerror="this.parentElement.textContent='${safeInitial}'">
+      </span>`;
+    }
+
+    return `<span class="tma-avatar-circle" style="background:${color};">${safeInitial}</span>`;
   }
 
   function formatSentTime(createdAt, clientTime) {
@@ -3161,6 +3174,9 @@ setInterval(updateMatchClocks, 1000);
   }
 
   let replyingTo = null;
+  let serverMessages = [];
+  let pendingMessages = [];
+
   const messagesEl = document.getElementById("tma-messages");
   const formEl = document.getElementById("tma-chat-form");
   const inputEl = document.getElementById("tma-msg-input");
@@ -3168,82 +3184,115 @@ setInterval(updateMatchClocks, 1000);
   const replyTextEl = document.getElementById("tma-reply-text");
   const cancelReplyBtn = document.getElementById("tma-cancel-reply");
 
-  function renderMessages(docs) {
-    if (!messagesEl) return;
-    messagesEl.innerHTML = "";
+  function buildMessageBubble(item) {
+    const { id, data, isPending } = item;
+    const senderId = String(data.userId || "");
+    const isMine = senderId === currentUser.id;
+    const safeUserName = String(data.userName || "User").trim() || "User";
+    const userColor = getColorForUser(senderId || safeUserName);
+    const flagEmoji = countryCodeToFlag(data.countryCode);
+    const flagTitle = escapeHTML(data.countryName || data.countryCode || "");
+    const sentTime = isPending ? "Sending..." : formatSentTime(data.createdAt, data.clientTime);
 
-    if (!docs.length) {
+    const bubble = document.createElement("div");
+    bubble.className = `tma-msg ${isMine ? "mine" : ""}`;
+
+    const safeText = escapeHTML(data.text || "");
+    const safeName = escapeHTML(safeUserName);
+    const flagHTML = flagEmoji
+      ? `<span class="tma-country-flag" title="${flagTitle}">${flagEmoji}</span>`
+      : "";
+
+    let replyHTML = "";
+    if (data.replyTo && typeof data.replyTo === "object") {
+      const quotedName = String(data.replyTo.name || "User").trim() || "User";
+      const quotedText = String(data.replyTo.text || "");
+      const quotedColor = getColorForUser(data.replyTo.userId || quotedName);
+      replyHTML = `
+        <div class="tma-quoted-reply" style="border-left-color:${quotedColor};">
+          <strong style="color:${quotedColor};">${escapeHTML(quotedName)}:</strong>
+          <span>${escapeHTML(quotedText)}</span>
+        </div>`;
+    }
+
+    const deleteBtnHTML = isMine && !isPending && id
+      ? `<button type="button" class="tma-delete-btn" title="Delete message" style="font-size:11px;background:none;border:none;color:#f87171;cursor:pointer;padding:0;">Delete</button>`
+      : "";
+
+    bubble.innerHTML = `
+      <div class="tma-msg-header">
+        <div class="tma-user-row">
+          ${renderSmallCircle(safeUserName, userColor, data.photoUrl)}
+          <span class="tma-msg-author" style="color:${userColor};">${safeName}</span>
+          ${flagHTML}
+        </div>
+        <div class="tma-header-right">
+          <span class="tma-msg-time">${escapeHTML(sentTime)}</span>
+          <button type="button" class="tma-reply-btn">Reply</button>
+          ${deleteBtnHTML}
+        </div>
+      </div>
+      ${replyHTML}
+      <div class="tma-msg-text">${safeText}</div>`;
+
+    const replyBtn = bubble.querySelector(".tma-reply-btn");
+    if (replyBtn) {
+      replyBtn.addEventListener("click", () => {
+        replyingTo = {
+          userId: senderId,
+          name: safeUserName,
+          text: String(data.text || "").slice(0, 80)
+        };
+        if (replyTextEl) {
+          replyTextEl.textContent = `Replying to ${replyingTo.name}: "${replyingTo.text}"`;
+        }
+        if (replyBarEl) {
+          replyBarEl.style.display = "flex";
+        }
+        if (inputEl) {
+          inputEl.focus();
+        }
+      });
+    }
+
+    const deleteBtn = bubble.querySelector(".tma-delete-btn");
+    if (deleteBtn && id) {
+      deleteBtn.addEventListener("click", async () => {
+        try {
+          await deleteDoc(doc(db, "tma_chat", id));
+        } catch (err) {
+          console.error("Delete error:", err);
+          alert("Could not delete message: " + err.message);
+        }
+      });
+    }
+
+    return bubble;
+  }
+
+  function renderAllMessages() {
+    if (!messagesEl) return;
+
+    // Remove pending messages that already arrived from Firestore
+    const serverClientTimes = new Set(
+      serverMessages.map((m) => `${m.data.userId || ""}::${m.data.clientTime || ""}`)
+    );
+    const activePending = pendingMessages.filter(
+      (p) => !serverClientTimes.has(`${p.data.userId || ""}::${p.data.clientTime || ""}`)
+    );
+
+    const combined = [...serverMessages, ...activePending].sort(
+      (a, b) => (a.data.clientTime || 0) - (b.data.clientTime || 0)
+    );
+
+    messagesEl.innerHTML = "";
+    if (!combined.length) {
       messagesEl.innerHTML = `<div class="tma-status-note">No messages yet. Say hello!</div>`;
       return;
     }
 
-    docs.forEach((doc) => {
-      const data = doc.data();
-      const senderId = String(data.userId || "");
-      const isMine = senderId === currentUser.id;
-      const safeUserName = String(data.userName || "User").trim() || "User";
-      const userColor = getColorForUser(senderId || safeUserName);
-      const flagEmoji = countryCodeToFlag(data.countryCode);
-      const flagTitle = escapeHTML(data.countryName || data.countryCode || "");
-      const sentTime = formatSentTime(data.createdAt, data.clientTime);
-
-      const bubble = document.createElement("div");
-      bubble.className = `tma-msg ${isMine ? "mine" : ""}`;
-
-      const safeText = escapeHTML(data.text || "");
-      const safeName = escapeHTML(safeUserName);
-      const flagHTML = flagEmoji
-        ? `<span class="tma-country-flag" title="${flagTitle}">${flagEmoji}</span>`
-        : "";
-
-      let replyHTML = "";
-      if (data.replyTo && typeof data.replyTo === "object") {
-        const quotedName = String(data.replyTo.name || "User").trim() || "User";
-        const quotedText = String(data.replyTo.text || "");
-        const quotedColor = getColorForUser(data.replyTo.userId || quotedName);
-        replyHTML = `
-          <div class="tma-quoted-reply" style="border-left-color:${quotedColor};">
-            <strong style="color:${quotedColor};">${escapeHTML(quotedName)}:</strong>
-            <span>${escapeHTML(quotedText)}</span>
-          </div>`;
-      }
-
-      bubble.innerHTML = `
-        <div class="tma-msg-header">
-          <div class="tma-user-row">
-            ${renderSmallCircle(safeUserName, userColor)}
-            <span class="tma-msg-author" style="color:${userColor};">${safeName}</span>
-            ${flagHTML}
-          </div>
-          <div class="tma-header-right">
-            <span class="tma-msg-time">${escapeHTML(sentTime)}</span>
-            <button type="button" class="tma-reply-btn">Reply</button>
-          </div>
-        </div>
-        ${replyHTML}
-        <div class="tma-msg-text">${safeText}</div>`;
-
-      const replyBtn = bubble.querySelector(".tma-reply-btn");
-      if (replyBtn) {
-        replyBtn.addEventListener("click", () => {
-          replyingTo = {
-            userId: senderId,
-            name: safeUserName,
-            text: String(data.text || "").slice(0, 80)
-          };
-          if (replyTextEl) {
-            replyTextEl.textContent = `Replying to ${replyingTo.name}: "${replyingTo.text}"`;
-          }
-          if (replyBarEl) {
-            replyBarEl.style.display = "flex";
-          }
-          if (inputEl) {
-            inputEl.focus();
-          }
-        });
-      }
-
-      messagesEl.appendChild(bubble);
+    combined.forEach((item) => {
+      messagesEl.appendChild(buildMessageBubble(item));
     });
 
     messagesEl.scrollTop = messagesEl.scrollHeight;
@@ -3255,7 +3304,12 @@ setInterval(updateMatchClocks, 1000);
     onSnapshot(
       q,
       (snapshot) => {
-        renderMessages(snapshot.docs);
+        serverMessages = snapshot.docs.map((d) => ({
+          id: d.id,
+          data: d.data(),
+          isPending: false
+        }));
+        renderAllMessages();
       },
       (err) => {
         console.error("Firestore chat error:", err);
@@ -3282,22 +3336,36 @@ setInterval(updateMatchClocks, 1000);
       }
 
       const replyPayload = replyingTo ? { ...replyingTo } : null;
+      const tempId = "pending_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
+      const clientTime = Date.now();
+
+      const payload = {
+        userId: String(currentUser.id || ""),
+        userName: String(currentUser.name || "Guest User").trim() || "Guest User",
+        photoUrl: String(currentUser.photoUrl || ""),
+        countryCode: String(currentUser.countryCode || ""),
+        countryName: String(currentUser.countryName || ""),
+        text: text,
+        replyTo: replyPayload,
+        clientTime: clientTime
+      };
+
       inputEl.value = "";
       replyingTo = null;
       if (replyBarEl) replyBarEl.style.display = "none";
 
+      // Show immediately on screen
+      pendingMessages.push({ id: tempId, data: payload, isPending: true });
+      renderAllMessages();
+
       try {
         await addDoc(messagesRef, {
-          userId: currentUser.id,
-          userName: currentUser.name,
-          countryCode: currentUser.countryCode,
-          countryName: currentUser.countryName,
-          text: text,
-          replyTo: replyPayload,
-          clientTime: Date.now(),
+          ...payload,
           createdAt: serverTimestamp()
         });
       } catch (err) {
+        pendingMessages = pendingMessages.filter((p) => p.id !== tempId);
+        renderAllMessages();
         console.error("Send error:", err);
         alert("Message failed to send: " + err.message);
       }
