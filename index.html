@@ -3037,15 +3037,12 @@ setInterval(updateMatchClocks, 1000);
 })();
 </script>
 
-<!-- FIREBASE CHAT + REPLY + INSTANT SEND + DELETE + PAGINATION + SOUNDS + REPLY NOTIFY -->
 <script type="module">
   import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
   import {
     getFirestore,
     collection,
     addDoc,
-    deleteDoc,
-    doc,
     query,
     orderBy,
     limit,
@@ -3064,15 +3061,34 @@ setInterval(updateMatchClocks, 1000);
     appId: "1:938233912418:web:57d84d517d5f96eccc053b"
   };
 
-  // Replace with your backend endpoint that holds BOT_TOKEN securely on the server
-  const REPLY_WEBHOOK_URL = "";
-
   const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
   const db = getFirestore(app);
   const messagesRef = collection(db, "tma_chat");
 
   const INITIAL_LIMIT = 100;
   const OLDER_BATCH_SIZE = 100;
+
+  window.openChatRoom = function (btnEl) {
+    document.querySelectorAll(".nav-item").forEach((item) => item.classList.remove("active"));
+    if (btnEl) btnEl.classList.add("active");
+
+    const chatWrap = document.getElementById("tma-chat-sticky-wrap");
+    const parentPage = chatWrap ? chatWrap.closest(".page") : null;
+    if (parentPage) {
+      document.querySelectorAll(".page").forEach((p) => {
+        p.classList.remove("active-page");
+        p.style.display = "none";
+      });
+      parentPage.classList.add("active-page");
+      parentPage.style.display = "block";
+    }
+
+    if (chatWrap) {
+      chatWrap.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    const msgs = document.getElementById("tma-messages");
+    if (msgs) msgs.scrollTop = msgs.scrollHeight;
+  };
 
   let audioCtx = null;
   function getAudioContext() {
@@ -3139,75 +3155,28 @@ setInterval(updateMatchClocks, 1000);
 
   const tg = window.Telegram?.WebApp;
   if (tg) {
-    try {
-      tg.ready();
-      tg.expand();
-    } catch (_) {}
-  }
-
-  function getSessionGuestId() {
-    let id = sessionStorage.getItem("tma_guest_id");
-    if (!id) {
-      id = "guest_" + Math.random().toString(36).slice(2, 10);
-      sessionStorage.setItem("tma_guest_id", id);
-    }
-    return id;
+    tg.ready();
+    tg.expand();
   }
 
   const tgUser = tg?.initDataUnsafe?.user || {
-    id: getSessionGuestId(),
+    id: "guest_" + Math.floor(Math.random() * 10000),
     first_name: "Guest User"
   };
 
-  const resolvedName = tgUser.username
-    ? `@${tgUser.username}`
-    : (String(tgUser.first_name || "").trim() || "Guest User");
-
   const currentUser = {
     id: String(tgUser.id),
-    name: resolvedName,
+    name: tgUser.username ? `@${tgUser.username}` : tgUser.first_name,
     countryCode: sessionStorage.getItem("tma_country_code") || "",
     countryName: sessionStorage.getItem("tma_country_name") || ""
   };
 
-  async function notifyRepliedUser(replyPayload, messagePayload) {
-    if (!REPLY_WEBHOOK_URL) return;
-    if (!replyPayload || !replyPayload.userId) return;
-
-    const targetId = String(replyPayload.userId);
-    if (targetId === currentUser.id || targetId.startsWith("guest_")) return;
-
-    try {
-      await fetch(REPLY_WEBHOOK_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          recipientUserId: targetId,
-          replierId: currentUser.id,
-          replierName: messagePayload.userName,
-          replyText: messagePayload.text,
-          quotedText: replyPayload.text
-        })
-      });
-    } catch (err) {
-      console.error("Reply notification failed:", err);
-    }
-  }
-
-  function escapeHTML(str) {
-    return String(str ?? "").replace(/[&<>"']/g, (m) => ({
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#39;"
-    }[m]));
-  }
-
   function countryCodeToFlag(code) {
     const clean = String(code || "").trim().toUpperCase();
     if (!/^[A-Z]{2}$/.test(clean)) return "";
-    return String.fromCodePoint(...[...clean].map((c) => 0x1F1E6 + c.charCodeAt(0) - 65));
+    return String.fromCodePoint(
+      ...[...clean].map((c) => 0x1F1E6 + c.charCodeAt(0) - 65)
+    );
   }
 
   async function detectUserCountry() {
@@ -3223,11 +3192,13 @@ setInterval(updateMatchClocks, 1000);
       }
     } catch (_) {}
   }
+
   detectUserCountry();
 
   const USER_COLORS = [
-    "#f87171", "#fb923c", "#facc15", "#4ade80", "#2dd4bf", "#38bdf8",
-    "#818cf8", "#c084fc", "#f472b6", "#a3e635", "#22d3ee", "#e879f9"
+    "#f87171", "#fb923c", "#facc15", "#4ade80",
+    "#2dd4bf", "#38bdf8", "#818cf8", "#c084fc",
+    "#f472b6", "#a3e635", "#22d3ee", "#e879f9"
   ];
 
   function getColorForUser(userId) {
@@ -3257,13 +3228,23 @@ setInterval(updateMatchClocks, 1000);
     return d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
   }
 
+  function escapeHTML(str) {
+    return String(str ?? "").replace(/[&<>"']/g, (m) => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    }[m]));
+  }
+
   let replyingTo = null;
   let serverMessages = [];
   let olderMessages = [];
-  let pendingMessages = [];
   let hasMoreOlder = true;
   let loadingOlder = false;
   let hasLoadedInitialSnapshot = false;
+  let replyAlertTimer = null;
   const seenMessageIds = new Set();
 
   const messagesEl = document.getElementById("tma-messages");
@@ -3272,13 +3253,26 @@ setInterval(updateMatchClocks, 1000);
   const replyBarEl = document.getElementById("tma-reply-preview");
   const replyTextEl = document.getElementById("tma-reply-text");
   const cancelReplyBtn = document.getElementById("tma-cancel-reply");
+  const replyAlertEl = document.getElementById("tma-reply-alert");
 
-  function buildMessageBubble(item) {
-    const { id, data, isPending } = item;
+  function showInAppReplyAlert(replierName, replyText) {
+    if (!replyAlertEl) return;
+    const safeName = String(replierName || "Someone").trim() || "Someone";
+    const safeText = String(replyText || "").slice(0, 90);
+    replyAlertEl.textContent = `💬 ${safeName} replied to you: "${safeText}"`;
+    replyAlertEl.style.display = "block";
+
+    clearTimeout(replyAlertTimer);
+    replyAlertTimer = setTimeout(() => {
+      replyAlertEl.style.display = "none";
+    }, 5000);
+  }
+
+  function buildMessageBubble(docItem) {
+    const data = docItem.data;
     const senderId = String(data.userId || "");
     const isMine = senderId === currentUser.id;
-    const safeUserName = String(data.userName || "User").trim() || "User";
-    const userColor = getColorForUser(senderId || safeUserName);
+    const userColor = getColorForUser(senderId || data.userName);
     const flagEmoji = countryCodeToFlag(data.countryCode);
     const flagTitle = escapeHTML(data.countryName || data.countryCode || "");
     const sentTime = formatSentTime(data.createdAt, data.clientTime);
@@ -3287,83 +3281,55 @@ setInterval(updateMatchClocks, 1000);
     bubble.className = `tma-msg ${isMine ? "mine" : ""}`;
 
     const safeText = escapeHTML(data.text || "");
-    const safeName = escapeHTML(safeUserName);
+    const safeName = escapeHTML(data.userName || "User");
+
     const flagHTML = flagEmoji
       ? `<span class="tma-country-flag" title="${flagTitle}">${flagEmoji}</span>`
       : "";
 
     let replyHTML = "";
-    if (data.replyTo && typeof data.replyTo === "object") {
-      const quotedName = String(data.replyTo.name || "User").trim() || "User";
-      const quotedText = String(data.replyTo.text || "");
-      const quotedColor = getColorForUser(data.replyTo.userId || quotedName);
+    if (data.replyTo) {
+      const quotedColor = getColorForUser(data.replyTo.userId || data.replyTo.name);
       replyHTML = `
         <div class="tma-quoted-reply" style="border-left-color:${quotedColor};">
-          <strong style="color:${quotedColor};">${escapeHTML(quotedName)}:</strong>
-          <span>${escapeHTML(quotedText)}</span>
-        </div>`;
+          <strong style="color:${quotedColor};">${escapeHTML(data.replyTo.name || "")}:</strong>
+          <span>${escapeHTML(data.replyTo.text || "")}</span>
+        </div>
+      `;
     }
-
-    const deleteBtnHTML = isMine && !isPending && id
-      ? `<button type="button" class="tma-delete-btn" title="Delete message" style="font-size:11px;background:none;border:none;color:#f87171;cursor:pointer;padding:0;">Delete</button>`
-      : "";
 
     bubble.innerHTML = `
       <div class="tma-msg-header">
         <div class="tma-user-row">
-          ${renderSmallCircle(safeUserName, userColor)}
+          ${renderSmallCircle(data.userName || "User", userColor)}
           <span class="tma-msg-author" style="color:${userColor};">${safeName}</span>
           ${flagHTML}
         </div>
         <div class="tma-header-right">
           <span class="tma-msg-time">${escapeHTML(sentTime)}</span>
           <button type="button" class="tma-reply-btn">Reply</button>
-          ${deleteBtnHTML}
         </div>
       </div>
       ${replyHTML}
-      <div class="tma-msg-text">${safeText}</div>`;
+      <div class="tma-msg-text">${safeText}</div>
+    `;
 
-    const replyBtn = bubble.querySelector(".tma-reply-btn");
-    if (replyBtn) {
-      replyBtn.addEventListener("click", () => {
-        replyingTo = {
-          userId: senderId,
-          name: safeUserName,
-          text: String(data.text || "").slice(0, 80)
-        };
-        if (replyTextEl) {
-          replyTextEl.textContent = `Replying to ${replyingTo.name}: "${replyingTo.text}"`;
-        }
-        if (replyBarEl) {
-          replyBarEl.style.display = "flex";
-        }
-        if (inputEl) {
-          inputEl.focus();
-        }
-      });
-    }
-
-    const deleteBtn = bubble.querySelector(".tma-delete-btn");
-    if (deleteBtn && id) {
-      deleteBtn.addEventListener("click", async () => {
-        try {
-          await deleteDoc(doc(db, "tma_chat", id));
-          serverMessages = serverMessages.filter((m) => m.id !== id);
-          olderMessages = olderMessages.filter((m) => m.id !== id);
-          renderAllMessages({ scrollToBottom: false });
-        } catch (err) {
-          console.error("Delete error:", err);
-          alert("Could not delete message: " + err.message);
-        }
-      });
-    }
+    bubble.querySelector(".tma-reply-btn").addEventListener("click", () => {
+      replyingTo = {
+        userId: senderId,
+        name: data.userName || "User",
+        text: String(data.text || "").slice(0, 60)
+      };
+      replyTextEl.textContent = `Replying to ${replyingTo.name}: "${replyingTo.text}"`;
+      replyBarEl.style.display = "flex";
+      inputEl.focus();
+    });
 
     return bubble;
   }
 
   async function loadOlderMessages() {
-    if (loadingOlder || !hasMoreOlder) return;
+    if (loadingOlder || !hasMoreOlder || !messagesEl) return;
     const allLoaded = [...olderMessages, ...serverMessages];
     if (!allLoaded.length) return;
 
@@ -3371,7 +3337,7 @@ setInterval(updateMatchClocks, 1000);
     if (!earliestTime) return;
 
     loadingOlder = true;
-    renderAllMessages({ scrollToBottom: false });
+    renderMessages({ scrollToBottom: false });
 
     try {
       const olderQuery = query(
@@ -3386,11 +3352,7 @@ setInterval(updateMatchClocks, 1000);
       } else {
         const fetched = snap.docs.map((d) => {
           seenMessageIds.add(d.id);
-          return {
-            id: d.id,
-            data: d.data(),
-            isPending: false
-          };
+          return { id: d.id, data: d.data() };
         });
         const existingIds = new Set([...olderMessages, ...serverMessages].map((m) => m.id));
         const uniqueNew = fetched.filter((item) => !existingIds.has(item.id));
@@ -3403,11 +3365,11 @@ setInterval(updateMatchClocks, 1000);
       console.error("Load older error:", err);
     } finally {
       loadingOlder = false;
-      renderAllMessages({ preserveScroll: true });
+      renderMessages({ preserveScroll: true });
     }
   }
 
-  function renderAllMessages({ scrollToBottom = true, preserveScroll = false } = {}) {
+  function renderMessages({ scrollToBottom = true, preserveScroll = false } = {}) {
     if (!messagesEl) return;
 
     const prevScrollHeight = messagesEl.scrollHeight;
@@ -3418,14 +3380,7 @@ setInterval(updateMatchClocks, 1000);
       if (m.id) byId.set(m.id, m);
     });
 
-    const serverKeys = new Set(
-      Array.from(byId.values()).map((m) => `${m.data.userId || ""}::${m.data.clientTime || ""}::${m.data.text || ""}`)
-    );
-    pendingMessages = pendingMessages.filter(
-      (p) => !serverKeys.has(`${p.data.userId || ""}::${p.data.clientTime || ""}::${p.data.text || ""}`)
-    );
-
-    const combined = [...Array.from(byId.values()), ...pendingMessages].sort(
+    const combined = Array.from(byId.values()).sort(
       (a, b) => Number(a.data.clientTime || 0) - Number(b.data.clientTime || 0)
     );
 
@@ -3457,106 +3412,79 @@ setInterval(updateMatchClocks, 1000);
     }
   }
 
-  window.tmaRefreshChatView = function () {
-    renderAllMessages({ scrollToBottom: true });
-  };
-
   const q = query(messagesRef, orderBy("clientTime", "asc"), limit(INITIAL_LIMIT));
+  onSnapshot(q, (snapshot) => {
+    let shouldPlayIncoming = false;
 
-  if (messagesEl) {
-    onSnapshot(
-      q,
-      { includeMetadataChanges: true },
-      (snapshot) => {
-        let shouldPlayIncoming = false;
+    snapshot.docs.forEach((d) => {
+      const isNewId = !seenMessageIds.has(d.id);
+      seenMessageIds.add(d.id);
 
-        snapshot.docs.forEach((d) => {
-          const isNewId = !seenMessageIds.has(d.id);
-          seenMessageIds.add(d.id);
+      if (hasLoadedInitialSnapshot && isNewId) {
+        const msgData = d.data();
+        const senderId = String(msgData.userId || "");
+        if (senderId && senderId !== currentUser.id) {
+          shouldPlayIncoming = true;
 
-          if (hasLoadedInitialSnapshot && isNewId) {
-            const msgData = d.data();
-            const senderId = String(msgData.userId || "");
-            if (senderId && senderId !== currentUser.id) {
-              shouldPlayIncoming = true;
-            }
+          const repliedToUserId = String(msgData.replyTo?.userId || "");
+          if (repliedToUserId && repliedToUserId === currentUser.id) {
+            showInAppReplyAlert(msgData.userName, msgData.text);
           }
-        });
-
-        hasLoadedInitialSnapshot = true;
-
-        serverMessages = snapshot.docs.map((d) => ({
-          id: d.id,
-          data: d.data(),
-          isPending: false
-        }));
-
-        renderAllMessages({ scrollToBottom: true });
-
-        if (shouldPlayIncoming) {
-          playIncomingSound();
         }
-      },
-      (err) => {
-        console.error("Firestore chat error:", err);
-        messagesEl.innerHTML = `<div class="tma-status-note" style="color:#f87171;">Chat error: ${escapeHTML(err.message)}</div>`;
       }
-    );
-  }
-
-  if (cancelReplyBtn) {
-    cancelReplyBtn.addEventListener("click", () => {
-      replyingTo = null;
-      if (replyBarEl) replyBarEl.style.display = "none";
     });
-  }
 
-  if (formEl && inputEl) {
-    formEl.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const text = inputEl.value.trim();
-      if (!text) return;
+    hasLoadedInitialSnapshot = true;
 
-      if (!currentUser.countryCode) {
-        detectUserCountry();
-      }
+    serverMessages = snapshot.docs.map((d) => ({
+      id: d.id,
+      data: d.data()
+    }));
 
-      const replyPayload = replyingTo ? { ...replyingTo } : null;
-      const tempId = "pending_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
-      const clientTime = Date.now();
+    renderMessages({ scrollToBottom: true });
 
-      const payload = {
-        userId: String(currentUser.id || ""),
-        userName: String(currentUser.name || "Guest User").trim() || "Guest User",
-        countryCode: String(currentUser.countryCode || ""),
-        countryName: String(currentUser.countryName || ""),
+    if (shouldPlayIncoming) {
+      playIncomingSound();
+    }
+  }, (err) => {
+    messagesEl.innerHTML = `<div class="tma-status-note" style="color:#f87171;">Error loading chat: ${escapeHTML(err.message)}</div>`;
+  });
+
+  cancelReplyBtn.addEventListener("click", () => {
+    replyingTo = null;
+    replyBarEl.style.display = "none";
+  });
+
+  formEl.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const text = inputEl.value.trim();
+    if (!text) return;
+
+    if (!currentUser.countryCode) {
+      await detectUserCountry();
+    }
+
+    inputEl.value = "";
+    const replyPayload = replyingTo;
+    replyingTo = null;
+    replyBarEl.style.display = "none";
+
+    try {
+      await addDoc(messagesRef, {
+        userId: currentUser.id,
+        userName: currentUser.name,
+        countryCode: currentUser.countryCode,
+        countryName: currentUser.countryName,
         text: text,
         replyTo: replyPayload,
-        clientTime: clientTime
-      };
-
-      inputEl.value = "";
-      replyingTo = null;
-      if (replyBarEl) replyBarEl.style.display = "none";
-
-      pendingMessages.push({ id: tempId, data: payload, isPending: true });
-      renderAllMessages({ scrollToBottom: true });
+        clientTime: Date.now(),
+        createdAt: serverTimestamp()
+      });
       playSentSound();
-
-      try {
-        await addDoc(messagesRef, {
-          ...payload,
-          createdAt: serverTimestamp()
-        });
-        notifyRepliedUser(replyPayload, payload);
-      } catch (err) {
-        pendingMessages = pendingMessages.filter((p) => p.id !== tempId);
-        renderAllMessages({ scrollToBottom: true });
-        console.error("Send error:", err);
-        alert("Message failed to send: " + err.message);
-      }
-    });
-  }
+    } catch (err) {
+      alert("Message failed to send: " + err.message);
+    }
+  });
 </script>
 
 <script>
