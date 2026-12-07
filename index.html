@@ -1820,7 +1820,6 @@ style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">
         <button class="watch" disabled style="background:#3b3b3b;color:#9ca3af;cursor:not-allowed;">🔞BET ON 1XBET</button>
       </div>
     </div>
-
 <!-- ===================== FOOTER ===================== -->
 <div class="site-footer">
   <div class="footer-logo">
@@ -2440,6 +2439,296 @@ setInterval(updateMatchClocks, 1000);
       "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
     }[m]));
   }
+</script>
+
+<script>
+function updateMatchClocks() {
+
+    const matches = document.querySelectorAll('.minute[data-kickoff]');
+
+    matches.forEach(match => {
+
+        const kickoff = new Date(match.dataset.kickoff).getTime();
+        const now = Date.now();
+
+        if (isNaN(kickoff)) {
+            match.textContent = 'INVALID TIME';
+            return;
+        }
+
+        const elapsed = Math.floor((now - kickoff) / 1000);
+
+        // BEFORE KICKOFF
+        if (elapsed < 0) {
+
+            const remaining = Math.abs(elapsed);
+
+            const hours = Math.floor(remaining / 3600);
+            const minutes = Math.floor((remaining % 3600) / 60);
+            const seconds = remaining % 60;
+
+            match.innerHTML =
+                '<span style="color:inherit;">KICKOFF IN </span>' +
+                '<span style="color:#ffffff;">' +
+                String(hours).padStart(2, '0') + ':' +
+                String(minutes).padStart(2, '0') + ':' +
+                String(seconds).padStart(2, '0') +
+                '</span>';
+
+            return;
+        }
+
+        // ORIGINAL REAL-TIME ELAPSED CLOCK
+        const matchMinutes = Math.floor(elapsed / 60);
+        const matchSeconds = elapsed % 60;
+
+        const clock =
+            String(matchMinutes).padStart(2, '0') + ':' +
+            String(matchSeconds).padStart(2, '0');
+
+        const card = match.closest('.card');
+        const liveButton = card ? card.querySelector('.watch') : null;
+
+        // FIRST HALF
+        if (matchMinutes < 45) {
+
+            match.innerHTML =
+                '<span class="live-indicator">●</span> ' +
+                clock + ' H1';
+
+            if (liveButton) {
+                liveButton.classList.add('live-blink');
+            }
+
+        }
+
+        // HALF TIME
+        else if (matchMinutes < 60) {
+
+            match.textContent = '45:00 HT';
+
+            if (liveButton) {
+                liveButton.classList.remove('live-blink');
+            }
+
+        }
+
+        // SECOND HALF
+        else if (matchMinutes < 105) {
+
+            match.innerHTML =
+                '<span class="live-indicator">●</span> ' +
+                clock + ' H2';
+
+            if (liveButton) {
+                liveButton.classList.add('live-blink');
+            }
+
+        }
+
+        // FULL TIME
+        else {
+
+            match.textContent = 'FT';
+
+            if (liveButton) {
+                liveButton.classList.remove('live-blink');
+            }
+
+        }
+
+    });
+}
+
+updateMatchClocks();
+setInterval(updateMatchClocks, 1000);
+</script>
+
+<script>
+// ✏️ SET YOUR UNLOCK DATE HERE
+// Format: DD Month YYYY at HH:MM
+// Time is always Nigeria time (WAT)
+
+const unlockDateText = "10 December 2026 at 12:00";
+
+function parseUnlockDate(dateText) {
+    const months = {
+        January: 0, February: 1, March: 2,
+        April: 3, May: 4, June: 5,
+        July: 6, August: 7, September: 8,
+        October: 9, November: 10, December: 11
+    };
+
+    const match = dateText.match(
+        /^(\d{1,2}) (\w+) (\d{4}) at (\d{1,2}):(\d{2})$/
+    );
+
+    if (!match || months[match[2]] === undefined) {
+        throw new Error("Invalid countdown date format");
+    }
+
+    const [, day, month, year, hour, minute] = match;
+
+    // Nigeria time is UTC+1
+    return Date.UTC(
+        Number(year),
+        months[month],
+        Number(day),
+        Number(hour) - 1,
+        Number(minute)
+    );
+}
+
+const unlockDate = parseUnlockDate(unlockDateText);
+
+function updateAllCountdowns() {
+    const distance = unlockDate - Date.now();
+
+    document.querySelectorAll(".lock-countdown").forEach(button => {
+        const countdown = button.querySelector(".countdown");
+
+        if (distance <= 0) {
+            button.innerHTML = "🔓 AVAILABLE NOW";
+            button.disabled = false;
+            button.style.cursor = "pointer";
+            return;
+        }
+
+        const days = Math.floor(distance / 86400000);
+        const hours = Math.floor((distance / 3600000) % 24);
+        const minutes = Math.floor((distance / 60000) % 60);
+        const seconds = Math.floor((distance / 1000) % 60);
+
+        countdown.textContent =
+            `${days}d ${hours}h ${minutes}m ${seconds}s`;
+    });
+}
+
+updateAllCountdowns();
+setInterval(updateAllCountdowns, 1000);
+</script>
+
+<script>
+const hotTexts = [
+    "Premier league",
+    "powered by Grok",
+    "See Prediction",
+    "Best Odds",
+    "AI Football"
+];
+
+let hotIndex = 0;
+
+setInterval(() => {
+    hotIndex = (hotIndex + 1) % hotTexts.length;
+
+    document.querySelectorAll(".rotating-hot").forEach(item => {
+        item.textContent = hotTexts[hotIndex];
+    });
+
+}, 2500);
+</script>
+
+<script>
+const upcomingTexts = [
+    "UPCOMING",
+    "SATURDAY"
+];
+
+let upcomingIndex = 0;
+
+setInterval(() => {
+    upcomingIndex = (upcomingIndex + 1) % upcomingTexts.length;
+
+    document.querySelectorAll(".rotating-upcoming").forEach(item => {
+        item.textContent = upcomingTexts[upcomingIndex];
+    });
+
+}, 2500);
+</script>
+
+<script>
+const laligaTexts = [
+    "Spain LaLiga",
+    "powered by Grok",
+    "See Prediction",
+    "Best Odds",
+    "AI Football"
+];
+
+let laligaIndex = 0;
+
+setInterval(() => {
+    laligaIndex = (laligaIndex + 1) % laligaTexts.length;
+
+    document.querySelectorAll(".rotating-laliga").forEach(item => {
+        item.textContent = laligaTexts[laligaIndex];
+    });
+
+}, 2500);
+</script>
+
+<script>
+const bundesligaTexts = [
+    "Bundesliga",
+    "powered by Grok",
+    "See Prediction",
+    "Best Odds",
+    "AI Football"
+];
+
+let bundesligaIndex = 0;
+
+setInterval(() => {
+    bundesligaIndex = (bundesligaIndex + 1) % bundesligaTexts.length;
+
+    document.querySelectorAll(".rotating-bundesliga").forEach(item => {
+        item.textContent = bundesligaTexts[bundesligaIndex];
+    });
+
+}, 2500);
+</script>
+
+<script>
+const serieATexts = [
+    "Serie A",
+    "powered by Grok",
+    "See Prediction",
+    "Best Odds",
+    "AI Football"
+];
+
+let serieAIndex = 0;
+
+setInterval(() => {
+    serieAIndex = (serieAIndex + 1) % serieATexts.length;
+
+    document.querySelectorAll(".rotating-seriea").forEach(item => {
+        item.textContent = serieATexts[serieAIndex];
+    });
+
+}, 2500);
+</script>
+
+<script>
+const ligue1Texts = [
+    "Ligue 1",
+    "powered by Grok",
+    "See Prediction",
+    "Best Odds",
+    "AI Football"
+];
+
+let ligue1Index = 0;
+
+setInterval(() => {
+    ligue1Index = (ligue1Index + 1) % ligue1Texts.length;
+
+    document.querySelectorAll(".rotating-ligue1").forEach(item => {
+        item.textContent = ligue1Texts[ligue1Index];
+    });
+
+}, 2500);
 </script>
 
 </body>
