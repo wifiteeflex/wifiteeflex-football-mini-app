@@ -1036,6 +1036,19 @@ animation:liveButtonBlink 1s infinite;
 .page{display:none;}
 .page.active{display:block;}
 
+  @keyframes blinkRed {
+    0%, 100% {
+      background-color: #dc2626;
+    }
+    50% {
+      background-color: #7f1d1d;
+    }
+  }
+
+  .watch.blink-red {
+    animation: blinkRed 1s infinite;
+  }
+
 </style>
 </head>
         
@@ -1567,9 +1580,9 @@ style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">
 💬 LIVE CHAT
 </button>
 
-<button class="watch" onclick="unlockPrediction(this)"
-style="background:#16a34a;color:#ffffff;cursor:pointer;">
-🔒 SEE PREDICTION
+<button class="watch blink-red" onclick="unlockPrediction(this)"
+style="color:#ffffff;cursor:pointer;">
+🔒 SEE LIVE PREDICTION 
 </button>
 
 <button class="watch" type="button"
