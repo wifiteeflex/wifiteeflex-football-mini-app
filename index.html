@@ -1048,7 +1048,12 @@ animation:liveButtonBlink 1s infinite;
   .watch.blink-red {
     animation: blinkRed 1s infinite;
   }
-
+  
+  .watch.no-blink {
+    animation: none !important;
+    background-color: #3b3b3b !important;
+  }
+  
 </style>
 </head>
         
@@ -1348,11 +1353,12 @@ AWAY WIN (1up)
 
 <div class="buttons">
 
-<button class="watch" type="button"
+<button class="watch no-blink" type="button"
 onclick="showPage('contestPage', this)"
-style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">
+style="background:#3b3b3b;color:#d1d5db;cursor:pointer;animation:none;">
 💬 LIVE CHAT
 </button>
+
 
 <button class="watch" onclick="unlockPrediction(this)"
 style="background:#16a34a;color:#ffffff;cursor:pointer;">
@@ -1461,9 +1467,9 @@ OVER 1.5 GOALS (early goals)
 
 <div class="buttons">
 
-<button class="watch" type="button"
+<button class="watch no-blink" type="button"
 onclick="showPage('contestPage', this)"
-style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">
+style="background:#3b3b3b;color:#d1d5db;cursor:pointer;animation:none;">
 💬 LIVE CHAT
 </button>
 
@@ -1574,9 +1580,9 @@ OVER 1.5 GOALS
 
 <div class="buttons">
 
-<button class="watch" type="button"
+<button class="watch no-blink" type="button"
 onclick="showPage('contestPage', this)"
-style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">
+style="background:#3b3b3b;color:#d1d5db;cursor:pointer;animation:none;">
 💬 LIVE CHAT
 </button>
 
@@ -1687,15 +1693,15 @@ HOME (2up)
 
 <div class="buttons">
 
-<button class="watch" type="button"
+<button class="watch no-blink" type="button"
 onclick="showPage('contestPage', this)"
-style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">
+style="background:#3b3b3b;color:#d1d5db;cursor:pointer;animation:none;">
 💬 LIVE CHAT
 </button>
 
-<button class="watch" onclick="unlockPrediction(this)"
-style="background:#16a34a;color:#ffffff;cursor:pointer;">
-🔒 SEE PREDICTION
+<button class="watch blink-red" onclick="unlockPrediction(this)"
+style="color:#ffffff;cursor:pointer;">
+🔒 SEE LIVE PREDICTION 
 </button>
 
 <button class="watch" type="button"
@@ -1800,15 +1806,15 @@ HOME WIN
 
 <div class="buttons">
 
-<button class="watch" type="button"
+<button class="watch no-blink" type="button"
 onclick="showPage('contestPage', this)"
-style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">
+style="background:#3b3b3b;color:#d1d5db;cursor:pointer;animation:none;">
 💬 LIVE CHAT
 </button>
 
-<button class="watch" onclick="unlockPrediction(this)"
-style="background:#16a34a;color:#ffffff;cursor:pointer;">
-🔒 SEE PREDICTION
+<button class="watch blink-red" onclick="unlockPrediction(this)"
+style="color:#ffffff;cursor:pointer;">
+🔒 SEE LIVE PREDICTION 
 </button>
 
 <button class="watch" type="button"
