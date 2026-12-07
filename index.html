@@ -675,13 +675,23 @@ position:sticky;
 top:6px;
 z-index:10;
 width:100%;
+background:#0b0d10;
+}
+
+#tma-chat-sticky-wrap .total-date-label{
+position:sticky;
+top:0;
+z-index:11;
+background:#0b0d10;
+padding:6px 10px;
 }
 
 #tma-chat-box{
 display:flex;
 flex-direction:column;
-height:calc(100vh - 165px);
-min-height:690px;
+height:calc(100dvh - 165px);
+min-height:320px;
+max-height:760px;
 margin:8px 10px 0 10px;
 border-radius:14px;
 overflow:hidden;
@@ -691,8 +701,10 @@ color:#ffffff;
 }
 
 #tma-messages{
-flex:1;
+flex:1 1 auto;
+min-height:0;
 overflow-y:auto;
+-webkit-overflow-scrolling:touch;
 padding:12px;
 display:flex;
 flex-direction:column;
@@ -801,6 +813,7 @@ color:#f8fafc;
 
 #tma-reply-preview{
 display:none;
+flex-shrink:0;
 padding:7px 12px;
 background:#1f242d;
 border-top:1px solid rgba(255,255,255,0.1);
@@ -820,6 +833,7 @@ cursor:pointer;
 
 #tma-chat-form{
 display:flex;
+flex-shrink:0;
 gap:8px;
 padding:8px 10px;
 background:#14171c;
@@ -1804,11 +1818,13 @@ style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">
 
 <!-- Chat Room Container (Add id="chatRoomPage" or place inside your chat page wrapper) -->
 <div id="tma-chat-sticky-wrap">
-  <div class="total-date-label" style="color:#16a34a;font-weight:700;text-align:center;width:100%;">
-    CHAT ROOM 2
+  <div class="total-date-label">
+    CHAT ROOM
   </div>
 
   <div id="tma-chat-box">
+    <div id="tma-reply-alert"></div>
+
     <div id="tma-messages">
       <div class="tma-status-note">Connecting to live chat...</div>
     </div>
@@ -1823,8 +1839,6 @@ style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">
       <button type="submit" id="tma-send-btn">Send</button>
     </form>
   </div>
-</div>
-
 </div>
 
 <div id="earnPage" class="page">
