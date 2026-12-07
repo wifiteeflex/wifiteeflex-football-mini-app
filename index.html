@@ -3181,7 +3181,7 @@ setInterval(updateMatchClocks, 1000);
     const userColor = getColorForUser(senderId || safeUserName);
     const flagEmoji = countryCodeToFlag(data.countryCode);
     const flagTitle = escapeHTML(data.countryName || data.countryCode || "");
-    const sentTime = isPending ? "Sending..." : formatSentTime(data.createdAt, data.clientTime);
+    const sentTime = formatSentTime(data.createdAt, data.clientTime);
 
     const bubble = document.createElement("div");
     bubble.className = `tma-msg ${isMine ? "mine" : ""}`;
@@ -3320,10 +3320,17 @@ setInterval(updateMatchClocks, 1000);
       if (!text) return;
 
       if (!currentUser.countryCode) {
-        await detectUserCountry();
+        detectUserCountry();
       }
 
-      const replyPayload = replyingTo ? { ...replyingTo } : null;
+      const safeReplyPayload = replyingTo
+        ? {
+            userId: String(replyingTo.userId || ""),
+            name: String(replyingTo.name || "User").trim() || "User",
+            text: String(replyingTo.text || "").slice(0, 80)
+          }
+        : null;
+
       const tempId = "pending_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
       const clientTime = Date.now();
 
@@ -3333,7 +3340,7 @@ setInterval(updateMatchClocks, 1000);
         countryCode: String(currentUser.countryCode || ""),
         countryName: String(currentUser.countryName || ""),
         text: text,
-        replyTo: replyPayload,
+        replyTo: safeReplyPayload,
         clientTime: clientTime
       };
 
