@@ -1053,7 +1053,262 @@ animation:liveButtonBlink 1s infinite;
     animation: none !important;
     background-color: #3b3b3b !important;
   }
-  
+
+#tma-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 36px 24px 28px;
+  background:
+    radial-gradient(circle at 50% 24%, rgba(22, 163, 74, 0.22), transparent 55%),
+    radial-gradient(circle at 80% 78%, rgba(56, 189, 248, 0.12), transparent 50%),
+    #090b0e;
+  color: #f8fafc;
+  transition: opacity 0.45s ease, transform 0.45s ease, visibility 0.45s ease;
+}
+
+#tma-splash.is-hidden {
+  opacity: 0;
+  transform: scale(1.03);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.splash-top-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #cbd5e1;
+  animation: fadeDown 0.6s ease both;
+}
+
+.live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 10px #22c55e;
+  animation: pulseDot 1.3s infinite ease-in-out;
+}
+
+.splash-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 360px;
+  width: 100%;
+}
+
+.emblem-ring {
+  position: relative;
+  width: 88px;
+  height: 88px;
+  border-radius: 26px;
+  background: linear-gradient(145deg, #16a34a, #0f5132);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+  box-shadow: 0 18px 40px rgba(22, 163, 74, 0.35);
+  animation: emblemPop 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.emblem-ring::after {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  border-radius: 32px;
+  border: 1.5px solid rgba(74, 222, 128, 0.45);
+  animation: ringExpand 1.8s infinite ease-out;
+}
+
+.splash-title {
+  margin-top: 22px;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  animation: fadeUp 0.65s 0.12s ease both;
+}
+
+.splash-title span {
+  color: #4ade80;
+}
+
+.splash-subtitle {
+  margin-top: 8px;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: #94a3b8;
+  animation: fadeUp 0.65s 0.22s ease both;
+}
+
+.preview-card {
+  margin-top: 22px;
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: rgba(20, 23, 28, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+  text-align: left;
+  animation: fadeUp 0.7s 0.3s ease both;
+}
+
+.preview-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  color: #94a3b8;
+  margin-bottom: 8px;
+}
+
+.preview-badge {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(239, 68, 68, 0.16);
+  border: 1px solid rgba(248, 113, 113, 0.4);
+  color: #fca5a5;
+  font-weight: 700;
+  font-size: 10px;
+}
+
+.preview-teams {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 15px;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.preview-vs {
+  font-size: 11px;
+  color: #64748b;
+  font-weight: 700;
+}
+
+.preview-meta {
+  margin-top: 10px;
+  display: flex;
+  gap: 8px;
+  font-size: 11.5px;
+  color: #cbd5e1;
+}
+
+.preview-chip {
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: #0d0f12;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.splash-bottom {
+  width: 100%;
+  max-width: 360px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  animation: fadeUp 0.7s 0.38s ease both;
+}
+
+.progress-track {
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #16a34a, #4ade80);
+  animation: loadBar 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.splash-actions {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+.skip-btn {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #f8fafc;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.app-shell {
+  text-align: center;
+  padding: 24px;
+}
+
+.replay-btn {
+  margin-top: 14px;
+  padding: 10px 18px;
+  border-radius: 12px;
+  border: none;
+  background: #16a34a;
+  color: #ffffff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+@keyframes emblemPop {
+  0% { opacity: 0; transform: scale(0.75) translateY(10px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes ringExpand {
+  0% { opacity: 0.75; transform: scale(0.96); }
+  100% { opacity: 0; transform: scale(1.18); }
+}
+
+@keyframes pulseDot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.35); opacity: 0.65; }
+}
+
+@keyframes loadBar {
+  0% { width: 0%; }
+  65% { width: 78%; }
+  100% { width: 100%; }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
 </style>
 </head>
         
@@ -1061,6 +1316,56 @@ animation:liveButtonBlink 1s infinite;
 content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 
 </body>
+
+<div id="tma-splash" role="dialog" aria-label="App Loading">
+  <div class="splash-top-pill">
+    <span class="live-dot"></span>
+    <span>Matchday Intelligence</span>
+  </div>
+
+  <div class="splash-center">
+    <div class="emblem-ring">⚽</div>
+    <h1 class="splash-title">Pitch<span>Pulse</span> AI</h1>
+    <p class="splash-subtitle">
+      Live match cards, instant prediction unlocks, and real-time community banter in Chat Room 2.
+    </p>
+
+    <div class="preview-card">
+      <div class="preview-card-top">
+        <span>PREMIER LEAGUE • TONIGHT</span>
+        <span class="preview-badge">PICKS READY</span>
+      </div>
+      <div class="preview-teams">
+        <span>Arsenal</span>
+        <span class="preview-vs">VS</span>
+        <span>Chelsea</span>
+      </div>
+      <div class="preview-meta">
+        <span class="preview-chip">🔒 1-Tap Pick</span>
+        <span class="preview-chip">💬 Chat Room 2</span>
+        <span class="preview-chip">📤 Card Share</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="splash-bottom">
+    <div class="progress-track">
+      <div class="progress-fill"></div>
+    </div>
+    <div class="splash-actions">
+      <span id="splash-status">Syncing matchday feed...</span>
+      <button type="button" class="skip-btn" id="skip-splash-btn">Enter →</button>
+    </div>
+  </div>
+</div>
+
+<div class="app-shell">
+  <h2>Mini App Workspace Ready</h2>
+  <p style="color:#94a3b8;font-size:13px;margin-top:6px;">
+    Splash auto-dismisses after ~2.3s or on click.
+  </p>
+  <button type="button" class="replay-btn" id="replay-splash-btn">Replay Splash</button>
+</div>
 
 <div class="bottom-nav">
 
@@ -1331,16 +1636,20 @@ Feyenoord
     <div class="progress-bar medium" style="width:⚡️59;"></div>
 </div>
 
-<div class="match-card" data-match-id="epl-ars-che" data-match-title="Arsenal vs Chelsea">
-  <!-- Your existing match card header, teams, score/time, and prediction controls -->
+<div class="match-tabs">
 
-  <div class="match-tabs">
-    <a href="https://omg10.com/4/7461956">Overview</a>
-    <a href="https://omg10.com/4/7461956">H2H</a>
-    <a href="https://omg10.com/4/7461956" class="active">Chat</a>
-    <a href="https://omg10.com/4/7461956">Lineups</a>
-    <button type="button" class="match-share-btn" onclick="shareMatchCard(this)">Share</button>
-  </div>
+<a href="https://omg10.com/4/7461956">Overview</a>
+
+<a href="https://omg10.com/4/7461956">H2H</a>
+
+<a href="https://omg10.com/4/7461956" class="active">Chat</a>
+
+<a href="https://omg10.com/4/7461956">Lineups</a>
+
+<a href="https://omg10.com/4/7461956">Odds</a>
+
+</div>
+
 </div>
 
 <div class="prediction">
@@ -1936,7 +2245,7 @@ style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">
 </div>
 
 <!-- ========================= -->
-<!-- TODAY 5 -->
+<!-- TODAY 7 -->
 <!-- ========================= -->
 
 <div class="card ai-tip-card">
@@ -1947,7 +2256,7 @@ style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">
 <div class="upcoming-badge">TODAY</div>
 </div>
 
-<div class="hot">Spain LaLiga</div>
+<div class="hot">UEFA Champions</div>
 
 </div>
 
@@ -1956,18 +2265,18 @@ style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">
 <div class="team">
 
 <div class="team-logo">
-<img loading="lazy" src="https://s.sporty.net/common/main/res/f8ce36d28014e18baac839f4060dd90e.png">
+<img loading="lazy" src="https://s.sporty.net/common/main/res/fca9b99aab5c3f48f3b2a265a1097472.png">
 </div>
 
 <div class="team-name">
-Sevilla
+Man Utd
 </div>
 
 </div>
 
 <div class="center">
 
-<div class="minute" data-kickoff="2026-12-07T21:01:00+01:00">
+<div class="minute" data-kickoff="2026-12-08T21:01:00+01:00">
     Today 21:01
 </div>
 
@@ -1975,7 +2284,7 @@ Sevilla
 
 <div class="odds-box">
 <span>Odds</span>
-<strong>1.48</strong>
+<strong>1.33</strong>
 </div>
 
 </div>
@@ -1983,11 +2292,11 @@ Sevilla
 <div class="team">
 
 <div class="team-logo">
-<img loading="lazy" src="https://s.sporty.net/common/main/res/c824a3e5ef3ccc07478f13125413cc8d.png">
+<img loading="lazy" src="https://s.sporty.net/common/main/res/cefcc8051d4bcc0b2a15cf58bc887bc.png">
 </div>
 
 <div class="team-name">
-Malaga CF
+RB Leipzig
 </div>
 
 </div>
@@ -2022,7 +2331,233 @@ Malaga CF
 </div>
 
 <div class="prediction">
-HOME WIN
+BTTS (Yes)
+</div>
+
+<div class="buttons">
+
+<button class="watch no-blink" type="button"
+onclick="showPage('contestPage', this)"
+style="background:#3b3b3b;color:#d1d5db;cursor:pointer;animation:none;">
+💬 LIVE CHAT
+</button>
+
+<button class="watch blink-red" onclick="unlockPrediction(this)"
+style="color:#ffffff;cursor:pointer;">
+🔒 SEE PREDICTION
+</button>
+
+<button class="watch" type="button"
+onclick="window.open('https://refpa-65760.com/L?tag=d_4362235m_1599c_&site=4362235&ad=1599', '_blank')"
+style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">
+🔞 BET ON 1XBET
+</button>
+
+</div>
+
+</div>
+
+<!-- ========================= -->
+<!-- TODAY 8 -->
+<!-- ========================= -->
+
+<div class="card ai-tip-card">
+
+<div class="card-top">
+
+<div class="left-info">
+<div class="upcoming-badge">TODAY</div>
+</div>
+
+<div class="hot">UEFA Champions</div>
+
+</div>
+
+<div class="match-area">
+
+<div class="team">
+
+<div class="team-logo">
+<img loading="lazy" src="https://s.sporty.net/common/main/res/6e25a0bd5f85ad6c69416c8ec7a2a6e6.png">
+</div>
+
+<div class="team-name">
+Napoli
+</div>
+
+</div>
+
+<div class="center">
+
+<div class="minute" data-kickoff="2026-12-08T21:01:00+01:00">
+    Today 21:01
+</div>
+
+<div class="vs">VS</div>
+
+<div class="odds-box">
+<span>Odds</span>
+<strong>1.12</strong>
+</div>
+
+</div>
+
+<div class="team">
+
+<div class="team-logo">
+<img loading="lazy" src="https://s.sporty.net/common/main/res/a5bf0dc0309af2897cae3668616bfaa4.png">
+</div>
+
+<div class="team-name">
+Club Brugge
+</div>
+
+</div>
+
+</div>
+
+<div class="confidence-wrap">
+
+<div class="confidence-head">
+<span>🤖AI confidence</span>
+<span class="percent">100</span>
+</div>
+
+<div class="progress">
+    <div class="progress-bar medium" style="width:⚡️100;"></div>
+</div>
+
+<div class="match-tabs">
+
+<a href="https://omg10.com/4/7461956">Overview</a>
+
+<a href="https://omg10.com/4/7461956">H2H</a>
+
+<a href="https://omg10.com/4/7461956" class="active">Chat</a>
+
+<a href="https://omg10.com/4/7461956">Lineups</a>
+
+<a href="https://omg10.com/4/7461956">Odds</a>
+
+</div>
+
+</div>
+
+<div class="prediction">
+BTTS (Yes)
+</div>
+
+<div class="buttons">
+
+<button class="watch no-blink" type="button"
+onclick="showPage('contestPage', this)"
+style="background:#3b3b3b;color:#d1d5db;cursor:pointer;animation:none;">
+💬 LIVE CHAT
+</button>
+
+<button class="watch blink-red" onclick="unlockPrediction(this)"
+style="color:#ffffff;cursor:pointer;">
+🔒 SEE PREDICTION
+</button>
+
+<button class="watch" type="button"
+onclick="window.open('https://refpa-65760.com/L?tag=d_4362235m_1599c_&site=4362235&ad=1599', '_blank')"
+style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">
+🔞 BET ON 1XBET
+</button>
+
+</div>
+
+</div>
+
+<!-- ========================= -->
+<!-- TODAY 9 -->
+<!-- ========================= -->
+
+<div class="card ai-tip-card">
+
+<div class="card-top">
+
+<div class="left-info">
+<div class="upcoming-badge">TODAY</div>
+</div>
+
+<div class="hot">UEFA Champions</div>
+
+</div>
+
+<div class="match-area">
+
+<div class="team">
+
+<div class="team-logo">
+<img loading="lazy" src="https://s.sporty.net/common/main/res/ef64c26abbf4d84e0ffa8e9ca7f9c73e.png">
+</div>
+
+<div class="team-name">
+Roma
+</div>
+
+</div>
+
+<div class="center">
+
+<div class="minute" data-kickoff="2026-12-08T21:01:00+01:00">
+    Today 21:01
+</div>
+
+<div class="vs">VS</div>
+
+<div class="odds-box">
+<span>Odds</span>
+<strong>1.33</strong>
+</div>
+
+</div>
+
+<div class="team">
+
+<div class="team-logo">
+<img loading="lazy" src="https://s.sporty.net/ng/main/res/2935046f3ce25907775c3adf702ab435.png">
+</div>
+
+<div class="team-name">
+Sporting
+</div>
+
+</div>
+
+</div>
+
+<div class="confidence-wrap">
+
+<div class="confidence-head">
+<span>🤖AI confidence</span>
+<span class="percent">100</span>
+</div>
+
+<div class="progress">
+    <div class="progress-bar medium" style="width:⚡️100;"></div>
+</div>
+
+<div class="match-tabs">
+
+<a href="https://omg10.com/4/7461956">Overview</a>
+
+<a href="https://omg10.com/4/7461956">H2H</a>
+
+<a href="https://omg10.com/4/7461956" class="active">Chat</a>
+
+<a href="https://omg10.com/4/7461956">Lineups</a>
+
+<a href="https://omg10.com/4/7461956">Odds</a>
+
+</div>
+
+</div>
+
+<div class="prediction">
+OVER 1.5 Goals (early)
 </div>
 
 <div class="buttons">
@@ -4034,96 +4569,49 @@ setInterval(() => {
 }, 2500);
 </script>
 
-<script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.min.js"></script>
 <script>
-  function getMatchShareUrl(matchId) {
-    const url = new URL(window.location.href);
-    url.searchParams.set("match", matchId);
-    return url.toString();
+(() => {
+  const splashEl = document.getElementById("tma-splash");
+  const skipBtn = document.getElementById("skip-splash-btn");
+  const replayBtn = document.getElementById("replay-splash-btn");
+  const statusEl = document.getElementById("splash-status");
+  if (!splashEl) return;
+
+  let autoHideTimer = null;
+  const steps = [
+    { delay: 0, text: "Syncing matchday feed..." },
+    { delay: 800, text: "Loading prediction cards..." },
+    { delay: 1550, text: "Connecting Chat Room 2..." }
+  ];
+
+  function startSplash() {
+    clearTimeout(autoHideTimer);
+    steps.forEach((s) => {
+      setTimeout(() => {
+        if (statusEl && !splashEl.classList.contains("is-hidden")) {
+          statusEl.textContent = s.text;
+        }
+      }, s.delay);
+    });
+
+    splashEl.classList.remove("is-hidden");
+    autoHideTimer = setTimeout(hideSplash, 2300);
   }
 
-  window.shareMatchCard = async function (btnEl) {
-    const card = btnEl?.closest(".match-card");
-    if (!card) return;
+  function hideSplash() {
+    clearTimeout(autoHideTimer);
+    splashEl.classList.add("is-hidden");
+  }
 
-    const matchId = card.dataset.matchId || "match";
-    const matchTitle = card.dataset.matchTitle || "Match Prediction";
-    const shareUrl = getMatchShareUrl(matchId);
-    const shareText = `${matchTitle} — view match card & prediction:`;
+  skipBtn?.addEventListener("click", hideSplash);
+  replayBtn?.addEventListener("click", startSplash);
 
-    const prevText = btnEl.textContent;
-    btnEl.disabled = true;
-    btnEl.textContent = "Sharing...";
-
-    try {
-      let imageFile = null;
-      let dataUrl = "";
-
-      if (window.htmlToImage && typeof window.htmlToImage.toBlob === "function") {
-        const blob = await window.htmlToImage.toBlob(card, {
-          cacheBust: true,
-          backgroundColor: "#14171c",
-          pixelRatio: 2
-        });
-        if (blob) {
-          imageFile = new File([blob], `${matchId}-card.png`, { type: "image/png" });
-          dataUrl = URL.createObjectURL(blob);
-        }
-      }
-
-      if (navigator.share) {
-        const shareData = {
-          title: matchTitle,
-          text: shareText,
-          url: shareUrl
-        };
-        if (imageFile && (!navigator.canShare || navigator.canShare({ files: [imageFile] }))) {
-          shareData.files = [imageFile];
-        }
-        await navigator.share(shareData);
-      } else {
-        if (navigator.clipboard?.writeText) {
-          await navigator.clipboard.writeText(`${shareText} ${shareUrl}`);
-        }
-        if (dataUrl) {
-          const link = document.createElement("a");
-          link.href = dataUrl;
-          link.download = `${matchId}-card.png`;
-          link.click();
-        }
-        alert("Match link copied: " + shareUrl);
-      }
-
-      if (dataUrl) {
-        setTimeout(() => URL.revokeObjectURL(dataUrl), 4000);
-      }
-    } catch (err) {
-      if (err?.name !== "AbortError") {
-        if (navigator.clipboard?.writeText) {
-          await navigator.clipboard.writeText(shareUrl).catch(() => {});
-        }
-        alert("Share link: " + shareUrl);
-      }
-    } finally {
-      btnEl.disabled = false;
-      btnEl.textContent = prevText || "Share";
-    }
-  };
-
-  window.addEventListener("DOMContentLoaded", () => {
-    const params = new URLSearchParams(window.location.search);
-    const targetId = params.get("match");
-    if (!targetId) return;
-
-    const targetCard = document.querySelector(`.match-card[data-match-id="${CSS.escape(targetId)}"]`);
-    if (targetCard) {
-      targetCard.scrollIntoView({ behavior: "smooth", block: "center" });
-      targetCard.style.outline = "2px solid #16a34a";
-      setTimeout(() => {
-        targetCard.style.outline = "";
-      }, 2500);
-    }
-  });
+  if (document.readyState === "loading") {
+    window.addEventListener("DOMContentLoaded", startSplash);
+  } else {
+    startSplash();
+  }
+})();
 </script>
 
 </body>
