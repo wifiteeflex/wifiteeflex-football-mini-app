@@ -1331,20 +1331,16 @@ Feyenoord
     <div class="progress-bar medium" style="width:⚡️59;"></div>
 </div>
 
-<div class="match-tabs">
+<div class="match-card" data-match-id="epl-ars-che" data-match-title="Arsenal vs Chelsea">
+  <!-- Your existing match card header, teams, score/time, and prediction controls -->
 
-<a href="https://omg10.com/4/7461956">Overview</a>
-
-<a href="https://omg10.com/4/7461956">H2H</a>
-
-<a href="https://omg10.com/4/7461956" class="active">Chat</a>
-
-<a href="https://omg10.com/4/7461956">Lineups</a>
-
-<a href="https://omg10.com/4/7461956">Odds</a>
-
-</div>
-
+  <div class="match-tabs">
+    <a href="https://omg10.com/4/7461956">Overview</a>
+    <a href="https://omg10.com/4/7461956">H2H</a>
+    <a href="https://omg10.com/4/7461956" class="active">Chat</a>
+    <a href="https://omg10.com/4/7461956">Lineups</a>
+    <button type="button" class="match-share-btn" onclick="shareMatchCard(this)">Share</button>
+  </div>
 </div>
 
 <div class="prediction">
@@ -1838,7 +1834,7 @@ style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">
 <div class="upcoming-badge">TODAY</div>
 </div>
 
-<div class="hot">Seria A</div>
+<div class="hot">UEFA Champions</div>
 
 </div>
 
@@ -1847,26 +1843,26 @@ style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">
 <div class="team">
 
 <div class="team-logo">
-<img loading="lazy" src="https://s.sporty.net/common/main/res/a4f01d058d84c09413f9a102bba10777.png">
+<img loading="lazy" src="https://s.sporty.net/common/main/res/ea12d97814faff4b08be1aff2fbad474.png">
 </div>
 
 <div class="team-name">
-Fiorentina
+Bayern Munich
 </div>
 
 </div>
 
 <div class="center">
 
-<div class="minute" data-kickoff="2026-12-07T20:46:00+01:00">
-    Today 20:46
+<div class="minute" data-kickoff="2026-12-08T21:01:00+01:00">
+    Today 21:01
 </div>
 
 <div class="vs">VS</div>
 
 <div class="odds-box">
 <span>Odds</span>
-<strong>1.67</strong>
+<strong>1.16</strong>
 </div>
 
 </div>
@@ -1874,11 +1870,11 @@ Fiorentina
 <div class="team">
 
 <div class="team-logo">
-<img loading="lazy" src="https://s.sporty.net/common/main/res/ec1de18699a1afbcac780cabda9fe846.png">
+<img loading="lazy" src="https://s.sporty.net/common/main/res/de1487173e56428a8a4daa7c2cbf8145.png">
 </div>
 
 <div class="team-name">
-Cagliari
+Slavia Prague
 </div>
 
 </div>
@@ -4036,6 +4032,98 @@ setInterval(() => {
     });
 
 }, 2500);
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.min.js"></script>
+<script>
+  function getMatchShareUrl(matchId) {
+    const url = new URL(window.location.href);
+    url.searchParams.set("match", matchId);
+    return url.toString();
+  }
+
+  window.shareMatchCard = async function (btnEl) {
+    const card = btnEl?.closest(".match-card");
+    if (!card) return;
+
+    const matchId = card.dataset.matchId || "match";
+    const matchTitle = card.dataset.matchTitle || "Match Prediction";
+    const shareUrl = getMatchShareUrl(matchId);
+    const shareText = `${matchTitle} — view match card & prediction:`;
+
+    const prevText = btnEl.textContent;
+    btnEl.disabled = true;
+    btnEl.textContent = "Sharing...";
+
+    try {
+      let imageFile = null;
+      let dataUrl = "";
+
+      if (window.htmlToImage && typeof window.htmlToImage.toBlob === "function") {
+        const blob = await window.htmlToImage.toBlob(card, {
+          cacheBust: true,
+          backgroundColor: "#14171c",
+          pixelRatio: 2
+        });
+        if (blob) {
+          imageFile = new File([blob], `${matchId}-card.png`, { type: "image/png" });
+          dataUrl = URL.createObjectURL(blob);
+        }
+      }
+
+      if (navigator.share) {
+        const shareData = {
+          title: matchTitle,
+          text: shareText,
+          url: shareUrl
+        };
+        if (imageFile && (!navigator.canShare || navigator.canShare({ files: [imageFile] }))) {
+          shareData.files = [imageFile];
+        }
+        await navigator.share(shareData);
+      } else {
+        if (navigator.clipboard?.writeText) {
+          await navigator.clipboard.writeText(`${shareText} ${shareUrl}`);
+        }
+        if (dataUrl) {
+          const link = document.createElement("a");
+          link.href = dataUrl;
+          link.download = `${matchId}-card.png`;
+          link.click();
+        }
+        alert("Match link copied: " + shareUrl);
+      }
+
+      if (dataUrl) {
+        setTimeout(() => URL.revokeObjectURL(dataUrl), 4000);
+      }
+    } catch (err) {
+      if (err?.name !== "AbortError") {
+        if (navigator.clipboard?.writeText) {
+          await navigator.clipboard.writeText(shareUrl).catch(() => {});
+        }
+        alert("Share link: " + shareUrl);
+      }
+    } finally {
+      btnEl.disabled = false;
+      btnEl.textContent = prevText || "Share";
+    }
+  };
+
+  window.addEventListener("DOMContentLoaded", () => {
+    const params = new URLSearchParams(window.location.search);
+    const targetId = params.get("match");
+    if (!targetId) return;
+
+    const targetCard = document.querySelector(`.match-card[data-match-id="${CSS.escape(targetId)}"]`);
+    if (targetCard) {
+      targetCard.scrollIntoView({ behavior: "smooth", block: "center" });
+      targetCard.style.outline = "2px solid #16a34a";
+      setTimeout(() => {
+        targetCard.style.outline = "";
+      }, 2500);
+    }
+  });
 </script>
 
 </body>
