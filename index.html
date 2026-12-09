@@ -1342,11 +1342,8 @@ animation:liveButtonBlink 1s infinite;
 
 body.home-locked {
   overflow: hidden !important;
-  width: 100%;
-  height: 100vh;
   height: 100dvh;
   padding-bottom: 0 !important;
-  overscroll-behavior: none;
 }
 
 #homePage.page.active {
@@ -1354,113 +1351,32 @@ body.home-locked {
   top: 0;
   left: 0;
   right: 0;
-  bottom: 84px;
-  height: calc(100vh - 84px);
-  height: calc(100dvh - 84px);
+  bottom: 92px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 8px;
-  padding: 10px 12px;
-  box-sizing: border-box;
+  padding: 12px 14px;
   z-index: 5;
 }
 
-#homePage > * {
-  min-height: 0;
-  margin-top: 0 !important;
-}
-
-#homePage .simple-profile {
-  padding: 10px 12px;
-  border-radius: 14px;
-}
-
-#homePage .simple-profile img {
-  width: 44px;
-  height: 44px;
+#homePage .simple-banner,
+#homePage .simple-card,
+#homePage .title {
+  margin-top: 10px;
 }
 
 #homePage .simple-banner {
-  padding: 14px 16px;
-  border-radius: 16px;
-}
-
-#homePage .simple-banner h1 {
-  font-size: 21px;
-  line-height: 1.15;
-}
-
-#homePage .simple-banner p {
-  margin: 5px 0 10px;
-  font-size: 12.5px;
-}
-
-#homePage .simple-banner button {
-  padding: 9px 14px;
-  font-size: 12.5px;
+  padding: 18px;
 }
 
 #homePage .simple-card {
-  padding: 12px 14px;
-  border-radius: 16px;
-}
-
-#homePage .simple-card h2 {
-  font-size: 18px;
-}
-
-#homePage .reward {
-  padding: 10px 12px;
-  margin-top: 8px;
-  font-size: 13px;
-}
-
-#homePage .title {
-  font-size: 15px;
-  margin-bottom: 2px;
-}
-
-#homePage .countries {
-  gap: 8px;
+  padding: 14px;
 }
 
 #homePage .countries div {
-  padding: 10px 6px;
-  border-radius: 12px;
-  font-size: 13px;
-}
-
-@media (max-height: 700px) {
-  #homePage.page.active {
-    bottom: 78px;
-    height: calc(100vh - 78px);
-    height: calc(100dvh - 78px);
-    gap: 6px;
-    padding: 8px 10px;
-  }
-
-  #homePage .simple-banner {
-    padding: 11px 14px;
-  }
-
-  #homePage .simple-banner h1 {
-    font-size: 18px;
-  }
-
-  #homePage .simple-card {
-    padding: 10px 12px;
-  }
-
-  #homePage .reward {
-    padding: 8px 10px;
-  }
-
-  #homePage .countries div {
-    padding: 8px 4px;
-    font-size: 12px;
-  }
+  padding: 12px 8px;
+  font-size: 14px;
 }
 
 </style>
@@ -3439,8 +3355,10 @@ function showPage(pageId, btnEl) {
   var target = document.getElementById(pageId);
   if (target) {
     target.classList.add('active');
-    target.style.display = 'block';
+    target.style.display = pageId === 'homePage' ? 'flex' : 'block';
   }
+
+  document.body.classList.toggle('home-locked', pageId === 'homePage');
 
   document.querySelectorAll('.bottom-nav button').forEach(function(b) {
     b.classList.remove('active');
@@ -3451,16 +3369,6 @@ function showPage(pageId, btnEl) {
 
   window.scrollTo(0, 0);
 }
-
-function openChatRoom(btnEl) {
-  showPage('contestPage', btnEl);
-  var msgs = document.getElementById('tma-messages');
-  if (msgs) msgs.scrollTop = msgs.scrollHeight;
-}
-
-document.addEventListener('DOMContentLoaded', function() {
-  showPage('homePage', document.querySelector('.bottom-nav .nav-item'));
-});
 </script>
 
 <script>
