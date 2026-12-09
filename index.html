@@ -1344,6 +1344,7 @@ body.home-locked {
   overflow: hidden !important;
   height: 100dvh;
   padding-bottom: 0 !important;
+  overscroll-behavior: none;
 }
 
 #homePage.page.active {
@@ -1351,32 +1352,9 @@ body.home-locked {
   top: 0;
   left: 0;
   right: 0;
-  bottom: 92px;
+  bottom: 84px;
   overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 12px 14px;
   z-index: 5;
-}
-
-#homePage .simple-banner,
-#homePage .simple-card,
-#homePage .title {
-  margin-top: 10px;
-}
-
-#homePage .simple-banner {
-  padding: 18px;
-}
-
-#homePage .simple-card {
-  padding: 14px;
-}
-
-#homePage .countries div {
-  padding: 12px 8px;
-  font-size: 14px;
 }
 
 </style>
@@ -3355,7 +3333,7 @@ function showPage(pageId, btnEl) {
   var target = document.getElementById(pageId);
   if (target) {
     target.classList.add('active');
-    target.style.display = pageId === 'homePage' ? 'flex' : 'block';
+    target.style.display = 'block';
   }
 
   document.body.classList.toggle('home-locked', pageId === 'homePage');
@@ -3369,6 +3347,16 @@ function showPage(pageId, btnEl) {
 
   window.scrollTo(0, 0);
 }
+
+function openChatRoom(btnEl) {
+  showPage('contestPage', btnEl);
+  var msgs = document.getElementById('tma-messages');
+  if (msgs) msgs.scrollTop = msgs.scrollHeight;
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  showPage('homePage', document.querySelector('.bottom-nav .nav-item'));
+});
 </script>
 
 <script>
@@ -3385,11 +3373,11 @@ function unlockPrediction(btn) {
   var steps = [
     "🔐 Securing AI Connection...",
     "📡 Syncing Match Data...",
-    "📊 Analyzing Team Form & H2H",
-    "⚽ Getting Match Factors",
-    "🧠 Running Grok AI Analysis.",
-    "⚽ Analyzing Injuries & Odds.",
-    "🏆 Preparing Final Prediction."
+    "📊 Analyzing Team Form & H2H history...",
+    "⚽ Getting Match Factors conditions..",
+    "🧠 Running Grok powerful AI Analysis.",
+    "🛡️ Checking Injury & Lineup form Data",
+    "🏆 Preparing Final Prediction please wait."
   ];
 
   var i = 0;
