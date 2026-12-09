@@ -3322,57 +3322,71 @@ function unlockPrediction(btn) {
   var pred = card.querySelector('.prediction');
   if (!pred) return;
 
+  // Save the real prediction text (the one written in HTML)
+  if (!pred.dataset.original) {
+    pred.dataset.original = pred.textContent.trim();
+  }
+
+  var buttons = card.querySelectorAll('.buttons .watch');
+  var originalPrediction = pred.dataset.original;
+
   btn.disabled = true;
 
   var steps = [
-    "🔐 Securing AI Connection.",
+    "🔐 Securing AI Connection...",
     "📡 Syncing Match Data...",
-    "📊 Checking Team H2H.",
-    "⚽ Getting Match Factors.",
-    "🧠 Running Grok AI Analysis.",
-    "⚽ Analyzing Injuries & Odds.",
-    "🏆 Preparing Final Prediction."
+    "📊 Checking Team H2H...",
+    "⚽ Getting Match Factors...",
+    "🧠 Running Grok AI Analysis...",
+    "⚽ Analyzing Injuries & Odds...",
+    "🏆 Preparing Final Prediction..."
   ];
 
-  var i = 0;
-  btn.innerHTML = '<span class="ai-loader"></span> ' + steps[0];
+  // Hide all buttons
+  buttons.forEach(function(button) {
+    button.style.display = 'none';
+  });
+
+  // Show prediction box with first step
+  pred.style.display = 'flex';
+  pred.style.opacity = '1';
+  pred.style.transform = 'none';
+  pred.innerHTML = '<span class="ai-loader"></span> ' + steps[0];
 
   if (typeof show_10317085 !== 'function') {
-    alert('Ad is loading. Please try again in a few seconds.');
+    alert('Ad is loading. Please try again.');
+    buttons.forEach(function(button) {
+      button.style.display = 'flex';
+    });
+    pred.style.display = 'none';
     btn.disabled = false;
-    btn.innerHTML = '🔒 SEE PREDICTION';
     return;
   }
 
   show_10317085().then(function() {
+    var i = 0;
+
     var interval = setInterval(function() {
       i++;
+
       if (i < steps.length) {
-        btn.innerHTML = '<span class="ai-loader"></span> ' + steps[i];
+        pred.innerHTML = '<span class="ai-loader"></span> ' + steps[i];
       } else {
         clearInterval(interval);
 
-        setTimeout(function() {
-          pred.style.display = 'flex';
-          pred.style.opacity = '0';
-          pred.style.transform = 'translateY(30px) scale(.90)';
-
-          requestAnimationFrame(function() {
-            pred.style.transition = 'all .7s cubic-bezier(.22,1,.36,1)';
-            pred.style.opacity = '1';
-            pred.style.transform = 'translateY(0) scale(1)';
-          });
-
-          setTimeout(function() {
-            btn.style.display = 'none';
-          }, 400);
-        }, 800);
+        // Show the real prediction
+        pred.innerHTML = originalPrediction;
+        pred.style.transition = 'all 0.4s ease';
       }
-    }, 1800);
+    }, 1100);
+
   }).catch(function() {
     alert('Ad failed. Please try again.');
+    buttons.forEach(function(button) {
+      button.style.display = 'flex';
+    });
+    pred.style.display = 'none';
     btn.disabled = false;
-    btn.innerHTML = '🔒 SEE PREDICTION';
   });
 }
 </script>
