@@ -275,22 +275,21 @@ border-radius:10px;
 .progress-bar.high{background:linear-gradient(90deg,#27AE60,#2ECC71);}
 
 /* PREDICTION BOX */
-.prediction {
-  display: none;
-  align-items: center;
-  justify-content: center;
-  margin: 0 10px 10px;
-  background: linear-gradient(135deg, #00ff9d, #00b8ff);
-  border-radius: 10px;
-  padding: 12px 14px;
-  text-align: center;
-  font-size: 14px;
-  font-weight: 600;
-  color: #071018;
-  line-height: 1.3;
-  opacity: 0;
-  transform: translateY(12px);
-  transition: opacity 0.4s ease, transform 0.4s ease;
+.prediction{
+display:none;
+align-items:center;
+justify-content:center;
+margin:0 10px 10px;
+background:linear-gradient(135deg,#00ff9d,#00b8ff);
+border-radius:10px;
+padding:8px 14px;
+text-align:center;
+font-size:15px;
+font-weight:600;
+color:#071018;
+opacity:0;
+transform:translateY(20px) scale(.96);
+transition:all .1s ease;
 }
 
 /* AI LOADER */
@@ -3349,14 +3348,13 @@ function unlockPrediction(btn) {
   btn.disabled = true;
 
   var steps = [
-    "🔐 Securing AI Connection",
-    "📡 Establishing Secure Data",
+    "🔐 Securing AI Connection...",
+    "📡 Syncing Match Data...",
     "📊 Analyzing Team Form & H2H",
     "⚽ Getting Match Factors",
-    "🧠 Running Advanced Grok AI",
-    "📈 Calculating Probability Scores",
-    "🛡️ Checking Injury & Lineup Data",
-    "🏆 Preparing Final Prediction"
+    "🧠 Running Grok AI Analysis.",
+    "⚽ Analyzing Injuries & Odds.",
+    "🏆 Preparing Final Prediction."
   ];
 
   var i = 0;
@@ -3371,7 +3369,7 @@ function unlockPrediction(btn) {
 
   show_10317085().then(function () {
 
-    // First step stays 10 seconds
+    // First step stays 8 seconds
     setTimeout(function () {
       i = 1;
       btn.innerHTML = '<span class="ai-loader"></span> ' + steps[1];
@@ -3398,9 +3396,9 @@ function unlockPrediction(btn) {
             btn.style.display = 'none';
           }, 400);
         }
-      }, 5000); // Each remaining step stays 5 seconds
+      }, 1850); // Each remaining step stays 5 seconds
 
-    }, 10000); // First step stays 10 seconds
+    }, 2200); // First step stays 10 seconds
 
   }).catch(function () {
     alert('Ad failed. Please try again.');
