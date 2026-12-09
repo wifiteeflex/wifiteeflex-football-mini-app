@@ -3320,97 +3320,61 @@ function unlockPrediction(btn) {
   var pred = card.querySelector('.prediction');
   if (!pred) return;
 
-  // Save the real prediction text
-  if (!pred.dataset.original) {
-    pred.dataset.original = pred.textContent.trim();
-  }
-  var originalPrediction = pred.dataset.original;
-
-  var buttons = card.querySelectorAll('.buttons .watch');
-
   btn.disabled = true;
 
   var steps = [
-    "🔐 Securing AI Connection...",
+    "🔐 Securing AI Connection.",
     "📡 Syncing Match Data...",
-    "📊 Checking Team H2H...",
-    "⚽ Getting Match Factors...",
-    "🧠 Running Grok AI Analysis...",
-    "⚽ Analyzing Injuries & Odds...",
-    "🏆 Preparing Final Prediction..."
+    "📊 Checking Team H2H.",
+    "⚽ Getting Match Factors.",
+    "🧠 Running Grok AI Analysis.",
+    "⚽ Analyzing Injuries & Odds.",
+    "🏆 Preparing Final Prediction."
   ];
 
-  // Show the prediction box with loading steps
-  pred.style.display = 'flex';
-  pred.style.opacity = '1';
-  pred.style.transform = 'none';
-  pred.innerHTML = '<span class="ai-loader"></span> ' + steps[0];
+  var i = 0;
+  btn.innerHTML = '<span class="ai-loader"></span> ' + steps[0];
 
   if (typeof show_10317085 !== 'function') {
-    alert('Ad is loading. Please try again.');
-    pred.style.display = 'none';
+    alert('Ad is loading. Please try again in a few seconds.');
     btn.disabled = false;
     btn.innerHTML = '🔒 SEE PREDICTION';
     return;
   }
 
   show_10317085().then(function () {
-    var i = 0;
-
     var interval = setInterval(function () {
       i++;
 
       if (i < steps.length) {
-        // Still loading → show next step inside the box
-        pred.innerHTML = '<span class="ai-loader"></span> ' + steps[i];
+        btn.innerHTML = '<span class="ai-loader"></span> ' + steps[i];
       } else {
         clearInterval(interval);
 
-        // Show the real prediction
-        pred.innerHTML = originalPrediction;
+        // Show prediction immediately and smoothly
+        pred.style.display = 'flex';
+        pred.style.opacity = '0';
+        pred.style.transform = 'translateY(15px)';
 
-        // NOW hide all three buttons
-        buttons.forEach(function (button) {
-          button.style.display = 'none';
-        });
+        // Force reflow then animate
+        pred.offsetHeight;
+
+        pred.style.transition = 'opacity 0.45s ease, transform 0.45s ease';
+        pred.style.opacity = '1';
+        pred.style.transform = 'translateY(0)';
+
+        // Hide the button after a short delay
+        setTimeout(function () {
+          btn.style.display = 'none';
+        }, 300);
       }
-    }, 1100);
-
+    }, 1100); // Slightly faster steps
   }).catch(function () {
     alert('Ad failed. Please try again.');
-    pred.style.display = 'none';
     btn.disabled = false;
     btn.innerHTML = '🔒 SEE PREDICTION';
   });
 }
-</script>
-
-<script>
-/* ========== TELEGRAM USER + COINS ========== */
-(function() {
-  try {
-    var tg = window.Telegram && window.Telegram.WebApp;
-    if (tg) {
-      tg.ready();
-      tg.expand();
-
-      var user = tg.initDataUnsafe && tg.initDataUnsafe.user;
-      if (user) {
-        var nameEl = document.getElementById('userName');
-        if (nameEl) nameEl.innerText = user.first_name || 'User';
-
-        if (user.photo_url) {
-          var photoEl = document.getElementById('userPhoto');
-          if (photoEl) photoEl.src = user.photo_url;
-        }
-      }
-    }
-  } catch (e) {}
-
-  var coins = localStorage.getItem('coins') || '0';
-  var coinEl = document.getElementById('coinBalance');
-  if (coinEl) coinEl.innerText = coins;
-})();
 </script>
 
 <script>
