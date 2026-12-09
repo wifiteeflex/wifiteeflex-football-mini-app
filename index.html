@@ -3350,13 +3350,13 @@ function unlockPrediction(btn) {
 
   var steps = [
     "🔐 Securing AI Connection",
-    "📡 Establishing Secure Data Link",
+    "📡 Establishing Secure Data",
     "📊 Analyzing Team Form & H2H",
-    "⚽ Evaluating Match Conditions",
-    "🧠 Running Advanced Grok AI Model",
+    "⚽ Getting Match Factors",
+    "🧠 Running Advanced Grok AI",
     "📈 Calculating Probability Scores",
     "🛡️ Checking Injury & Lineup Data",
-    "🏆 Generating Final Prediction"
+    "🏆 Preparing Final Prediction"
   ];
 
   var i = 0;
@@ -3370,7 +3370,8 @@ function unlockPrediction(btn) {
   }
 
   show_10317085().then(function () {
-    // First step stays longer
+
+    // First step stays 10 seconds
     setTimeout(function () {
       i = 1;
       btn.innerHTML = '<span class="ai-loader"></span> ' + steps[1];
@@ -3383,7 +3384,7 @@ function unlockPrediction(btn) {
         } else {
           clearInterval(interval);
 
-          // Show prediction
+          // Show the real prediction
           pred.style.display = 'flex';
           pred.style.opacity = '0';
           pred.style.transform = 'translateY(12px)';
@@ -3397,9 +3398,9 @@ function unlockPrediction(btn) {
             btn.style.display = 'none';
           }, 400);
         }
-      }, 1450); // Gradual speed for the rest of the steps
+      }, 5000); // Each remaining step stays 5 seconds
 
-    }, 2200); // First step stays longer (2.2 seconds)
+    }, 10000); // First step stays 10 seconds
 
   }).catch(function () {
     alert('Ad failed. Please try again.');
