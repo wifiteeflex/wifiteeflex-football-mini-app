@@ -1340,23 +1340,6 @@ animation:liveButtonBlink 1s infinite;
   to { opacity: 1; transform: translateY(0); }
 }
 
-body.home-locked {
-  overflow: hidden !important;
-  height: 100dvh;
-  padding-bottom: 0 !important;
-  overscroll-behavior: none;
-}
-
-#homePage.page.active {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 84px;
-  overflow: hidden;
-  z-index: 5;
-}
-
 </style>
 <meta name="viewport"
 content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
@@ -3321,7 +3304,6 @@ style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">
 </div>
 
 <!-- ===================== SCRIPTS ===================== -->
-
 <script>
 /* ========== PAGE SWITCHING (ONE CLEAN VERSION) ========== */
 function showPage(pageId, btnEl) {
@@ -3335,8 +3317,6 @@ function showPage(pageId, btnEl) {
     target.classList.add('active');
     target.style.display = 'block';
   }
-
-  document.body.classList.toggle('home-locked', pageId === 'homePage');
 
   document.querySelectorAll('.bottom-nav button').forEach(function(b) {
     b.classList.remove('active');
@@ -3374,10 +3354,10 @@ function unlockPrediction(btn) {
     "🔐 Securing AI Connection...",
     "📡 Syncing Match Data...",
     "📊 Analyzing Team Form & H2H history...",
-    "⚽ Getting Match Factors conditions..",
+    "⚽ Getting Match Factors..",
     "🧠 Running Grok powerful AI Analysis.",
-    "🛡️ Checking Injury & Lineup form Data",
-    "🏆 Preparing Final Prediction please wait."
+    "🛡️ Checking Injury & Lineup Data",
+    "🏆 Preparing Final Prediction..."
   ];
 
   var i = 0;
@@ -3392,7 +3372,7 @@ function unlockPrediction(btn) {
 
   show_10317085().then(function () {
 
-    // First step stays 8 seconds
+    // First step stays 10 seconds
     setTimeout(function () {
       i = 1;
       btn.innerHTML = '<span class="ai-loader"></span> ' + steps[1];
@@ -3419,9 +3399,9 @@ function unlockPrediction(btn) {
             btn.style.display = 'none';
           }, 400);
         }
-      }, 1850); // Each remaining step stays 5 seconds
+      }, 4000); // Each remaining step stays 5 seconds
 
-    }, 2200); // First step stays 10 seconds
+    }, 9000); // First step stays 10 seconds
 
   }).catch(function () {
     alert('Ad failed. Please try again.');
