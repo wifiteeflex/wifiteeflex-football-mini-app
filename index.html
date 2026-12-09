@@ -275,23 +275,21 @@ border-radius:10px;
 .progress-bar.high{background:linear-gradient(90deg,#27AE60,#2ECC71);}
 
 /* PREDICTION BOX */
-.prediction {
-  display: none;
-  align-items: center;
-  justify-content: center;
-  margin: 0 10px 10px;
-  background: linear-gradient(135deg, #00ff9d, #00b8ff);
-  border-radius: 10px;
-  padding: 8px 14px;
-  text-align: center;
-  font-size: 14px;
-  font-weight: 700;
-  line-height: 1.3;
-  white-space: normal;
-  color: #071018;
-  opacity: 0;
-  transform: translateY(12px) scale(0.96);
-  transition: opacity 0.25s ease, transform 0.25s ease;
+.prediction{
+display:none;
+align-items:center;
+justify-content:center;
+margin:0 10px 10px;
+background:linear-gradient(135deg,#00ff9d,#00b8ff);
+border-radius:10px;
+padding:8px 14px;
+text-align:center;
+font-size:15px;
+font-weight:600;
+color:#071018;
+opacity:0;
+transform:translateY(20px) scale(.96);
+transition:all .1s ease;
 }
 
 /* AI LOADER */
@@ -299,13 +297,12 @@ border-radius:10px;
   display: inline-block;
   width: 13px;
   height: 13px;
-  margin-right: 6px;
+  margin-right: 7px;
   border: 2px solid rgba(0, 0, 0, 0.2);
   border-top: 2px solid #071018;
   border-radius: 50%;
   animation: aiSpin 0.7s linear infinite;
   vertical-align: middle;
-  flex-shrink: 0;
 }
 
 @keyframes aiSpin {
@@ -313,45 +310,44 @@ border-radius:10px;
   100% { transform: rotate(360deg); }
 }
 
-/* Make the SEE PREDICTION button able to show long text cleanly */
+/* Make the SEE PREDICTION button able to show long text */
 .watch {
   white-space: normal !important;
-  line-height: 1.15 !important;
-  padding: 4px 6px !important;
-  font-size: 11px !important;
-  min-height: 38px;
-  text-align: center;
+  line-height: 1.25 !important;
+  padding: 6px 8px !important;
+  font-size: 12px !important;
+  min-height: 42px;
 }
 
 /* BUTTONS */
-.buttons {
-  display: flex;
-  gap: 8px;
-  padding: 0 10px 10px;
+.buttons{
+display:flex;
+gap:8px;
+padding:0 10px 10px;
 }
 
-.bet, .watch {
-  flex: 1;
-  height: 38px;
-  border-radius: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-decoration: none;
-  font-size: 12px;
-  font-weight: 600;
-  border: none;
-  cursor: pointer;
+.bet, .watch{
+flex:1;
+height:38px;
+border-radius:10px;
+display:flex;
+align-items:center;
+justify-content:center;
+text-decoration:none;
+font-size:12px;
+font-weight:600;
+border:none;
+cursor:pointer;
 }
 
-.bet {
-  background: linear-gradient(90deg, #0d8f39, #19d95e);
-  color: #fff;
+.bet{
+background:linear-gradient(90deg,#0d8f39,#19d95e);
+color:#fff;
 }
 
-.watch {
-  background: #ffcb05;
-  color: #000;
+.watch{
+background:#ffcb05;
+color:#000;
 }
 
 /* MATCH TABS */
@@ -3304,6 +3300,7 @@ style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">
 </div>
 
 <!-- ===================== SCRIPTS ===================== -->
+
 <script>
 /* ========== PAGE SWITCHING (ONE CLEAN VERSION) ========== */
 function showPage(pageId, btnEl) {
@@ -3351,13 +3348,13 @@ function unlockPrediction(btn) {
   btn.disabled = true;
 
   var steps = [
-    "🔐 Securing AI Connection...",
+    "🔐 Securing AI Connection.",
     "📡 Syncing Match Data...",
-    "📊 Analyzing Team Form & H2H history...",
-    "⚽ Getting Match Factors..",
-    "🧠 Running Grok powerful AI Analysis.",
-    "🛡️ Checking Injury & Lineup Data",
-    "🏆 Preparing Final Prediction..."
+    "📊 Checking Team H2H.",
+    "⚽ Getting Match Factors.",
+    "🧠 Running Grok AI Analysis.",
+    "⚽ Analyzing Injuries & Odds.",
+    "🏆 Preparing Final Prediction."
   ];
 
   var i = 0;
@@ -3370,40 +3367,32 @@ function unlockPrediction(btn) {
     return;
   }
 
-  show_10317085().then(function () {
+  show_10317085().then(function() {
+    var interval = setInterval(function() {
+      i++;
+      if (i < steps.length) {
+        btn.innerHTML = '<span class="ai-loader"></span> ' + steps[i];
+      } else {
+        clearInterval(interval);
 
-    // First step stays 10 seconds
-    setTimeout(function () {
-      i = 1;
-      btn.innerHTML = '<span class="ai-loader"></span> ' + steps[1];
-
-      var interval = setInterval(function () {
-        i++;
-
-        if (i < steps.length) {
-          btn.innerHTML = '<span class="ai-loader"></span> ' + steps[i];
-        } else {
-          clearInterval(interval);
-
-          // Show the real prediction
+        setTimeout(function() {
           pred.style.display = 'flex';
           pred.style.opacity = '0';
-          pred.style.transform = 'translateY(12px)';
+          pred.style.transform = 'translateY(30px) scale(.90)';
 
-          void pred.offsetWidth;
+          requestAnimationFrame(function() {
+            pred.style.transition = 'all .7s cubic-bezier(.22,1,.36,1)';
+            pred.style.opacity = '1';
+            pred.style.transform = 'translateY(0) scale(1)';
+          });
 
-          pred.style.opacity = '1';
-          pred.style.transform = 'translateY(0)';
-
-          setTimeout(function () {
+          setTimeout(function() {
             btn.style.display = 'none';
           }, 400);
-        }
-      }, 3000); // Each remaining step stays 5 seconds
-
-    }, 8000); // First step stays 10 seconds
-
-  }).catch(function () {
+        }, 800);
+      }
+    }, 1800);
+  }).catch(function() {
     alert('Ad failed. Please try again.');
     btn.disabled = false;
     btn.innerHTML = '🔒 SEE PREDICTION';
