@@ -1336,6 +1336,39 @@ animation:liveButtonBlink 1s infinite;
   to { opacity: 1; transform: translateY(0); }
 }
 
+body.home-locked {
+  overflow: hidden !important;
+  height: 100vh;
+  height: 100dvh;
+  padding-bottom: 0 !important;
+  overscroll-behavior: none;
+}
+
+#homePage.page.active {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 84px;
+  overflow: hidden;
+  z-index: 5;
+}
+
+/* Keeps all 4 sections visible on shorter phone screens */
+@media (max-height: 700px) {
+  #homePage.page.active {
+    bottom: 78px;
+    padding: 10px 12px;
+  }
+  #homePage .simple-profile { padding: 10px 12px; }
+  #homePage .simple-profile img { width: 44px; height: 44px; }
+  #homePage .simple-banner { margin-top: 10px; padding: 14px 16px; }
+  #homePage .simple-banner h1 { font-size: 22px; }
+  #homePage .simple-card { margin-top: 10px; padding: 12px 14px; }
+  #homePage .title { margin-top: 12px; font-size: 16px; }
+  #homePage .countries div { padding: 12px 8px; }
+}
+
 </style>
 <meta name="viewport"
 content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
@@ -4403,10 +4436,11 @@ setInterval(() => {
 
     if (nameEl) {
       if (user) {
-        const displayName = user.username
-          ? `@${user.username}`
-          : [user.first_name, user.last_name].filter(Boolean).join(" ") || "Player";
-        nameEl.textContent = displayName;
+        const fullName = [user.first_name, user.last_name]
+          .filter(Boolean)
+          .join(" ")
+          .trim();
+        nameEl.textContent = fullName || user.username || "Player";
       } else {
         nameEl.textContent = "Guest";
       }
