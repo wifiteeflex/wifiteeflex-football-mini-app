@@ -3349,13 +3349,14 @@ function unlockPrediction(btn) {
   btn.disabled = true;
 
   var steps = [
-    "🔐 Securing AI Connection.",
-    "📡 Syncing Match Data...",
-    "📊 Checking Team H2H.",
-    "⚽ Getting Match Factors.",
-    "🧠 Running Grok AI Analysis.",
-    "⚽ Analyzing Injuries & Odds.",
-    "🏆 Preparing Final Prediction."
+    "🔐 Securing AI Connection",
+    "📡 Establishing Secure Data Link",
+    "📊 Analyzing Team Form & H2H",
+    "⚽ Evaluating Match Conditions",
+    "🧠 Running Advanced Grok AI Model",
+    "📈 Calculating Probability Scores",
+    "🛡️ Checking Injury & Lineup Data",
+    "🏆 Generating Final Prediction"
   ];
 
   var i = 0;
@@ -3369,32 +3370,37 @@ function unlockPrediction(btn) {
   }
 
   show_10317085().then(function () {
-    var interval = setInterval(function () {
-      i++;
+    // First step stays longer
+    setTimeout(function () {
+      i = 1;
+      btn.innerHTML = '<span class="ai-loader"></span> ' + steps[1];
 
-      if (i < steps.length) {
-        btn.innerHTML = '<span class="ai-loader"></span> ' + steps[i];
-      } else {
-        clearInterval(interval);
+      var interval = setInterval(function () {
+        i++;
 
-        // Show prediction immediately and smoothly
-        pred.style.display = 'flex';
-        pred.style.opacity = '0';
-        pred.style.transform = 'translateY(15px)';
+        if (i < steps.length) {
+          btn.innerHTML = '<span class="ai-loader"></span> ' + steps[i];
+        } else {
+          clearInterval(interval);
 
-        // Force reflow then animate
-        pred.offsetHeight;
+          // Show prediction
+          pred.style.display = 'flex';
+          pred.style.opacity = '0';
+          pred.style.transform = 'translateY(12px)';
 
-        pred.style.transition = 'opacity 0.45s ease, transform 0.45s ease';
-        pred.style.opacity = '1';
-        pred.style.transform = 'translateY(0)';
+          void pred.offsetWidth;
 
-        // Hide the button after a short delay
-        setTimeout(function () {
-          btn.style.display = 'none';
-        }, 300);
-      }
-    }, 1100); // Slightly faster steps
+          pred.style.opacity = '1';
+          pred.style.transform = 'translateY(0)';
+
+          setTimeout(function () {
+            btn.style.display = 'none';
+          }, 400);
+        }
+      }, 1450); // Gradual speed for the rest of the steps
+
+    }, 2200); // First step stays longer (2.2 seconds)
+
   }).catch(function () {
     alert('Ad failed. Please try again.');
     btn.disabled = false;
