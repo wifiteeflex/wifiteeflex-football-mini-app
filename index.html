@@ -1361,22 +1361,25 @@ body.home-locked {
 
 .watch.lock-countdown.countdown-btn{
   transform:none !important;
-  white-space:nowrap !important;
-  line-height:1 !important;
-  padding:0 6px !important;
-  font-size:10px !important;
+  white-space:normal !important;
+  word-break:break-word !important;
+  line-height:1.15 !important;
+  padding:4px 6px !important;
+  font-size:10.5px !important;
+  min-height:42px;
 }
 
 .watch.lock-countdown.countdown-btn .countdown{
-  white-space:nowrap !important;
-  font-size:10px !important;
+  white-space:normal !important;
+  font-size:10.5px !important;
 }
 
 @media(max-width:480px){
   .watch.lock-countdown.countdown-btn,
   .watch.lock-countdown.countdown-btn .countdown{
-    font-size:9px !important;
-    padding:0 5px !important;
+    font-size:10px !important;
+    line-height:1.15 !important;
+    padding:4px 5px !important;
   }
 }
 
@@ -3290,7 +3293,7 @@ style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">
 💬 LIVE CHAT
 </button>
 
-<button class="watch lock-countdown" disabled
+<button class="watch lock-countdown countdown-btn" disabled
 style="background:#1E293B;color:#FFFFFF;cursor:not-allowed;">
 🔒 OPEN IN <span class="countdown" style="color:#FFFFFF;">5d 00h 00m 00s</span>
 </button>
