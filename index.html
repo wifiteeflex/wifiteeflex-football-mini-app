@@ -3507,21 +3507,34 @@ document.addEventListener('DOMContentLoaded', function() {
 </script>
 
 <script>
-/* ========== UNLOCK -> CLOSE MATCH (HIDE PRED) -> OPEN MATCH (SHOW PRED) -> 5-MIN RESET ========== */
+/* ========== UNLOCK -> CLOSE MATCH -> OPEN MATCH -> CLEAN 5-MIN RESET TO SEE PREDICTION + AD ========== */
 (function initCardPredictionCycle() {
   const UNLOCK_WINDOW_MS = 5 * 60 * 1000; // 5 minutes
   const STORAGE_PREFIX = "pitchpulse_pred_unlock_";
+  const activeTimers = new WeakMap();
+
+  function clearCardTimers(card) {
+    const timers = activeTimers.get(card);
+    if (!timers) return;
+    if (timers.stepInterval) clearInterval(timers.stepInterval);
+    if (timers.revealTimeout) clearTimeout(timers.revealTimeout);
+    activeTimers.delete(card);
+  }
 
   function getCardKey(card) {
     if (!card.dataset.cardKey) {
       const teams = Array.from(card.querySelectorAll(".team-name"))
         .map((el) => el.textContent.trim())
         .join("_");
-      const kickoff = card.querySelector(".minute")?.dataset.kickoff || card.querySelector(".minute")?.textContent.trim() || "";
+      const kickoff =
+        card.querySelector(".minute")?.dataset.kickoff ||
+        card.querySelector(".minute")?.textContent.trim() ||
+        "";
       const pageId = card.closest(".page")?.id || "app";
       const allCards = Array.from(document.querySelectorAll(".card"));
       const idx = allCards.indexOf(card);
-      card.dataset.cardKey = STORAGE_PREFIX + pageId + "_" + idx + "_" + (teams || "match") + "_" + kickoff;
+      card.dataset.cardKey =
+        STORAGE_PREFIX + pageId + "_" + idx + "_" + (teams || "match") + "_" + kickoff;
     }
     return card.dataset.cardKey;
   }
@@ -3532,7 +3545,7 @@ document.addEventListener('DOMContentLoaded', function() {
       const raw = localStorage.getItem(key);
       if (!raw) return 0;
       const expiresAt = Number(raw);
-      if (!expiresAt || Date.now() > expiresAt) {
+      if (!expiresAt || Date.now() >= expiresAt) {
         localStorage.removeItem(key);
         return 0;
       }
@@ -3552,12 +3565,20 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 
   function getBetButton(card) {
-    return card.querySelector(".buttons .bet-btn") || card.querySelector(".buttons button:last-child");
+    return (
+      card.querySelector(".buttons .bet-btn") ||
+      card.querySelector(".buttons button:last-child")
+    );
   }
 
   function getSeePredictionButton(card) {
-    return Array.from(card.querySelectorAll(".buttons button")).find((btn) =>
-      /SEE PREDICTION/i.test(btn.textContent)
+    return (
+      card.querySelector(".buttons .unlock-btn") ||
+      Array.from(card.querySelectorAll(".buttons button")).find((btn) =>
+        /SEE PREDICTION|Securing AI|Syncing Match|Checking Team|Getting Match|Running Grok|Analyzing Injuries|Preparing Final/i.test(
+          btn.textContent
+        )
+      )
     );
   }
 
@@ -3583,6 +3604,15 @@ document.addEventListener('DOMContentLoaded', function() {
     } else {
       betBtn.removeAttribute("onclick");
     }
+  }
+
+  function saveOriginalSeeButton(seeBtn) {
+    if (!seeBtn || seeBtn.dataset.seeOrigSaved) return;
+    seeBtn.dataset.seeOrigHtml = seeBtn.innerHTML;
+    seeBtn.dataset.seeOrigBg = seeBtn.style.background || "";
+    seeBtn.dataset.seeOrigColor = seeBtn.style.color || "";
+    seeBtn.dataset.seeOrigBorder = seeBtn.style.border || "";
+    seeBtn.dataset.seeOrigSaved = "1";
   }
 
   function setButtonToCloseMatch(card) {
@@ -3614,11 +3644,14 @@ document.addEventListener('DOMContentLoaded', function() {
     const seeBtn = getSeePredictionButton(card);
     if (!pred) return;
 
+    clearCardTimers(card);
+
     if (startFiveMinTimer) {
       setUnlockExpiry(card);
     }
 
     if (seeBtn) {
+      saveOriginalSeeButton(seeBtn);
       seeBtn.style.display = "none";
       seeBtn.disabled = false;
     }
@@ -3645,7 +3678,9 @@ document.addEventListener('DOMContentLoaded', function() {
     setButtonToOpenMatch(card);
   }
 
-  function resetExpiredCard(card) {
+  function resetCardToNormalSeePrediction(card) {
+    clearCardTimers(card);
+
     const pred = card.querySelector(".prediction");
     const betBtn = getBetButton(card);
     const seeBtn = getSeePredictionButton(card);
@@ -3653,14 +3688,19 @@ document.addEventListener('DOMContentLoaded', function() {
     if (pred) {
       pred.style.display = "none";
       pred.style.opacity = "0";
+      pred.style.transform = "";
     }
 
     restoreBetButton(betBtn);
 
     if (seeBtn) {
+      saveOriginalSeeButton(seeBtn);
       seeBtn.style.display = "";
       seeBtn.disabled = false;
-      seeBtn.innerHTML = "🔒 SEE PREDICTION";
+      seeBtn.innerHTML = seeBtn.dataset.seeOrigHtml || "🔒 SEE PREDICTION";
+      seeBtn.style.background = seeBtn.dataset.seeOrigBg || "";
+      seeBtn.style.color = seeBtn.dataset.seeOrigColor || "";
+      seeBtn.style.border = seeBtn.dataset.seeOrigBorder || "";
       seeBtn.setAttribute("onclick", "unlockPrediction(this)");
     }
   }
@@ -3672,22 +3712,25 @@ document.addEventListener('DOMContentLoaded', function() {
     const pred = card.querySelector(".prediction");
     if (!pred) return;
 
-    // Already within 5-minute window: open directly without running ad
+    saveOriginalSeeButton(btn);
+
+    // Within 5-minute ad-free window: open prediction immediately without ad
     if (getUnlockExpiry(card) > 0) {
       openPredictionView(card, false);
       return;
     }
 
+    clearCardTimers(card);
     btn.disabled = true;
 
     const steps = [
       "🔐 Securing AI Connection.",
-      "📡 Syncing Match Data.",
+      "📡 Syncing Match Data...",
       "📊 Checking Team H2H.",
-      "⚽ Getting Factors.",
-      "🧠 Running Grok Analysis.",
-      "⚽ Analyzing Injuries.",
-      "🏆 Final Prediction."
+      "⚽ Getting Match Factors.",
+      "🧠 Running Grok AI Analysis.",
+      "⚽ Analyzing Injuries & Odds.",
+      "🏆 Preparing Final Prediction."
     ];
 
     let i = 0;
@@ -3695,53 +3738,60 @@ document.addEventListener('DOMContentLoaded', function() {
 
     if (typeof show_10317085 !== "function") {
       alert("Ad is loading. Please try again in a few seconds.");
-      btn.disabled = false;
-      btn.innerHTML = "🔒 SEE PREDICTION";
+      resetCardToNormalSeePrediction(card);
       return;
     }
 
-    show_10317085().then(function () {
-      const interval = setInterval(function () {
-        i++;
-        if (i < steps.length) {
-          btn.innerHTML = '<span class="ai-loader"></span> ' + steps[i];
-        } else {
-          clearInterval(interval);
-          setTimeout(function () {
-            openPredictionView(card, true);
-          }, 800);
-        }
-      }, 1800);
-    }).catch(function () {
-      alert("Ad failed. Please try again.");
-      btn.disabled = false;
-      btn.innerHTML = "🔒 SEE PREDICTION";
-    });
+    show_10317085()
+      .then(function () {
+        const stepInterval = setInterval(function () {
+          i++;
+          if (i < steps.length) {
+            btn.innerHTML = '<span class="ai-loader"></span> ' + steps[i];
+          } else {
+            clearInterval(stepInterval);
+            const revealTimeout = setTimeout(function () {
+              openPredictionView(card, true);
+            }, 800);
+            activeTimers.set(card, { stepInterval: null, revealTimeout: revealTimeout });
+          }
+        }, 1800);
+
+        activeTimers.set(card, { stepInterval: stepInterval, revealTimeout: null });
+      })
+      .catch(function () {
+        alert("Ad failed. Please try again.");
+        resetCardToNormalSeePrediction(card);
+      });
   };
 
   // Handle "Close Match" and "Open Match" clicks across all cards
-  document.addEventListener("click", function (e) {
-    const btn = e.target.closest(".buttons button");
-    if (!btn) return;
-    const card = btn.closest(".card");
-    if (!card) return;
+  document.addEventListener(
+    "click",
+    function (e) {
+      const btn = e.target.closest(".buttons button");
+      if (!btn) return;
+      const card = btn.closest(".card");
+      if (!card) return;
 
-    if (btn.dataset.mode === "close") {
-      e.preventDefault();
-      e.stopImmediatePropagation();
-      closePredictionView(card);
-    } else if (btn.dataset.mode === "open") {
-      e.preventDefault();
-      e.stopImmediatePropagation();
-      if (getUnlockExpiry(card) > 0) {
-        openPredictionView(card, false);
-      } else {
-        resetExpiredCard(card);
+      if (btn.dataset.mode === "close") {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        closePredictionView(card);
+      } else if (btn.dataset.mode === "open") {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        if (getUnlockExpiry(card) > 0) {
+          openPredictionView(card, false);
+        } else {
+          resetCardToNormalSeePrediction(card);
+        }
       }
-    }
-  }, true);
+    },
+    true
+  );
 
-  // Reset expired cards back to locked state once the 5-minute window passes
+  // Check every 1 second for 5-minute expiration so cards reset cleanly to normal See Prediction
   setInterval(function () {
     document.querySelectorAll(".card").forEach(function (card) {
       const key = getCardKey(card);
@@ -3752,12 +3802,12 @@ document.addEventListener('DOMContentLoaded', function() {
       if (!raw) return;
 
       const expiresAt = Number(raw);
-      if (expiresAt && Date.now() > expiresAt) {
+      if (!expiresAt || Date.now() >= expiresAt) {
         localStorage.removeItem(key);
-        resetExpiredCard(card);
+        resetCardToNormalSeePrediction(card);
       }
     });
-  }, 2000);
+  }, 1000);
 })();
 </script>
 
