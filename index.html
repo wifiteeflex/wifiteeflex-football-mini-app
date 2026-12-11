@@ -3507,67 +3507,223 @@ document.addEventListener('DOMContentLoaded', function() {
 </script>
 
 <script>
-/* ========== UNLOCK PREDICTION (Monetag) ========== */
-function unlockPrediction(btn) {
-  var card = btn.closest('.card');
-  if (!card) return;
+/* ========== UNLOCK -> CLOSE MATCH -> 5-MIN FREE REVEAL -> RESET ========== */
+(function initCardPredictionCycle() {
+  const UNLOCK_WINDOW_MS = 5 * 60 * 1000; // 5 minutes
+  const STORAGE_PREFIX = "pitchpulse_pred_unlock_";
 
-  var pred = card.querySelector('.prediction');
-  if (!pred) return;
-
-  btn.disabled = true;
-
-  var steps = [
-    "🔐 Securing AI Connection.",
-    "📡 Syncing Match Data...",
-    "📊 Checking Team H2H.",
-    "⚽ Getting Match Factors.",
-    "🧠 Running Grok AI Analysis.",
-    "⚽ Analyzing Injuries & Odds.",
-    "🏆 Preparing Final Prediction."
-  ];
-
-  var i = 0;
-  btn.innerHTML = '<span class="ai-loader"></span> ' + steps[0];
-
-  if (typeof show_10317085 !== 'function') {
-    alert('Ad is loading. Please try again in a few seconds.');
-    btn.disabled = false;
-    btn.innerHTML = '🔒 SEE PREDICTION';
-    return;
+  function getCardKey(card) {
+    if (!card.dataset.cardKey) {
+      const teams = Array.from(card.querySelectorAll(".team-name"))
+        .map((el) => el.textContent.trim())
+        .join("_");
+      const kickoff = card.querySelector(".minute")?.dataset.kickoff || card.querySelector(".minute")?.textContent.trim() || "";
+      const allCards = Array.from(document.querySelectorAll(".card"));
+      const idx = allCards.indexOf(card);
+      card.dataset.cardKey = STORAGE_PREFIX + idx + "_" + (teams || "match") + "_" + kickoff;
+    }
+    return card.dataset.cardKey;
   }
 
-  show_10317085().then(function() {
-    var interval = setInterval(function() {
-      i++;
-      if (i < steps.length) {
-        btn.innerHTML = '<span class="ai-loader"></span> ' + steps[i];
-      } else {
-        clearInterval(interval);
-
-        setTimeout(function() {
-          pred.style.display = 'flex';
-          pred.style.opacity = '0';
-          pred.style.transform = 'translateY(30px) scale(.90)';
-
-          requestAnimationFrame(function() {
-            pred.style.transition = 'all .7s cubic-bezier(.22,1,.36,1)';
-            pred.style.opacity = '1';
-            pred.style.transform = 'translateY(0) scale(1)';
-          });
-
-          setTimeout(function() {
-            btn.style.display = 'none';
-          }, 400);
-        }, 800);
+  function getUnlockExpiry(card) {
+    const key = getCardKey(card);
+    try {
+      const raw = localStorage.getItem(key);
+      if (!raw) return 0;
+      const expiresAt = Number(raw);
+      if (!expiresAt || Date.now() > expiresAt) {
+        localStorage.removeItem(key);
+        return 0;
       }
-    }, 1800);
-  }).catch(function() {
-    alert('Ad failed. Please try again.');
-    btn.disabled = false;
-    btn.innerHTML = '🔒 SEE PREDICTION';
-  });
-}
+      return expiresAt;
+    } catch (_) {
+      return 0;
+    }
+  }
+
+  function setUnlockExpiry(card) {
+    const key = getCardKey(card);
+    const expiresAt = Date.now() + UNLOCK_WINDOW_MS;
+    try {
+      localStorage.setItem(key, String(expiresAt));
+    } catch (_) {}
+    return expiresAt;
+  }
+
+  function getBetButton(card) {
+    return card.querySelector(".buttons .bet-btn") || card.querySelector(".buttons button:last-child");
+  }
+
+  function getSeePredictionButton(card) {
+    return Array.from(card.querySelectorAll(".buttons button")).find((btn) =>
+      /SEE PREDICTION/i.test(btn.textContent)
+    );
+  }
+
+  function saveOriginalBetButton(betBtn) {
+    if (!betBtn || betBtn.dataset.origSaved) return;
+    betBtn.dataset.origHtml = betBtn.innerHTML;
+    betBtn.dataset.origOnclick = betBtn.getAttribute("onclick") || "";
+    betBtn.dataset.origBg = betBtn.style.background || "";
+    betBtn.dataset.origColor = betBtn.style.color || "";
+    betBtn.dataset.origSaved = "1";
+  }
+
+  function restoreBetButton(betBtn) {
+    if (!betBtn || !betBtn.dataset.origSaved) return;
+    betBtn.dataset.mode = "";
+    betBtn.innerHTML = betBtn.dataset.origHtml;
+    betBtn.style.background = betBtn.dataset.origBg;
+    betBtn.style.color = betBtn.dataset.origColor;
+    if (betBtn.dataset.origOnclick) {
+      betBtn.setAttribute("onclick", betBtn.dataset.origOnclick);
+    } else {
+      betBtn.removeAttribute("onclick");
+    }
+  }
+
+  function setBetButtonToCloseMatch(card) {
+    const betBtn = getBetButton(card);
+    if (!betBtn) return;
+    saveOriginalBetButton(betBtn);
+    betBtn.dataset.mode = "close";
+    betBtn.removeAttribute("onclick");
+    betBtn.innerHTML = "✖ Close Match";
+    betBtn.style.background = "#991b1b";
+    betBtn.style.color = "#ffffff";
+  }
+
+  function revealPredictionBox(card, seeBtn, startFiveMinTimer) {
+    const pred = card.querySelector(".prediction");
+    if (!pred) return;
+
+    if (startFiveMinTimer) {
+      setUnlockExpiry(card);
+    }
+
+    if (seeBtn) {
+      seeBtn.style.display = "none";
+      seeBtn.disabled = false;
+    }
+
+    setBetButtonToCloseMatch(card);
+
+    pred.style.display = "flex";
+    pred.style.opacity = "0";
+    pred.style.transform = "translateY(30px) scale(.90)";
+
+    requestAnimationFrame(function () {
+      pred.style.transition = "all .7s cubic-bezier(.22,1,.36,1)";
+      pred.style.opacity = "1";
+      pred.style.transform = "translateY(0) scale(1)";
+    });
+  }
+
+  function closeMatchPrediction(card) {
+    const pred = card.querySelector(".prediction");
+    const betBtn = getBetButton(card);
+    const seeBtn = getSeePredictionButton(card);
+
+    if (pred) {
+      pred.style.display = "none";
+      pred.style.opacity = "0";
+    }
+
+    restoreBetButton(betBtn);
+
+    if (seeBtn) {
+      seeBtn.style.display = "";
+      seeBtn.disabled = false;
+      seeBtn.innerHTML = "🔒 SEE PREDICTION";
+    }
+  }
+
+  window.unlockPrediction = function (btn) {
+    const card = btn ? btn.closest(".card") : null;
+    if (!card) return;
+    if (card.closest("#matchesPage")) return;
+
+    const pred = card.querySelector(".prediction");
+    if (!pred) return;
+
+    // If still inside the 5-minute window, show prediction directly without an ad
+    if (getUnlockExpiry(card) > 0) {
+      revealPredictionBox(card, btn, false);
+      return;
+    }
+
+    btn.disabled = true;
+
+    const steps = [
+      "🔐 Securing AI Connection.",
+      "📡 Syncing Match Data...",
+      "📊 Checking Team H2H.",
+      "⚽ Getting Match Factors.",
+      "🧠 Running Grok AI Analysis.",
+      "⚽ Analyzing Injuries & Odds.",
+      "🏆 Preparing Final Prediction."
+    ];
+
+    let i = 0;
+    btn.innerHTML = '<span class="ai-loader"></span> ' + steps[0];
+
+    if (typeof show_10317085 !== "function") {
+      alert("Ad is loading. Please try again in a few seconds.");
+      btn.disabled = false;
+      btn.innerHTML = "🔒 SEE PREDICTION";
+      return;
+    }
+
+    show_10317085().then(function () {
+      const interval = setInterval(function () {
+        i++;
+        if (i < steps.length) {
+          btn.innerHTML = '<span class="ai-loader"></span> ' + steps[i];
+        } else {
+          clearInterval(interval);
+          setTimeout(function () {
+            revealPredictionBox(card, btn, true);
+          }, 800);
+        }
+      }, 1800);
+    }).catch(function () {
+      alert("Ad failed. Please try again.");
+      btn.disabled = false;
+      btn.innerHTML = "🔒 SEE PREDICTION";
+    });
+  };
+
+  // Handle "Close Match" clicks across all cards
+  document.addEventListener("click", function (e) {
+    const betBtn = e.target.closest(".buttons button");
+    if (!betBtn || betBtn.dataset.mode !== "close") return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    const card = betBtn.closest(".card");
+    if (card) closeMatchPrediction(card);
+  }, true);
+
+  // Periodically check 5-minute expiration so expired cards reset back to ad-required state
+  setInterval(function () {
+    document.querySelectorAll(".card").forEach(function (card) {
+      const key = getCardKey(card);
+      let raw = null;
+      try {
+        raw = localStorage.getItem(key);
+      } catch (_) {}
+      if (!raw) return;
+
+      const expiresAt = Number(raw);
+      if (expiresAt && Date.now() > expiresAt) {
+        localStorage.removeItem(key);
+        const betBtn = getBetButton(card);
+        if (betBtn && betBtn.dataset.mode === "close") {
+          closeMatchPrediction(card);
+        }
+      }
+    });
+  }, 2000);
+})();
 </script>
 
 <script>
