@@ -1497,128 +1497,33 @@ POWERED BY GROK ENGINE
 
 </div>
 
-<div class="tabs">
-
-<a class="tab active" href="https://omg10.com/4/7461956">
-⚽ All Matches
-</a>
-
-<a class="tab" href="https://omg10.com/4/7461956">
-🇺🇸 Premier League
-</a>
-
-<a class="tab" href="https://omg10.com/4/7461956">
-🇩🇪 Bundesliga
-</a>
-
-<a class="tab" href="https://omg10.com/4/7461956">
-🇮🇹 Serie A
-</a>
-
-<a class="tab" href="https://omg10.com/4/7461956">
-🇮🇹 Serie B
-</a>
-
-<a class="tab" href="https://omg10.com/4/7461956">
-🇪🇸 LaLiga
-</a>
-
-<a class="tab" href="https://omg10.com/4/7461956">
-🇫🇷 Ligue 1
-</a>
-
-<a class="tab" href="https://omg10.com/4/7461956">
-🇵🇹 Liga Portugal
-</a>
-
-<a class="tab" href="https://omg10.com/4/7461956">
-🇳🇱 Eredivisie
-</a>
-
-<a class="tab" href="https://omg10.com/4/7461956">
-🇧🇪 Belgian Pro League
-</a>
-
-<a class="tab" href="https://omg10.com/4/7461956">
-🇹🇷 Süper Lig
-</a>
-
-<a class="tab" href="https://omg10.com/4/7461956">
-🏴 Championship
-</a>
-
-<a class="tab" href="https://omg10.com/4/7461956">
-🇦🇹 Austrian Bundesliga
-</a>
-
-<a class="tab" href="https://omg10.com/4/7461956">
-🇨🇭 Swiss Super League
-</a>
-
-<a class="tab" href="https://omg10.com/4/7461956">
-🇬🇷 Greek Super League
-</a>
-
-<a class="tab" href="https://omg10.com/4/7461956">
-🇩🇰 Danish Superliga
-</a>
-
-<a class="tab" href="https://omg10.com/4/7461956">
-🇸🇪 Swedish Allsvenskan
-</a>
-
-<a class="tab" href="https://omg10.com/4/7461956">
-🇳🇴 Eliteserien
-</a>
-
-<a class="tab" href="https://omg10.com/4/7461956">
-🇵🇱 Ekstraklasa
-</a>
-
-<a class="tab" href="https://omg10.com/4/7461956">
-🏆 UEFA Champions League
-</a>
-
-<a class="tab" href="https://omg10.com/4/7461956">
-🌍 UEFA Europa League
-</a>
-
-<a class="tab" href="https://omg10.com/4/7461956">
-🌐 UEFA Conference League
-</a>
-
-<a class="tab" href="https://omg10.com/4/7461956">
-🌎 FIFA Club World Cup
-</a>
-
-<a class="tab" href="https://omg10.com/4/7461956">
-🏴 League One
-</a>
-
-<a class="tab" href="https://omg10.com/4/7461956">
-🏴 League Two
-</a>
-
-<a class="tab" href="https://omg10.com/4/7461956">
-🇧🇪 Belgian Pro League
-</a>
-
-<a class="tab" href="https://omg10.com/4/7461956">
-🏴 Scottish Premiership
-</a>
-
-<a class="tab" href="https://omg10.com/4/7461956">
-🇨🇭 Swiss Super League
-</a>
-
-<a class="tab" href="https://omg10.com/4/7461956">
-🇦🇹 Austrian Bundesliga
-</a>
-
-<a class="tab" href="https://omg10.com/4/7461956">
-🇬🇷 Greek Super League
-</a>
-
+<div class="tabs" id="leagueTabs">
+  <button type="button" class="tab active" data-league="all">⚽ All Matches</button>
+  <button type="button" class="tab" data-league="Premier League">🇺🇸 Premier League</button>
+  <button type="button" class="tab" data-league="Bundesliga">🇩🇪 Bundesliga</button>
+  <button type="button" class="tab" data-league="Serie A">🇮🇹 Serie A</button>
+  <button type="button" class="tab" data-league="Serie B">🇮🇹 Serie B</button>
+  <button type="button" class="tab" data-league="LaLiga">🇪🇸 LaLiga</button>
+  <button type="button" class="tab" data-league="Ligue 1">🇫🇷 Ligue 1</button>
+  <button type="button" class="tab" data-league="Liga Portugal">🇵🇹 Liga Portugal</button>
+  <button type="button" class="tab" data-league="Eredivisie">🇳🇱 Eredivisie</button>
+  <button type="button" class="tab" data-league="Belgian Pro League">🇧🇪 Belgian Pro League</button>
+  <button type="button" class="tab" data-league="Süper Lig">🇹🇷 Süper Lig</button>
+  <button type="button" class="tab" data-league="Championship">🏴 Championship</button>
+  <button type="button" class="tab" data-league="Austrian Bundesliga">🇦🇹 Austrian Bundesliga</button>
+  <button type="button" class="tab" data-league="Swiss Super League">🇨🇭 Swiss Super League</button>
+  <button type="button" class="tab" data-league="Greek Super League">🇬🇷 Greek Super League</button>
+  <button type="button" class="tab" data-league="Danish Superliga">🇩🇰 Danish Superliga</button>
+  <button type="button" class="tab" data-league="Swedish Allsvenskan">🇸🇪 Swedish Allsvenskan</button>
+  <button type="button" class="tab" data-league="Eliteserien">🇳🇴 Eliteserien</button>
+  <button type="button" class="tab" data-league="Ekstraklasa">🇵🇱 Ekstraklasa</button>
+  <button type="button" class="tab" data-league="UEFA Champions League">🏆 UEFA Champions League</button>
+  <button type="button" class="tab" data-league="UEFA Europa League">🌍 UEFA Europa League</button>
+  <button type="button" class="tab" data-league="UEFA Conference League">🌐 UEFA Conference League</button>
+  <button type="button" class="tab" data-league="FIFA Club World Cup">🌎 FIFA Club World Cup</button>
+  <button type="button" class="tab" data-league="League One">🏴 League One</button>
+  <button type="button" class="tab" data-league="League Two">🏴 League Two</button>
+  <button type="button" class="tab" data-league="Scottish Premiership">🏴 Scottish Premiership</button>
 </div>
 
 </div>
@@ -4604,6 +4509,105 @@ setInterval(() => {
   }
 
   window.addEventListener("load", applyUserProfile);
+})();
+</script>
+
+<script>
+/* ========== LEAGUE TABS MATCH CARD FILTER ========== */
+(function initLeagueTabs() {
+  const tabsContainer = document.getElementById("leagueTabs");
+  if (!tabsContainer) return;
+
+  function getCardLeagueText(card) {
+    const badge = card.querySelector(
+      ".hot, .rotating-hot, .rotating-bundesliga, .rotating-laliga, .rotating-seriea, .rotating-ligue1"
+    );
+    return badge ? badge.textContent.trim().toLowerCase() : "";
+  }
+
+  function ensureEmptyNotice() {
+    let notice = document.getElementById("leagueEmptyNotice");
+    if (!notice) {
+      notice = document.createElement("div");
+      notice.id = "leagueEmptyNotice";
+      notice.className = "card";
+      notice.style.display = "none";
+      notice.style.padding = "20px";
+      notice.style.textAlign = "center";
+      notice.innerHTML = `
+        <div id="leagueEmptyTitle" style="font-size:15px;font-weight:700;margin-bottom:8px;">No match cards in this league yet</div>
+        <div style="font-size:12px;color:#cbd5e1;margin-bottom:14px;">Switch back to All Matches to browse active predictions.</div>
+        <button type="button" id="resetAllMatchesBtn" style="padding:9px 16px;border-radius:10px;border:none;background:#16a34a;color:#fff;font-weight:700;cursor:pointer;">Show All Matches</button>
+      `;
+      const tipsBox = document.querySelector("#aiTipsPage .total-odds-box");
+      if (tipsBox) {
+        tipsBox.appendChild(notice);
+      }
+      notice.querySelector("#resetAllMatchesBtn").addEventListener("click", function () {
+        const allBtn = tabsContainer.querySelector('[data-league="all"]');
+        if (allBtn) allBtn.click();
+      });
+    }
+    return notice;
+  }
+
+  function filterByLeague(leagueName, clickedTab) {
+    tabsContainer.querySelectorAll(".tab").forEach((t) => t.classList.remove("active"));
+    if (clickedTab) clickedTab.classList.add("active");
+
+    // Open Today / Match cards page so cards are visible
+    if (typeof window.showPage === "function") {
+      const todayBtn = document.querySelector(".bottom-nav .grok-button");
+      window.showPage("aiTipsPage", todayBtn);
+    }
+
+    const normalized = String(leagueName || "all").trim().toLowerCase();
+    const cards = Array.from(document.querySelectorAll(".card")).filter(
+      (c) => c.id !== "leagueEmptyNotice"
+    );
+    const notice = ensureEmptyNotice();
+
+    let visibleCount = 0;
+
+    cards.forEach((card) => {
+      if (normalized === "all") {
+        card.style.display = "";
+        visibleCount++;
+        return;
+      }
+
+      const cardLeague = getCardLeagueText(card);
+      const matches =
+        cardLeague.includes(normalized) ||
+        (normalized === "laliga" && cardLeague.includes("spain laliga")) ||
+        (normalized === "serie a" && cardLeague.includes("italy serie a")) ||
+        (normalized === "ligue 1" && cardLeague.includes("france ligue 1")) ||
+        (normalized === "uefa champions league" && cardLeague.includes("uefa champions"));
+
+      if (matches) {
+        card.style.display = "";
+        visibleCount++;
+      } else {
+        card.style.display = "none";
+      }
+    });
+
+    if (visibleCount === 0 && normalized !== "all") {
+      const titleEl = notice.querySelector("#leagueEmptyTitle");
+      if (titleEl) titleEl.textContent = `No match cards for ${leagueName} yet`;
+      notice.style.display = "block";
+    } else {
+      notice.style.display = "none";
+    }
+  }
+
+  tabsContainer.addEventListener("click", function (e) {
+    const tab = e.target.closest(".tab");
+    if (!tab) return;
+    e.preventDefault();
+    const league = tab.getAttribute("data-league") || "all";
+    filterByLeague(league, tab);
+  });
 })();
 </script>
 
