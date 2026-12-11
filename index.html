@@ -3507,7 +3507,7 @@ document.addEventListener('DOMContentLoaded', function() {
 </script>
 
 <script>
-/* ========== ALL MATCH CARDS: UNLOCK -> CLOSE MATCH (KEEP PREDICTION VISIBLE) -> 5-MIN RESET ========== */
+/* ========== UNLOCK -> CLOSE MATCH (HIDE PRED) -> OPEN MATCH (SHOW PRED) -> 5-MIN RESET ========== */
 (function initCardPredictionCycle() {
   const UNLOCK_WINDOW_MS = 5 * 60 * 1000; // 5 minutes
   const STORAGE_PREFIX = "pitchpulse_pred_unlock_";
@@ -3585,7 +3585,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
   }
 
-  function setBetButtonToCloseMatch(card) {
+  function setButtonToCloseMatch(card) {
     const betBtn = getBetButton(card);
     if (!betBtn) return;
     saveOriginalBetButton(betBtn);
@@ -3597,15 +3597,21 @@ document.addEventListener('DOMContentLoaded', function() {
     betBtn.style.border = "1px solid #38bdf8";
   }
 
-  function showPredictionBox(pred) {
-    if (!pred) return;
-    pred.style.display = "flex";
-    pred.style.opacity = "1";
-    pred.style.transform = "translateY(0) scale(1)";
+  function setButtonToOpenMatch(card) {
+    const betBtn = getBetButton(card);
+    if (!betBtn) return;
+    saveOriginalBetButton(betBtn);
+    betBtn.dataset.mode = "open";
+    betBtn.removeAttribute("onclick");
+    betBtn.innerHTML = "Open Match";
+    betBtn.style.background = "#0f766e";
+    betBtn.style.color = "#f0fdfa";
+    betBtn.style.border = "1px solid #2dd4bf";
   }
 
-  function revealPredictionBox(card, seeBtn, startFiveMinTimer) {
+  function openPredictionView(card, startFiveMinTimer) {
     const pred = card.querySelector(".prediction");
+    const seeBtn = getSeePredictionButton(card);
     if (!pred) return;
 
     if (startFiveMinTimer) {
@@ -3617,45 +3623,26 @@ document.addEventListener('DOMContentLoaded', function() {
       seeBtn.disabled = false;
     }
 
-    setBetButtonToCloseMatch(card);
+    setButtonToCloseMatch(card);
 
     pred.style.display = "flex";
     pred.style.opacity = "0";
-    pred.style.transform = "translateY(30px) scale(.90)";
+    pred.style.transform = "translateY(20px) scale(.95)";
 
     requestAnimationFrame(function () {
-      pred.style.transition = "all .7s cubic-bezier(.22,1,.36,1)";
+      pred.style.transition = "all .45s cubic-bezier(.22,1,.36,1)";
       pred.style.opacity = "1";
       pred.style.transform = "translateY(0) scale(1)";
     });
   }
 
-  function markMatchClosedKeepPrediction(card) {
+  function closePredictionView(card) {
     const pred = card.querySelector(".prediction");
-    const betBtn = getBetButton(card);
-    const seeBtn = getSeePredictionButton(card);
-
-    // Keep prediction visible (or show it if currently hidden)
-    showPredictionBox(pred);
-
-    // Bring back See Prediction button; clicking it within 5 mins shows prediction directly
-    if (seeBtn) {
-      seeBtn.style.display = "";
-      seeBtn.disabled = false;
-      seeBtn.innerHTML = "🔒 SEE PREDICTION";
-      seeBtn.setAttribute("onclick", "unlockPrediction(this)");
+    if (pred) {
+      pred.style.display = "none";
+      pred.style.opacity = "0";
     }
-
-    // Style Close Match in a distinct professional slate-navy tone with sky border
-    if (betBtn) {
-      saveOriginalBetButton(betBtn);
-      betBtn.dataset.mode = "closed_state";
-      betBtn.removeAttribute("onclick");
-      betBtn.innerHTML = "✔ Closed";
-      betBtn.style.background = "#1e293b";
-      betBtn.style.color = "#7dd3fc";
-      betBtn.style.border = "1px solid #0284c7";
-    }
+    setButtonToOpenMatch(card);
   }
 
   function resetExpiredCard(card) {
@@ -3685,9 +3672,9 @@ document.addEventListener('DOMContentLoaded', function() {
     const pred = card.querySelector(".prediction");
     if (!pred) return;
 
-    // Within 5-minute window: skip ad and show prediction immediately
+    // Already within 5-minute window: open directly without running ad
     if (getUnlockExpiry(card) > 0) {
-      revealPredictionBox(card, btn, false);
+      openPredictionView(card, false);
       return;
     }
 
@@ -3695,12 +3682,12 @@ document.addEventListener('DOMContentLoaded', function() {
 
     const steps = [
       "🔐 Securing AI Connection.",
-      "📡 Syncing Match Data...",
+      "📡 Syncing Match Data.",
       "📊 Checking Team H2H.",
-      "⚽ Getting Match Factors.",
-      "🧠 Running Grok AI Analysis.",
-      "⚽ Analyzing Injuries & Odds.",
-      "🏆 Preparing Final Prediction."
+      "⚽ Getting Factors.",
+      "🧠 Running Grok Analysis.",
+      "⚽ Analyzing Injuries.",
+      "🏆 Final Prediction."
     ];
 
     let i = 0;
@@ -3721,7 +3708,7 @@ document.addEventListener('DOMContentLoaded', function() {
         } else {
           clearInterval(interval);
           setTimeout(function () {
-            revealPredictionBox(card, btn, true);
+            openPredictionView(card, true);
           }, 800);
         }
       }, 1800);
@@ -3732,17 +3719,29 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   };
 
-  // Handle "Close Match" click across Today and Weekend cards
+  // Handle "Close Match" and "Open Match" clicks across all cards
   document.addEventListener("click", function (e) {
-    const betBtn = e.target.closest(".buttons button");
-    if (!betBtn || betBtn.dataset.mode !== "close") return;
-    e.preventDefault();
-    e.stopImmediatePropagation();
-    const card = betBtn.closest(".card");
-    if (card) markMatchClosedKeepPrediction(card);
+    const btn = e.target.closest(".buttons button");
+    if (!btn) return;
+    const card = btn.closest(".card");
+    if (!card) return;
+
+    if (btn.dataset.mode === "close") {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      closePredictionView(card);
+    } else if (btn.dataset.mode === "open") {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      if (getUnlockExpiry(card) > 0) {
+        openPredictionView(card, false);
+      } else {
+        resetExpiredCard(card);
+      }
+    }
   }, true);
 
-  // Check every 2 seconds for 5-minute expiration across all cards
+  // Reset expired cards back to locked state once the 5-minute window passes
   setInterval(function () {
     document.querySelectorAll(".card").forEach(function (card) {
       const key = getCardKey(card);
