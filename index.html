@@ -4737,6 +4737,10 @@ setInterval(() => {
   if (!tabsContainer) return;
 
   function getCardLeagueText(card) {
+    const attrLeague = card.getAttribute("data-league");
+    if (attrLeague && attrLeague.trim()) {
+      return attrLeague.trim().toLowerCase();
+    }
     const badge = card.querySelector(
       ".hot, .rotating-hot, .rotating-bundesliga, .rotating-laliga, .rotating-seriea, .rotating-ligue1"
     );
@@ -4773,7 +4777,6 @@ setInterval(() => {
     tabsContainer.querySelectorAll(".tab").forEach((t) => t.classList.remove("active"));
     if (clickedTab) clickedTab.classList.add("active");
 
-    // Open Today / Match cards page so cards are visible
     if (typeof window.showPage === "function") {
       const todayBtn = document.querySelector(".bottom-nav .grok-button");
       window.showPage("aiTipsPage", todayBtn);
