@@ -2888,25 +2888,25 @@ Bournemouth
 <div id="homePage" class="page active">
 
 <div class="simple-profile">
+  <img id="userPhoto" src="" alt="Profile Photo" onclick="triggerAvatarUpload()" style="cursor:pointer;">
+  <input type="file" id="avatarFileInput" accept="image/*" style="display:none;" onchange="handleAvatarFileChange(event)">
 
-<img id="userPhoto" src="">
+  <div>
+    <h3>
+      Welcome <span id="userName">User</span>
+    </h3>
+    <p>
+      AI Football Predictions
+    </p>
+    <div style="margin-top:6px;display:flex;gap:6px;">
+      <button type="button" onclick="triggerAvatarUpload()" style="padding:4px 8px;border-radius:6px;border:1px solid rgba(255,255,255,0.2);background:#1f2937;color:#fff;font-size:11px;cursor:pointer;">Upload Photo</button>
+      <button type="button" onclick="resetAvatarPhoto()" style="padding:4px 8px;border-radius:6px;border:1px solid rgba(255,255,255,0.2);background:#1f2937;color:#fff;font-size:11px;cursor:pointer;">Reset</button>
+    </div>
+  </div>
 
-<div>
-<h3>
-Welcome <span id="userName">User</span>
-</h3>
-
-<p>
-AI Football Predictions
-</p>
-</div>
-
-<div class="coins">
-
-🪙 <span id="coinBalance"></span>
-
-</div>
-
+  <div class="coins">
+    🪙 <span id="coinBalance"></span>
+  </div>
 </div>
 
 <div class="simple-banner">
@@ -4805,6 +4805,130 @@ setInterval(() => {
         this.src = FALLBACK_AVATAR;
       };
       photoEl.src = user && user.photo_url ? user.photo_url : FALLBACK_AVATAR;
+    }
+
+    if (coinEl && coinEl.textContent.trim() === "") {
+      coinEl.textContent = "0";
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", applyUserProfile);
+  } else {
+    applyUserProfile();
+  }
+
+  window.addEventListener("load", applyUserProfile);
+})();
+</script>
+
+<script>
+/* ========== USER PROFILE (#userPhoto & #userName) + UPLOAD/RESET ========== */
+(function hydrateTelegramProfile() {
+  const CUSTOM_AVATAR_KEY = "pitchpulse_custom_avatar_dataurl";
+  const MAX_IMAGE_BYTES = 1.5 * 1024 * 1024;
+
+  const FALLBACK_AVATAR =
+    "data:image/svg+xml;utf8," +
+    encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80">
+        <rect width="80" height="80" rx="40" fill="#1e293b"/>
+        <circle cx="40" cy="31" r="14" fill="#4ade80"/>
+        <path d="M16 68c3-13 13-20 24-20s21 7 24 20" fill="#4ade80"/>
+      </svg>`
+    );
+
+  function getDefaultAvatarSrc() {
+    const tg = window.Telegram && window.Telegram.WebApp;
+    const user = tg && tg.initDataUnsafe ? tg.initDataUnsafe.user : null;
+    return user && user.photo_url ? user.photo_url : FALLBACK_AVATAR;
+  }
+
+  window.triggerAvatarUpload = function () {
+    const fileInput = document.getElementById("avatarFileInput");
+    if (fileInput) {
+      fileInput.value = "";
+      fileInput.click();
+    }
+  };
+
+  window.handleAvatarFileChange = function (event) {
+    const file = event && event.target && event.target.files ? event.target.files[0] : null;
+    if (!file) return;
+
+    if (!file.type || !file.type.startsWith("image/")) {
+      alert("Please choose a valid image file (PNG, JPG, WEBP).");
+      return;
+    }
+
+    if (file.size > MAX_IMAGE_BYTES) {
+      alert("Image is too large. Please choose an image under 1.5 MB.");
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = function () {
+      const result = typeof reader.result === "string" ? reader.result : "";
+      if (!result) return;
+
+      try {
+        localStorage.setItem(CUSTOM_AVATAR_KEY, result);
+      } catch (_) {
+        alert("Could not save image locally, but preview is updated.");
+      }
+
+      const photoEl = document.getElementById("userPhoto");
+      if (photoEl) {
+        photoEl.src = result;
+      }
+    };
+    reader.onerror = function () {
+      alert("Could not read that image. Please try another file.");
+    };
+    reader.readAsDataURL(file);
+  };
+
+  window.resetAvatarPhoto = function () {
+    try {
+      localStorage.removeItem(CUSTOM_AVATAR_KEY);
+    } catch (_) {}
+    const photoEl = document.getElementById("userPhoto");
+    if (photoEl) {
+      photoEl.src = getDefaultAvatarSrc();
+    }
+  };
+
+  function applyUserProfile() {
+    const nameEl = document.getElementById("userName");
+    const photoEl = document.getElementById("userPhoto");
+    const coinEl = document.getElementById("coinBalance");
+
+    const tg = window.Telegram && window.Telegram.WebApp;
+    const user = tg && tg.initDataUnsafe ? tg.initDataUnsafe.user : null;
+
+    if (nameEl) {
+      if (user) {
+        const fullName = [user.first_name, user.last_name]
+          .filter(Boolean)
+          .join(" ")
+          .trim();
+        nameEl.textContent = fullName || user.username || "Player";
+      } else {
+        nameEl.textContent = "Guest";
+      }
+    }
+
+    if (photoEl) {
+      let savedCustomPhoto = null;
+      try {
+        savedCustomPhoto = localStorage.getItem(CUSTOM_AVATAR_KEY);
+      } catch (_) {}
+
+      photoEl.onerror = function () {
+        this.onerror = null;
+        this.src = FALLBACK_AVATAR;
+      };
+      photoEl.src = savedCustomPhoto || getDefaultAvatarSrc();
     }
 
     if (coinEl && coinEl.textContent.trim() === "") {
