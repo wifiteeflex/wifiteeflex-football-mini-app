@@ -1837,7 +1837,7 @@ style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">
 <!-- TODAY 1 -->
 <!-- ========================= -->
 
-<div class="card ai-tip-card">
+<div class="card ai-tip-card" data-correct-score="2 - 1">
 
 <div class="card-top">
 
@@ -5846,28 +5846,48 @@ setInterval(() => {
   let adLoading = false;
   let countdownInterval = null;
 
-  function fallbackScoreFromCard(card) {
-    const tipText = (card.querySelector(".prediction")?.textContent || "").toLowerCase();
-    const oddsVal = parseFloat(card.querySelector(".odds-box strong")?.textContent || "1.5");
+  function getCorrectScoreForCard(card) {
+    // 1. Use your custom score if data-correct-score is set on the card
+    const customScore = (card.dataset.correctScore || "").trim();
+    if (customScore) return customScore;
 
-    if (tipText.includes("over 2.5")) return oddsVal < 1.6 ? "2 - 1" : "2 - 2";
-    if (tipText.includes("over 1.5")) return oddsVal < 1.5 ? "2 - 0" : "1 - 1";
-    if (tipText.includes("under 2.5")) return "1 - 0";
-    return "2 - 1";
+    // 2. Otherwise pick a varied score based on the card's prediction
+    const tipText = (card.querySelector(".prediction")?.textContent || "").toLowerCase();
+
+    let pool;
+    if (tipText.includes("under 2.5") || tipText.includes("under 1.5")) {
+      pool = ["1 - 0", "0 - 1", "1 - 1", "2 - 0", "0 - 2"];
+    } else if (tipText.includes("over 2.5")) {
+      pool = ["2 - 1", "1 - 2", "3 - 1", "1 - 3", "2 - 2", "3 - 0"];
+    } else if (tipText.includes("btts") || tipText.includes("both teams")) {
+      pool = ["2 - 1", "1 - 2", "1 - 1", "2 - 2", "3 - 1"];
+    } else {
+      pool = ["2 - 0", "2 - 1", "1 - 0", "1 - 1", "1 - 2", "3 - 1"];
+    }
+
+    return pool[Math.floor(Math.random() * pool.length)];
   }
 
   function loadMatchCardIntoModal() {
-    const cards = Array.from(document.querySelectorAll(".card.ai-tip-card"));
-    if (!cards.length) return false;
+    const allCards = Array.from(document.querySelectorAll(".card.ai-tip-card"));
+    if (!allCards.length) return false;
 
-    const chosen = cards[Math.floor(Math.random() * cards.length)];
+    const todaysCards = allCards.filter((card) => {
+      const badgeText = (card.querySelector(".upcoming-badge")?.textContent || "").trim().toUpperCase();
+      const minuteText = (card.querySelector(".minute")?.textContent || "").trim().toLowerCase();
+      return badgeText.includes("TODAY") || minuteText.startsWith("today");
+    });
+
+    const pool = todaysCards.length ? todaysCards : allCards;
+    const chosen = pool[Math.floor(Math.random() * pool.length)];
+
     const teamEls = Array.from(chosen.querySelectorAll(".team-name"));
     const homeTeam = teamEls[0]?.textContent.trim() || "Home";
     const awayTeam = teamEls[1]?.textContent.trim() || "Away";
     const league = chosen.querySelector(".hot")?.textContent.trim() || "Matchday";
     const kickoff = chosen.querySelector(".minute")?.textContent.trim() || "";
     const confidence = chosen.querySelector(".confidence-wrap .percent")?.textContent.trim();
-    const score = (chosen.dataset.correctScore || "").trim() || fallbackScoreFromCard(chosen);
+    const score = getCorrectScoreForCard(chosen);
 
     titleEl.textContent = `${homeTeam} vs ${awayTeam}`;
     metaEl.textContent = [league, kickoff, confidence ? `${confidence}% AI` : ""]
