@@ -5826,16 +5826,9 @@ setInterval(() => {
 
 <script>
 (function () {
-  const DELAY_MS = 3000; // 1 minute in app before modal appears
-  const STEP_INTERVAL_MS = 2150; // ~15 seconds across 7 steps before reveal
-
-  const REVEAL_STEPS = [
-    "📡 Syncing correct Score...",
-    "📊 Reading Both Team.",
-    "🧠 Running Grok AI Analysis.",
-    "⚽ Analyzing Match details.",
-    "🏆 Preparing Final Scores."
-  ];
+  const INITIAL_DELAY_MS = 300000; // 5 minutes before first appearance (set to 3000 to test)
+  const REPEAT_INTERVAL_MS = 300000; // Reappear every 5 minutes
+  const REWARD_SECONDS = 15; // 15-second wait after ad before score reveals
 
   const modal = document.getElementById("csModal");
   const bgVideo = document.getElementById("csBgVideo");
@@ -5848,18 +5841,17 @@ setInterval(() => {
   const metaEl = document.getElementById("csLeagueMeta");
   const scoreEl = document.getElementById("csScoreValue");
 
-  let dismissed = false;
   let unlocked = false;
-  let runningSequence = false;
+  let countingDown = false;
   let adLoading = false;
-  let stepTimer = null;
+  let countdownInterval = null;
+  let repeatTimer = null;
+  let lastMatchKey = "";
 
   function getCorrectScoreForCard(card) {
-    // 1. Use your custom score if data-correct-score is set on the card
     const customScore = (card.dataset.correctScore || "").trim();
     if (customScore) return customScore;
 
-    // 2. Otherwise pick a varied score based on the card's prediction
     const tipText = (card.querySelector(".prediction")?.textContent || "").toLowerCase();
 
     let pool;
@@ -5876,6 +5868,21 @@ setInterval(() => {
     return pool[Math.floor(Math.random() * pool.length)];
   }
 
+  function pickDifferentCard(pool) {
+    if (pool.length <= 1) return pool[0];
+
+    const candidates = pool.filter((card, idx) => {
+      const teamEls = Array.from(card.querySelectorAll(".team-name"));
+      const h = teamEls[0]?.textContent.trim() || "Home";
+      const a = teamEls[1]?.textContent.trim() || "Away";
+      const key = `${idx}:${h} vs ${a}`;
+      return key !== lastMatchKey;
+    });
+
+    const source = candidates.length ? candidates : pool;
+    return source[Math.floor(Math.random() * source.length)];
+  }
+
   function loadMatchCardIntoModal() {
     const allCards = Array.from(document.querySelectorAll(".card.ai-tip-card"));
     if (!allCards.length) return false;
@@ -5887,7 +5894,8 @@ setInterval(() => {
     });
 
     const pool = todaysCards.length ? todaysCards : allCards;
-    const chosen = pool[Math.floor(Math.random() * pool.length)];
+    const chosen = pickDifferentCard(pool);
+    const chosenIndex = allCards.indexOf(chosen);
 
     const teamEls = Array.from(chosen.querySelectorAll(".team-name"));
     const homeTeam = teamEls[0]?.textContent.trim() || "Home";
@@ -5897,6 +5905,8 @@ setInterval(() => {
     const confidence = chosen.querySelector(".confidence-wrap .percent")?.textContent.trim();
     const score = getCorrectScoreForCard(chosen);
 
+    lastMatchKey = `${chosenIndex}:${homeTeam} vs ${awayTeam}`;
+
     titleEl.textContent = `${homeTeam} vs ${awayTeam}`;
     metaEl.textContent = [league, kickoff, confidence ? `${confidence}% AI` : ""]
       .filter(Boolean)
@@ -5905,16 +5915,40 @@ setInterval(() => {
     return true;
   }
 
-  function stopSequence() {
-    if (stepTimer) {
-      clearTimeout(stepTimer);
-      stepTimer = null;
+  function stopTimer() {
+    if (countdownInterval) {
+      clearInterval(countdownInterval);
+      countdownInterval = null;
     }
-    runningSequence = false;
+    countingDown = false;
+  }
+
+  function resetModalStateForNewCycle() {
+    stopTimer();
+    adLoading = false;
+    unlocked = false;
+    scoreBox.classList.add("cs-locked");
+    lockHint.textContent = "Tap below to trigger ad & reveal score";
+    revealBtn.disabled = false;
+    revealBtn.textContent = "Unlock Correct Score";
+  }
+
+  function openModalCycle() {
+    if (!modal || modal.classList.contains("is-open")) return;
+    resetModalStateForNewCycle();
+    if (!loadMatchCardIntoModal()) return;
+
+    modal.classList.add("is-open");
+    modal.setAttribute("aria-hidden", "false");
+    if (bgVideo) {
+      bgVideo.style.opacity = "1";
+      bgVideo.currentTime = 0;
+      bgVideo.play().catch(() => {});
+    }
   }
 
   function closeModal() {
-    stopSequence();
+    stopTimer();
     adLoading = false;
     if (bgVideo) bgVideo.pause();
     modal.classList.remove("is-open");
@@ -5922,63 +5956,60 @@ setInterval(() => {
   }
 
   function revealScoreNow() {
-    stopSequence();
+    stopTimer();
     unlocked = true;
     if (bgVideo) {
       bgVideo.pause();
       bgVideo.style.opacity = "0";
     }
     scoreBox.classList.remove("cs-locked");
-    lockHint.textContent = "Ad completed \u2022 Correct score unlocked";
+    lockHint.textContent = "Reward completed \u2022 Correct score unlocked";
     revealBtn.disabled = false;
     revealBtn.textContent = "Done";
   }
 
-  function startAnalysisSequence() {
-    if (runningSequence || unlocked) return;
-    runningSequence = true;
+  function start15SecondRewardCountdown() {
+    if (countingDown || unlocked) return;
+    countingDown = true;
     revealBtn.disabled = true;
 
-    let index = 0;
+    let remaining = REWARD_SECONDS;
+    revealBtn.textContent = `Wait ${remaining}s to unlock...`;
+    lockHint.textContent = `Ad finished \u2022 Finalizing in ${remaining}s`;
 
-    function nextStep() {
-      if (dismissed || unlocked) return;
+    countdownInterval = setInterval(() => {
+      remaining -= 1;
 
-      if (index < REVEAL_STEPS.length) {
-        const currentMessage = REVEAL_STEPS[index];
-        revealBtn.textContent = currentMessage;
-        lockHint.textContent = currentMessage;
-        index += 1;
-        stepTimer = setTimeout(nextStep, STEP_INTERVAL_MS);
+      if (remaining > 0) {
+        revealBtn.textContent = `Wait ${remaining}s to unlock...`;
+        lockHint.textContent = `Ad finished \u2022 Finalizing in ${remaining}s`;
       } else {
         revealScoreNow();
       }
-    }
-
-    nextStep();
+    }, 1000);
   }
 
-  function triggerRewardedInterstitialThenSequence() {
+  function triggerRewardedInterstitialThenCountdown() {
     if (typeof window.show_10317085 !== "function") {
-      lockHint.textContent = "Ad SDK not ready \u2022 Starting analysis...";
-      startAnalysisSequence();
+      lockHint.textContent = "Ad SDK not ready \u2022 Starting timer...";
+      start15SecondRewardCountdown();
       return;
     }
 
     adLoading = true;
     revealBtn.disabled = true;
     revealBtn.textContent = "Loading ad...";
-    lockHint.textContent = "Watch the ad to run AI prediction check";
+    lockHint.textContent = "Watch the ad to start the 15s unlock timer";
 
     window.show_10317085()
       .then(() => {
         adLoading = false;
-        if (dismissed || unlocked) return;
-        startAnalysisSequence();
+        if (unlocked) return;
+        start15SecondRewardCountdown();
       })
       .catch(() => {
         adLoading = false;
-        if (dismissed || unlocked) return;
+        if (unlocked) return;
         revealBtn.disabled = false;
         revealBtn.textContent = "Unlock Correct Score";
         lockHint.textContent = "Ad closed or unavailable \u2022 Tap Unlock to try again";
@@ -5986,18 +6017,13 @@ setInterval(() => {
   }
 
   setTimeout(() => {
-    if (!dismissed && !unlocked && loadMatchCardIntoModal()) {
-      modal.classList.add("is-open");
-      modal.setAttribute("aria-hidden", "false");
-      if (bgVideo) {
-        bgVideo.style.opacity = "1";
-        bgVideo.play().catch(() => {});
-      }
-    }
-  }, DELAY_MS);
+    openModalCycle();
+    repeatTimer = setInterval(() => {
+      openModalCycle();
+    }, REPEAT_INTERVAL_MS);
+  }, INITIAL_DELAY_MS);
 
   closeBtn.addEventListener("click", () => {
-    dismissed = true;
     closeModal();
   });
 
@@ -6006,9 +6032,9 @@ setInterval(() => {
       closeModal();
       return;
     }
-    if (adLoading || runningSequence) return;
+    if (adLoading || countingDown) return;
 
-    triggerRewardedInterstitialThenSequence();
+    triggerRewardedInterstitialThenCountdown();
   });
 })();
 </script>
