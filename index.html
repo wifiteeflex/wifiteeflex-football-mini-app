@@ -5827,7 +5827,15 @@ setInterval(() => {
 <script>
 (function () {
   const DELAY_MS = 3000; // 1 minute in app before modal appears
-  const REWARD_SECONDS = 15; // 15-second wait after ad before score reveals
+  const STEP_INTERVAL_MS = 2150; // ~15 seconds across 7 steps before reveal
+
+  const REVEAL_STEPS = [
+    "📡 Syncing correct Score...",
+    "📊 Reading Both Team.",
+    "🧠 Running Grok AI Analysis.",
+    "⚽ Analyzing Match details.",
+    "🏆 Preparing Final Scores."
+  ];
 
   const modal = document.getElementById("csModal");
   const bgVideo = document.getElementById("csBgVideo");
@@ -5842,9 +5850,9 @@ setInterval(() => {
 
   let dismissed = false;
   let unlocked = false;
-  let countingDown = false;
+  let runningSequence = false;
   let adLoading = false;
-  let countdownInterval = null;
+  let stepTimer = null;
 
   function getCorrectScoreForCard(card) {
     // 1. Use your custom score if data-correct-score is set on the card
@@ -5897,16 +5905,16 @@ setInterval(() => {
     return true;
   }
 
-  function stopTimer() {
-    if (countdownInterval) {
-      clearInterval(countdownInterval);
-      countdownInterval = null;
+  function stopSequence() {
+    if (stepTimer) {
+      clearTimeout(stepTimer);
+      stepTimer = null;
     }
-    countingDown = false;
+    runningSequence = false;
   }
 
   function closeModal() {
-    stopTimer();
+    stopSequence();
     adLoading = false;
     if (bgVideo) bgVideo.pause();
     modal.classList.remove("is-open");
@@ -5914,56 +5922,59 @@ setInterval(() => {
   }
 
   function revealScoreNow() {
-    stopTimer();
+    stopSequence();
     unlocked = true;
     if (bgVideo) {
       bgVideo.pause();
       bgVideo.style.opacity = "0";
     }
     scoreBox.classList.remove("cs-locked");
-    lockHint.textContent = "Reward completed \u2022 Correct score unlocked";
+    lockHint.textContent = "Ad completed \u2022 Correct score unlocked";
     revealBtn.disabled = false;
     revealBtn.textContent = "Done";
   }
 
-  function start15SecondRewardCountdown() {
-    if (countingDown || unlocked) return;
-    countingDown = true;
+  function startAnalysisSequence() {
+    if (runningSequence || unlocked) return;
+    runningSequence = true;
     revealBtn.disabled = true;
 
-    let remaining = REWARD_SECONDS;
-    revealBtn.textContent = `Wait ${remaining}s to unlock...`;
-    lockHint.textContent = `Ad finished \u2022 Finalizing in ${remaining}s`;
+    let index = 0;
 
-    countdownInterval = setInterval(() => {
-      remaining -= 1;
+    function nextStep() {
+      if (dismissed || unlocked) return;
 
-      if (remaining > 0) {
-        revealBtn.textContent = `Wait ${remaining}s to unlock...`;
-        lockHint.textContent = `Ad finished \u2022 Finalizing in ${remaining}s`;
+      if (index < REVEAL_STEPS.length) {
+        const currentMessage = REVEAL_STEPS[index];
+        revealBtn.textContent = currentMessage;
+        lockHint.textContent = currentMessage;
+        index += 1;
+        stepTimer = setTimeout(nextStep, STEP_INTERVAL_MS);
       } else {
         revealScoreNow();
       }
-    }, 1000);
+    }
+
+    nextStep();
   }
 
-  function triggerRewardedInterstitialThenCountdown() {
+  function triggerRewardedInterstitialThenSequence() {
     if (typeof window.show_10317085 !== "function") {
-      lockHint.textContent = "Ad SDK not ready \u2022 Starting timer...";
-      start15SecondRewardCountdown();
+      lockHint.textContent = "Ad SDK not ready \u2022 Starting analysis...";
+      startAnalysisSequence();
       return;
     }
 
     adLoading = true;
     revealBtn.disabled = true;
     revealBtn.textContent = "Loading ad...";
-    lockHint.textContent = "Watch the ad to start the 15s unlock timer";
+    lockHint.textContent = "Watch the ad to run AI prediction check";
 
     window.show_10317085()
       .then(() => {
         adLoading = false;
         if (dismissed || unlocked) return;
-        start15SecondRewardCountdown();
+        startAnalysisSequence();
       })
       .catch(() => {
         adLoading = false;
@@ -5995,9 +6006,9 @@ setInterval(() => {
       closeModal();
       return;
     }
-    if (adLoading || countingDown) return;
+    if (adLoading || runningSequence) return;
 
-    triggerRewardedInterstitialThenCountdown();
+    triggerRewardedInterstitialThenSequence();
   });
 })();
 </script>
