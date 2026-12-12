@@ -1410,6 +1410,129 @@ body.home-locked {
   color: #ffffff;
 }
 
+.cs-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(10, 14, 23, 0.92);
+  backdrop-filter: blur(6px);
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.cs-overlay.is-open {
+  display: flex;
+}
+
+.cs-card {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  background: #141b2d;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 18px;
+  padding: 26px 20px 22px;
+  color: #ffffff;
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+}
+
+.cs-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cs-close:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.cs-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #3D195B, #FF2882);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  margin-bottom: 12px;
+}
+
+.cs-title {
+  margin: 0 0 6px;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.25;
+  color: #ffffff;
+}
+
+.cs-meta {
+  margin: 0;
+  font-size: 13px;
+  color: #94a3b8;
+}
+
+.cs-score-box {
+  margin: 18px 0;
+  padding: 18px 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.cs-score-box.cs-locked #csScoreValue {
+  filter: blur(8px);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#csScoreValue {
+  display: block;
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #ffffff;
+  transition: filter 0.25s ease;
+}
+
+.cs-lock-hint {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+  color: #cbd5e1;
+}
+
+.cs-reveal-btn {
+  width: 100%;
+  padding: 13px 16px;
+  border: none;
+  border-radius: 12px;
+  background: #0373FF;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cs-reveal-btn:hover {
+  opacity: 0.94;
+}
+
 </style>
 <meta name="viewport"
 content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
@@ -1456,6 +1579,28 @@ content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable
       <span id="splash-status">Syncing matchday feed...</span>
       <button type="button" class="skip-btn" id="skip-splash-btn">Enter →</button>
     </div>
+  </div>
+</div>
+
+<!-- ========================================== -->
+<!-- 1-MINUTE CORRECT SCORE POPUP (COPY & PASTE) -->
+<!-- ========================================== -->
+<div id="csModal" class="cs-overlay" aria-hidden="true" role="dialog" aria-modal="true">
+  <div class="cs-card">
+    <button id="csCloseBtn" class="cs-close" type="button" aria-label="Close popup">&times;</button>
+
+    <div class="cs-badge">CORRECT SCORE PICK</div>
+    <h2 id="csMatchTitle" class="cs-title">Jagiellonia vs Crystal Palace</h2>
+    <p id="csLeagueMeta" class="cs-meta">UEFA Champions &bull; Today 18:47 &bull; 89% AI</p>
+
+    <div id="csScoreBox" class="cs-score-box cs-locked">
+      <span id="csScoreValue">1 - 2</span>
+      <span id="csLockHint" class="cs-lock-hint">Tap below to trigger ad &amp; reveal score</span>
+    </div>
+
+    <button id="csRevealBtn" class="cs-reveal-btn" type="button">
+      Unlock Correct Score
+    </button>
   </div>
 </div>
 
@@ -5665,6 +5810,95 @@ setInterval(() => {
     e.preventDefault();
     const league = tab.getAttribute("data-league") || "all";
     filterByLeague(league, tab);
+  });
+})();
+</script>
+
+<script>
+(function () {
+  const DELAY_MS = 60000; // 1 minute (60,000 ms) inside the app
+  const modal = document.getElementById("csModal");
+  const closeBtn = document.getElementById("csCloseBtn");
+  const revealBtn = document.getElementById("csRevealBtn");
+  const scoreBox = document.getElementById("csScoreBox");
+  const lockHint = document.getElementById("csLockHint");
+
+  const titleEl = document.getElementById("csMatchTitle");
+  const metaEl = document.getElementById("csLeagueMeta");
+  const scoreEl = document.getElementById("csScoreValue");
+
+  let dismissed = false;
+  let unlocked = false;
+
+  function fallbackScoreFromCard(card) {
+    const tipText = (card.querySelector(".prediction")?.textContent || "").toLowerCase();
+    const oddsVal = parseFloat(card.querySelector(".odds-box strong")?.textContent || "1.5");
+
+    if (tipText.includes("over 2.5")) return oddsVal < 1.6 ? "2 - 1" : "2 - 2";
+    if (tipText.includes("over 1.5")) return oddsVal < 1.5 ? "2 - 0" : "1 - 1";
+    if (tipText.includes("under 2.5")) return "1 - 0";
+    return "2 - 1";
+  }
+
+  function loadMatchCardIntoModal() {
+    const cards = Array.from(document.querySelectorAll(".card.ai-tip-card"));
+    if (!cards.length) return false;
+
+    const chosen = cards[Math.floor(Math.random() * cards.length)];
+
+    const teamEls = Array.from(chosen.querySelectorAll(".team-name"));
+    const homeTeam = teamEls[0]?.textContent.trim() || "Home";
+    const awayTeam = teamEls[1]?.textContent.trim() || "Away";
+    const league = chosen.querySelector(".hot")?.textContent.trim() || "Matchday";
+    const kickoff = chosen.querySelector(".minute")?.textContent.trim() || "";
+    const confidence = chosen.querySelector(".confidence-wrap .percent")?.textContent.trim();
+
+    const score = (chosen.dataset.correctScore || "").trim() || fallbackScoreFromCard(chosen);
+
+    titleEl.textContent = `${homeTeam} vs ${awayTeam}`;
+    metaEl.textContent = [league, kickoff, confidence ? `${confidence}% AI` : ""]
+      .filter(Boolean)
+      .join(" \u2022 ");
+    scoreEl.textContent = score;
+    return true;
+  }
+
+  function closeModal() {
+    modal.classList.remove("is-open");
+    modal.setAttribute("aria-hidden", "true");
+  }
+
+  function triggerMonetagOnclick() {
+    // Put your Monetag onclick / direct link call here before revealing the score
+    // Example:
+    // window.open("https://omg10.com/4/7461956", "_blank", "noopener,noreferrer");
+  }
+
+  // Show popup only after 1 minute inside the app
+  setTimeout(() => {
+    if (!dismissed && !unlocked && loadMatchCardIntoModal()) {
+      modal.classList.add("is-open");
+      modal.setAttribute("aria-hidden", "false");
+    }
+  }, DELAY_MS);
+
+  // X cancel button closes immediately without forcing an ad
+  closeBtn.addEventListener("click", () => {
+    dismissed = true;
+    closeModal();
+  });
+
+  // Trigger Monetag onclick first, then reveal the score
+  revealBtn.addEventListener("click", () => {
+    if (!unlocked) {
+      triggerMonetagOnclick();
+      unlocked = true;
+      scoreBox.classList.remove("cs-locked");
+      lockHint.textContent = "Correct score unlocked";
+      revealBtn.textContent = "Done";
+    } else {
+      closeModal();
+    }
   });
 })();
 </script>
