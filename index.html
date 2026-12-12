@@ -1414,9 +1414,16 @@ body.home-locked {
   display: none;
   position: fixed;
   inset: 0;
+  width: 100vw;
+  height: 100vh;
   z-index: 9999;
-  background: rgba(10, 14, 23, 0.92);
-  backdrop-filter: blur(6px);
+  /* Full popup screen background image + dark gradient overlay */
+  background-image:
+    linear-gradient(180deg, rgba(10, 14, 23, 0.72) 0%, rgba(10, 14, 23, 0.92) 100%),
+    url("https://i.imgur.com/SuIsWfl.jpeg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
   align-items: center;
   justify-content: center;
   padding: 20px;
@@ -1430,14 +1437,10 @@ body.home-locked {
   position: relative;
   width: 100%;
   max-width: 400px;
-  /* Dark gradient overlay + full card background image */
-  background-image:
-    linear-gradient(180deg, rgba(10, 14, 23, 0.72) 0%, rgba(10, 14, 23, 0.92) 100%),
-    url("https://i.imgur.com/SuIsWfl.jpeg");
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(20, 27, 45, 0.88);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 18px;
   padding: 26px 20px 22px;
   color: #ffffff;
@@ -5823,8 +5826,11 @@ setInterval(() => {
 
 <script>
 (function () {
-  const DELAY_MS = 3000; // 1 minute (60,000 ms) inside the app
+  const DELAY_MS = 60000; // 1 minute in app before modal appears
+  const REWARD_SECONDS = 15; // 15-second wait before score reveals
+
   const modal = document.getElementById("csModal");
+  const bgVideo = document.getElementById("csBgVideo");
   const closeBtn = document.getElementById("csCloseBtn");
   const revealBtn = document.getElementById("csRevealBtn");
   const scoreBox = document.getElementById("csScoreBox");
@@ -5836,6 +5842,8 @@ setInterval(() => {
 
   let dismissed = false;
   let unlocked = false;
+  let countingDown = false;
+  let countdownInterval = null;
 
   function fallbackScoreFromCard(card) {
     const tipText = (card.querySelector(".prediction")?.textContent || "").toLowerCase();
@@ -5852,14 +5860,12 @@ setInterval(() => {
     if (!cards.length) return false;
 
     const chosen = cards[Math.floor(Math.random() * cards.length)];
-
     const teamEls = Array.from(chosen.querySelectorAll(".team-name"));
     const homeTeam = teamEls[0]?.textContent.trim() || "Home";
     const awayTeam = teamEls[1]?.textContent.trim() || "Away";
     const league = chosen.querySelector(".hot")?.textContent.trim() || "Matchday";
     const kickoff = chosen.querySelector(".minute")?.textContent.trim() || "";
     const confidence = chosen.querySelector(".confidence-wrap .percent")?.textContent.trim();
-
     const score = (chosen.dataset.correctScore || "").trim() || fallbackScoreFromCard(chosen);
 
     titleEl.textContent = `${homeTeam} vs ${awayTeam}`;
@@ -5870,42 +5876,90 @@ setInterval(() => {
     return true;
   }
 
+  function stopTimer() {
+    if (countdownInterval) {
+      clearInterval(countdownInterval);
+      countdownInterval = null;
+    }
+    countingDown = false;
+  }
+
   function closeModal() {
+    stopTimer();
+    if (bgVideo) bgVideo.pause();
     modal.classList.remove("is-open");
     modal.setAttribute("aria-hidden", "true");
   }
 
-  function triggerMonetagOnclick() {
-    // Put your Monetag onclick / direct link call here before revealing the score
+  function runOnclickInterstitial() {
+    // 1. Put your Monetag onclick / direct link call right here
     // Example:
     // window.open("https://omg10.com/4/7461956", "_blank", "noopener,noreferrer");
+    // Or if Monetag gave you a global function, call it here.
   }
 
-  // Show popup only after 1 minute inside the app
+  function revealScoreNow() {
+    stopTimer();
+    unlocked = true;
+    if (bgVideo) {
+      bgVideo.pause();
+      bgVideo.style.opacity = "0";
+    }
+    scoreBox.classList.remove("cs-locked");
+    lockHint.textContent = "Ad completed \u2022 Correct score unlocked";
+    revealBtn.disabled = false;
+    revealBtn.textContent = "Done";
+  }
+
+  function start15SecondRewardCountdown() {
+    if (countingDown || unlocked) return;
+    countingDown = true;
+    revealBtn.disabled = true;
+
+    let remaining = REWARD_SECONDS;
+    revealBtn.textContent = `Wait ${remaining}s to unlock...`;
+    lockHint.textContent = `Complete the ${REWARD_SECONDS}s ad step (${remaining}s left)`;
+
+    countdownInterval = setInterval(() => {
+      remaining -= 1;
+
+      if (remaining > 0) {
+        revealBtn.textContent = `Wait ${remaining}s to unlock...`;
+        lockHint.textContent = `Complete the ${REWARD_SECONDS}s ad step (${remaining}s left)`;
+      } else {
+        revealScoreNow();
+      }
+    }, 1000);
+  }
+
+  // Show popup after 1 minute in the app
   setTimeout(() => {
     if (!dismissed && !unlocked && loadMatchCardIntoModal()) {
       modal.classList.add("is-open");
       modal.setAttribute("aria-hidden", "false");
+      if (bgVideo) {
+        bgVideo.style.opacity = "1";
+        bgVideo.play().catch(() => {});
+      }
     }
   }, DELAY_MS);
 
-  // X cancel button closes immediately without forcing an ad
+  // X cancel button closes immediately
   closeBtn.addEventListener("click", () => {
     dismissed = true;
     closeModal();
   });
 
-  // Trigger Monetag onclick first, then reveal the score
+  // Unlock button: onclick interstitial first -> 15s countdown -> reveal score
   revealBtn.addEventListener("click", () => {
-    if (!unlocked) {
-      triggerMonetagOnclick();
-      unlocked = true;
-      scoreBox.classList.remove("cs-locked");
-      lockHint.textContent = "Correct score unlocked";
-      revealBtn.textContent = "Done";
-    } else {
+    if (unlocked) {
       closeModal();
+      return;
     }
+    if (countingDown) return;
+
+    runOnclickInterstitial();
+    start15SecondRewardCountdown();
   });
 })();
 </script>
