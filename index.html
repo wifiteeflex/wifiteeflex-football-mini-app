@@ -2746,7 +2746,6 @@ Smart football analysis powered by Grok
 
 </div>
 
-
 <div class="simple-card">
 
     <h2>🏆 Daily 2 odds</h2>
@@ -4401,14 +4400,18 @@ const CODE_DURATION = 10 * 60 * 1000;
 const STORAGE_KEY = "footballDailyBooking";
 
 let dailyRewardData = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+let isAdLoading = false;
 
 function saveDailyData() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(dailyRewardData));
 }
 
 function handleDailyBooking() {
+  if (isAdLoading) return;
+
   var now = Date.now();
   var text = document.getElementById('dailyRewardText');
+  var box = document.getElementById('dailyRewardBox');
   if (!text) return;
 
   if (dailyRewardData) {
@@ -4424,9 +4427,11 @@ function handleDailyBooking() {
     return;
   }
 
+  isAdLoading = true;
+  if (box) box.style.pointerEvents = 'none';
   text.textContent = 'LOADING AD...';
 
-  Promise.resolve(window.show_10317085())
+  Promise.resolve(window.show_10317085('pop'))
     .then(function() {
       var claimTime = Date.now();
       dailyRewardData = {
@@ -4440,6 +4445,10 @@ function handleDailyBooking() {
     .catch(function() {
       text.textContent = 'GET CODE';
       alert('Please complete the advertisement to unlock your code.');
+    })
+    .finally(function() {
+      isAdLoading = false;
+      if (box) box.style.pointerEvents = 'auto';
     });
 }
 
@@ -4461,6 +4470,11 @@ function copyBookingCode() {
 function updateDailyReward() {
   var text = document.getElementById('dailyRewardText');
   if (!text) return;
+
+  if (isAdLoading) {
+    text.textContent = 'LOADING AD...';
+    return;
+  }
 
   var now = Date.now();
 
