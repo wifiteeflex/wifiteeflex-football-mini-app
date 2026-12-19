@@ -1693,7 +1693,9 @@ POWERED BY GROK ENGINE
     TODAY MATCH PREDICTIONS
 </div>
 
-<!-- UPCOMING CARD 1 -->
+<!-- ========================= -->
+<!-- TODAY 1 -->
+<!-- ========================= -->
 
 <div class="card ai-tip-card" data-correct-score="2 - 1">
 
@@ -1789,9 +1791,9 @@ style="background:#3b3b3b;color:#d1d5db;cursor:pointer;animation:none;">
 💬 LIVE CHAT
 </button>
 
-<button class="watch lock-countdown" disabled
-style="background:#1E293B;color:#FFFFFF;cursor:not-allowed;">
-🔒 OPEN IN <span class="countdown" style="color:#FFFFFF;">5d 00h 00m 00s</span>
+<button class="watch" onclick="unlockPrediction(this)"
+style="background:#16a34a;color:#ffffff;cursor:pointer;">
+🔒 SEE PREDICTION
 </button>
 
 <button class="watch bet-btn" type="button"
@@ -2954,87 +2956,55 @@ style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">
 
 <div id="earnPage" class="page">
 
-<div class="vote-balance">
-  <div class="balance-info">
-    
-    <span class="label">Your daily reward</span>
-
-    <h2 class="usd">
-      $<span id="usdBalance">359</span>
-    </h2>
-
-    <p class="naira">
-      ≈ ₦<span id="nairaBalance">534,185</span>
-    </p>
-
-    <!-- PROFIT TODAY -->
-    <div class="profit">
-      💰 COMING SOON: <span id="Coming soon">+0.00</span>
+  <div class="vote-balance">
+    <div class="balance-info">
+      <span class="label">Matchday AI Pass</span>
+      <h2 class="usd"><span id="streakCount">0</span>-Day Streak</h2>
+      <p class="naira">Unlock bonus score cards &amp; compare with the crowd</p>
+      <div class="profit">
+        ⚡ Next Boost: <span id="boostStatus">Ready (2m cycle)</span>
+      </div>
     </div>
-
+    <div class="coin-icon">⚡</div>
   </div>
 
-  <div class="coin-icon">🪙</div>
-</div>
-
-<div class="vote-widget">
-
-  <div class="vote-header">
-    <div>
-      <h3>🔥$150 NEXT HOT VOTE</h3>
-      <p>Get correctly and withdraw rewards</p>
+  <div class="vote-widget">
+    <div class="vote-header">
+      <div>
+        <h3>🎯 CROWD VS AI PICK</h3>
+        <p>Vote to see live community sentiment</p>
+      </div>
+      <span class="vote-badge">LIVE</span>
     </div>
 
-    <span class="vote-badge">🔥 HOT</span>
-  </div>
-
-<div class="vote-info">
-  <span class="vote-date">📅 13/12 15:00</span>
-</div>
-
-  <div class="vote-match">
-
-    <div class="vote-team">
-      <img src="https://s.sporty.net/common/main/res/f26fb30eb018ee320992fb547ae5c96e.png">
-      <p>Arsenal</p>
+    <div class="vote-info">
+      <span class="vote-date">⚽ Featured Matchday Poll</span>
     </div>
 
-    <div class="vote-vs" style="font-weight: 900; font-size: 32px;">VS</div>
-
-    <div class="vote-team">
-      <img src="https://s.sporty.net/common/main/res/79111db9b222681556b23702a70ef825.png">
-      <p>Bournemouth</p>
+    <div class="vote-match">
+      <div class="vote-team">
+        <img src="https://s.sporty.net/common/main/res/f26fb30eb018ee320992fb547ae5c96e.png" alt="Arsenal">
+        <p>Arsenal</p>
+      </div>
+      <div class="vote-vs" style="font-weight: 900; font-size: 32px;">VS</div>
+      <div class="vote-team">
+        <img src="https://s.sporty.net/common/main/res/79111db9b222681556b23702a70ef825.png" alt="Bournemouth">
+        <p>Bournemouth</p>
+      </div>
     </div>
 
+    <div class="vote-odds">
+      AI Model Lean: <b>Home / Over 1.5</b>
+    </div>
+
+    <div class="vote-question">Who gets the result?</div>
+
+    <div class="vote-options">
+      <button onclick="castVote('Arsenal')">Arsenal</button>
+      <button onclick="castVote('Draw')">Draw</button>
+      <button onclick="castVote('Bournemouth')">Bournemouth</button>
+    </div>
   </div>
-
-  <div class="vote-odds">
-    Odds <b>5.61</b>
-  </div>
-
-<div class="vote-question">
-Who will win?
-</div>
-
-<div class="vote-options">
-
-<button onclick="castVote('Arsenal')">
-Arsenal
-</button>
-
-
-<button onclick="castVote('Draw')">
-Draw
-</button>
-
-
-<button onclick="castVote('Bournemouth')">
-Bournemouth
-</button>
-
-</div>
-
-</div>
 
 </div>
 
