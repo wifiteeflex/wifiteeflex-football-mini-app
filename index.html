@@ -3124,7 +3124,7 @@ style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">
     <div class="live-embed-header">
       <div>
         <h3>📺 LIVE MATCH HUB</h3>
-        <p id="liveMatchTitle">SportyTV — Sevilla vs Racing Santander</p>
+        <p id="liveMatchTitle">Live Football — Feed 1</p>
       </div>
       <span class="live-pill">● LIVE</span>
     </div>
@@ -3138,8 +3138,8 @@ style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">
     <div class="embed-frame-wrap">
       <iframe
         id="liveEmbedFrame"
-        src="https://www.youtube.com/embed/KMKc2ITPi08?autoplay=1&mute=1"
-        title="LIVE | Sevilla vs Racing Santander | LaLiga | SportyTV"
+        src=""
+        title="Live Football Embed"
         referrerpolicy="strict-origin-when-cross-origin"
         allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
         allowfullscreen
@@ -3148,8 +3148,8 @@ style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">
     </div>
 
     <div class="embed-footer">
-      <span id="embedStatusNote">YouTube live embed active.</span>
-      <a id="externalStreamLink" href="http://www.youtube.com/watch?v=KMKc2ITPi08" target="_blank" rel="noopener noreferrer">
+      <span id="embedStatusNote">Live football feed active.</span>
+      <a id="externalStreamLink" href="https://uplcm.com/4/7461956" target="_blank" rel="noopener noreferrer">
         Open External ↗
       </a>
     </div>
@@ -5928,26 +5928,33 @@ updateDailyStreak();
 </script>
 
 <script>
+// 1) Paste your real Monetag Direct Link here
+const MONETAG_DIRECT_LINK = 'https://uplcm.com/4/7461956';
+
+// 2) Paste a YouTube ID (e.g. 'KMKc2ITPi08') OR a full embed URL ('https://...') in each feed
 const STREAMS = {
   yt: {
-    title: 'SportyTV — Sevilla vs Racing Santander',
-    embed: 'https://www.youtube.com/embed/KMKc2ITPi08?autoplay=1&mute=1',
-    ext: 'http://www.youtube.com/watch?v=KMKc2ITPi08',
-    note: 'YouTube live embed active.'
+    title: 'Sevilla VS Racing',
+    source: 'KMKc2ITPi08',
+    note: 'Sevilla VS Racing.'
   },
   alt: {
-    title: 'Backup Stream Source',
-    embed: 'https://www.youtube.com/embed/live_stream?channel=UCwu87p766uwEyzG1p8dEMlg',
-    ext: 'https://www.youtube.com/channel/UCwu87p766uwEyzG1p8dEMlg',
-    note: 'Channel fallback — tap Open External if offline.'
+    title: 'South VS Black — Feed 2',
+    source: '2QJPYWOjobw',
+    note: 'Southampton VS Blackburn.'
   },
   tracker: {
-    title: 'Live Stats & Pitch Tracker',
-    embed: 'about:blank',
-    ext: 'https://www.flashscore.com',
-    note: 'Zero-block fallback for matchdays.'
+    title: 'Man City VS Hull city',
+    source: 'NIV-uwciibc',
+    note: 'Man City VS Hull city.'
   }
 };
+
+function resolveEmbedSrc(source) {
+  if (!source || source.startsWith('PASTE_')) return 'about:blank';
+  if (/^https?:\/\//i.test(source)) return source;
+  return `https://www.youtube.com/embed/${encodeURIComponent(source)}?autoplay=1&mute=1`;
+}
 
 function switchStream(key, btn) {
   const item = STREAMS[key];
@@ -5957,8 +5964,8 @@ function switchStream(key, btn) {
   if (btn) btn.classList.add('active');
 
   document.getElementById('liveMatchTitle').textContent = item.title;
-  document.getElementById('liveEmbedFrame').src = item.embed;
-  document.getElementById('externalStreamLink').href = item.ext;
+  document.getElementById('liveEmbedFrame').src = resolveEmbedSrc(item.source);
+  document.getElementById('externalStreamLink').href = MONETAG_DIRECT_LINK;
   document.getElementById('embedStatusNote').textContent = item.note;
 }
 
@@ -5989,6 +5996,7 @@ function handleSeePrediction() {
 }
 
 updateDailyStreak();
+switchStream('yt', document.querySelector('.stream-tab.active'));
 </script>
 
 </body>
