@@ -6186,5 +6186,25 @@ const REWARD_SECONDS = 5; // 5-second wait after ad before score reveals
 })();
 </script>
 
+<script>
+function updateDailyStreak() {
+  const today = new Date().toDateString();
+  const lastVisit = localStorage.getItem('ai_last_visit');
+  let streak = parseInt(localStorage.getItem('ai_streak') || '0', 10);
+
+  if (lastVisit !== today) {
+    const yesterday = new Date(Date.now() - 86400000).toDateString();
+    streak = (lastVisit === yesterday) ? streak + 1 : 1;
+    localStorage.setItem('ai_streak', streak);
+    localStorage.setItem('ai_last_visit', today);
+  }
+
+  const el = document.getElementById('streakCount');
+  if (el) el.textContent = streak;
+}
+
+updateDailyStreak();
+</script>
+
 </body>
 </html>
