@@ -1516,6 +1516,138 @@ body.home-locked {
   opacity: 0.94;
 }
 
+.live-embed-card {
+  margin-top: 14px;
+  padding: 14px;
+  border-radius: 16px;
+  background: #141821;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+
+.live-embed-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.live-embed-header h3 {
+  margin: 0;
+  font-size: 15px;
+}
+
+.live-embed-header p {
+  margin: 2px 0 0;
+  font-size: 12px;
+  opacity: 0.75;
+}
+
+.live-pill {
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(239, 68, 68, 0.18);
+  color: #f87171;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.stream-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.stream-tab {
+  flex: 1;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #1d2330;
+  color: #cbd5e1;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.stream-tab.active {
+  background: #7f1d1d;
+  border-color: #ef4444;
+  color: #ffffff;
+}
+
+.embed-frame-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #0b0e14;
+}
+
+.embed-frame-wrap iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.embed-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  font-size: 12px;
+}
+
+.embed-footer a {
+  color: #60a5fa;
+  text-decoration: none;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.prediction-cta-wrap {
+  margin-top: 14px;
+  display: flex;
+  justify-content: center;
+}
+
+.see-prediction-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 12px 24px;
+  border: 1px solid rgba(239, 68, 68, 0.55);
+  border-radius: 16px;
+  background: linear-gradient(180deg, #7f1d1d 0%, #5c1414 100%);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 14px;
+  line-height: 1.15;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.blink-red {
+  animation: redPredictionBlink 1.2s ease-in-out infinite;
+}
+
+@keyframes redPredictionBlink {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.8), 0 0 14px rgba(220, 38, 38, 0.55);
+    filter: brightness(1);
+  }
+  50% {
+    box-shadow: 0 0 0 9px rgba(239, 68, 68, 0), 0 0 24px rgba(239, 68, 68, 0.9);
+    filter: brightness(1.18);
+  }
+}
+
 </style>
 <meta name="viewport"
 content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
@@ -1791,9 +1923,9 @@ style="background:#3b3b3b;color:#d1d5db;cursor:pointer;animation:none;">
 💬 LIVE CHAT
 </button>
 
-<button type="button" class="see-prediction-btn blink-red">
-  <span class="lock-icon">🔒</span>
-  <span>SEE<br>PREDICTION</span>
+<button class="watch blink-red" onclick="unlockPrediction(this)"
+style="color:#ffffff;cursor:pointer;">
+🔒 SEE PREDICTION
 </button>
 
 <button class="watch bet-btn" type="button"
@@ -1904,9 +2036,9 @@ style="background:#3b3b3b;color:#d1d5db;cursor:pointer;animation:none;">
 💬 LIVE CHAT
 </button>
 
-<button class="watch lock-countdown" disabled
-style="background:#1E293B;color:#FFFFFF;cursor:not-allowed;">
-🔒 OPEN IN <span class="countdown" style="color:#FFFFFF;">5d 00h 00m 00s</span>
+<button class="watch blink-red" onclick="unlockPrediction(this)"
+style="color:#ffffff;cursor:pointer;">
+🔒 SEE PREDICTION
 </button>
 
 <button class="watch bet-btn" type="button"
@@ -1919,7 +2051,9 @@ style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">
 
 </div>
 
-<!-- UPCOMING CARD 3-->
+<!-- ========================= -->
+<!-- TODAY 3 -->
+<!-- ========================= -->
 
 <div class="card ai-tip-card" data-correct-score="2 - 1">
 
@@ -2015,9 +2149,9 @@ style="background:#3b3b3b;color:#d1d5db;cursor:pointer;animation:none;">
 💬 LIVE CHAT
 </button>
 
-<button class="watch lock-countdown" disabled
-style="background:#1E293B;color:#FFFFFF;cursor:not-allowed;">
-🔒 OPEN IN <span class="countdown" style="color:#FFFFFF;">5d 00h 00m 00s</span>
+<button class="watch blink-red" onclick="unlockPrediction(this)"
+style="color:#ffffff;cursor:pointer;">
+🔒 SEE PREDICTION
 </button>
 
 <button class="watch bet-btn" type="button"
@@ -2030,7 +2164,9 @@ style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">
 
 </div>
 
-<!-- UPCOMING CARD 4-->
+<!-- ========================= -->
+<!-- TODAY 4 -->
+<!-- ========================= -->
 
 <div class="card ai-tip-card" data-correct-score="1 - 2">
 
@@ -2126,9 +2262,9 @@ style="background:#3b3b3b;color:#d1d5db;cursor:pointer;animation:none;">
 💬 LIVE CHAT
 </button>
 
-<button class="watch lock-countdown" disabled
-style="background:#1E293B;color:#FFFFFF;cursor:not-allowed;">
-🔒 OPEN IN <span class="countdown" style="color:#FFFFFF;">5d 00h 00m 00s</span>
+<button class="watch blink-red" onclick="unlockPrediction(this)"
+style="color:#ffffff;cursor:pointer;">
+🔒 SEE PREDICTION
 </button>
 
 <button class="watch bet-btn" type="button"
@@ -2141,7 +2277,9 @@ style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">
 
 </div>
 
-<!-- UPCOMING CARD 5-->
+<!-- ========================= -->
+<!-- TODAY 5 -->
+<!-- ========================= -->
 
 <div class="card ai-tip-card" data-correct-score="2 - 3">
 
@@ -2237,9 +2375,9 @@ style="background:#3b3b3b;color:#d1d5db;cursor:pointer;animation:none;">
 💬 LIVE CHAT
 </button>
 
-<button class="watch lock-countdown" disabled
-style="background:#1E293B;color:#FFFFFF;cursor:not-allowed;">
-🔒 OPEN IN <span class="countdown" style="color:#FFFFFF;">5d 00h 00m 00s</span>
+<button class="watch blink-red" onclick="unlockPrediction(this)"
+style="color:#ffffff;cursor:pointer;">
+🔒 SEE PREDICTION
 </button>
 
 <button class="watch bet-btn" type="button"
@@ -2252,7 +2390,9 @@ style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">
 
 </div>
 
-<!-- UPCOMING CARD 6-->
+<!-- ========================= -->
+<!-- TODAY 6 -->
+<!-- ========================= -->
 
 <div class="card ai-tip-card" data-correct-score="2 - 1">
 
@@ -2348,9 +2488,9 @@ style="background:#3b3b3b;color:#d1d5db;cursor:pointer;animation:none;">
 💬 LIVE CHAT
 </button>
 
-<button class="watch lock-countdown" disabled
-style="background:#1E293B;color:#FFFFFF;cursor:not-allowed;">
-🔒 OPEN IN <span class="countdown" style="color:#FFFFFF;">5d 00h 00m 00s</span>
+<button class="watch blink-red" onclick="unlockPrediction(this)"
+style="color:#ffffff;cursor:pointer;">
+🔒 SEE PREDICTION
 </button>
 
 <button class="watch bet-btn" type="button"
@@ -2363,7 +2503,9 @@ style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">
 
 </div>
 
-<!-- UPCOMING CARD 7-->
+<!-- ========================= -->
+<!-- TODAY 7 -->
+<!-- ========================= -->
 
 <div class="card ai-tip-card" data-correct-score="1 - 2">
 
@@ -2459,9 +2601,9 @@ style="background:#3b3b3b;color:#d1d5db;cursor:pointer;animation:none;">
 💬 LIVE CHAT
 </button>
 
-<button class="watch lock-countdown" disabled
-style="background:#1E293B;color:#FFFFFF;cursor:not-allowed;">
-🔒 OPEN IN <span class="countdown" style="color:#FFFFFF;">5d 00h 00m 00s</span>
+<button class="watch blink-red" onclick="unlockPrediction(this)"
+style="color:#ffffff;cursor:pointer;">
+🔒 SEE PREDICTION
 </button>
 
 <button class="watch bet-btn" type="button"
@@ -2474,7 +2616,9 @@ style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">
 
 </div>
 
-<!-- UPCOMING CARD 8-->
+<!-- ========================= -->
+<!-- TODAY 8 -->
+<!-- ========================= -->
 
 <div class="card ai-tip-card" data-correct-score="1 - 2">
 
@@ -2570,9 +2714,9 @@ style="background:#3b3b3b;color:#d1d5db;cursor:pointer;animation:none;">
 💬 LIVE CHAT
 </button>
 
-<button class="watch lock-countdown" disabled
-style="background:#1E293B;color:#FFFFFF;cursor:not-allowed;">
-🔒 OPEN IN <span class="countdown" style="color:#FFFFFF;">5d 00h 00m 00s</span>
+<button class="watch blink-red" onclick="unlockPrediction(this)"
+style="color:#ffffff;cursor:pointer;">
+🔒 SEE PREDICTION
 </button>
 
 <button class="watch bet-btn" type="button"
@@ -2585,7 +2729,9 @@ style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">
 
 </div>
 
-<!-- UPCOMING CARD 9-->
+<!-- ========================= -->
+<!-- TODAY 9 -->
+<!-- ========================= -->
 
 <div class="card ai-tip-card" data-correct-score="2 - 1">
 
@@ -2681,9 +2827,9 @@ style="background:#3b3b3b;color:#d1d5db;cursor:pointer;animation:none;">
 💬 LIVE CHAT
 </button>
 
-<button class="watch lock-countdown" disabled
-style="background:#1E293B;color:#FFFFFF;cursor:not-allowed;">
-🔒 OPEN IN <span class="countdown" style="color:#FFFFFF;">5d 00h 00m 00s</span>
+<button class="watch blink-red" onclick="unlockPrediction(this)"
+style="color:#ffffff;cursor:pointer;">
+🔒 SEE PREDICTION
 </button>
 
 <button class="watch bet-btn" type="button"
@@ -2696,7 +2842,9 @@ style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">
 
 </div>
 
-<!-- UPCOMING CARD 10-->
+<!-- ========================= -->
+<!-- TODAY 10 -->
+<!-- ========================= -->
 
 <div class="card ai-tip-card" data-correct-score="1 - 2">
 
@@ -2792,9 +2940,9 @@ style="background:#3b3b3b;color:#d1d5db;cursor:pointer;animation:none;">
 💬 LIVE CHAT
 </button>
 
-<button class="watch lock-countdown" disabled
-style="background:#1E293B;color:#FFFFFF;cursor:not-allowed;">
-🔒 OPEN IN <span class="countdown" style="color:#FFFFFF;">5d 00h 00m 00s</span>
+<button class="watch blink-red" onclick="unlockPrediction(this)"
+style="color:#ffffff;cursor:pointer;">
+🔒 SEE PREDICTION
 </button>
 
 <button class="watch bet-btn" type="button"
@@ -2807,7 +2955,9 @@ style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">
 
 </div>
 
-<!-- UPCOMING CARD 11-->
+<!-- ========================= -->
+<!-- TODAY 11 -->
+<!-- ========================= -->
 
 <div class="card ai-tip-card" data-correct-score="3 - 2">
 
@@ -2903,9 +3053,9 @@ style="background:#3b3b3b;color:#d1d5db;cursor:pointer;animation:none;">
 💬 LIVE CHAT
 </button>
 
-<button class="watch lock-countdown" disabled
-style="background:#1E293B;color:#FFFFFF;cursor:not-allowed;">
-🔒 OPEN IN <span class="countdown" style="color:#FFFFFF;">5d 00h 00m 00s</span>
+<button class="watch blink-red" onclick="unlockPrediction(this)"
+style="color:#ffffff;cursor:pointer;">
+🔒 SEE PREDICTION
 </button>
 
 <button class="watch bet-btn" type="button"
@@ -2955,14 +3105,14 @@ style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">
 
 </div>
 </div>
-
+<!-- ==================== EARN PAGE (STREAK + LIVE EMBED) ==================== -->
 <div id="earnPage" class="page">
 
   <div class="vote-balance">
     <div class="balance-info">
       <span class="label">Matchday AI Pass</span>
       <h2 class="usd"><span id="streakCount">0</span>-Day Streak</h2>
-      <p class="naira">Unlock bonus score cards &amp; compare with the crowd</p>
+      <p class="naira">Keep your streak &amp; catch live match coverage</p>
       <div class="profit">
         ⚡ Next Boost: <span id="boostStatus">Ready (2m cycle)</span>
       </div>
@@ -2970,42 +3120,47 @@ style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">
     <div class="coin-icon">⚡</div>
   </div>
 
-  <div class="vote-widget">
-    <div class="vote-header">
+  <div class="live-embed-card">
+    <div class="live-embed-header">
       <div>
-        <h3>🎯 CROWD VS AI PICK</h3>
-        <p>Vote to see live community sentiment</p>
+        <h3>📺 LIVE MATCH HUB</h3>
+        <p id="liveMatchTitle">SportyTV — Sevilla vs Racing Santander</p>
       </div>
-      <span class="vote-badge">LIVE</span>
+      <span class="live-pill">● LIVE</span>
     </div>
 
-    <div class="vote-info">
-      <span class="vote-date">⚽ Featured Matchday Poll</span>
+    <div class="stream-tabs">
+      <button type="button" class="stream-tab active" onclick="switchStream('yt', this)">Feed 1 (YT)</button>
+      <button type="button" class="stream-tab" onclick="switchStream('alt', this)">Feed 2 (Alt)</button>
+      <button type="button" class="stream-tab" onclick="switchStream('tracker', this)">Match Center</button>
     </div>
 
-    <div class="vote-match">
-      <div class="vote-team">
-        <img src="https://s.sporty.net/common/main/res/f26fb30eb018ee320992fb547ae5c96e.png" alt="Arsenal">
-        <p>Arsenal</p>
-      </div>
-      <div class="vote-vs" style="font-weight: 900; font-size: 32px;">VS</div>
-      <div class="vote-team">
-        <img src="https://s.sporty.net/common/main/res/79111db9b222681556b23702a70ef825.png" alt="Bournemouth">
-        <p>Bournemouth</p>
-      </div>
+    <div class="embed-frame-wrap">
+      <iframe
+        id="liveEmbedFrame"
+        src="https://www.youtube.com/embed/KMKc2ITPi08?autoplay=1&mute=1"
+        title="LIVE | Sevilla vs Racing Santander | LaLiga | SportyTV"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+        allowfullscreen
+        loading="lazy">
+      </iframe>
     </div>
 
-    <div class="vote-odds">
-      AI Model Lean: <b>Home / Over 1.5</b>
+    <div class="embed-footer">
+      <span id="embedStatusNote">YouTube live embed active.</span>
+      <a id="externalStreamLink" href="http://www.youtube.com/watch?v=KMKc2ITPi08" target="_blank" rel="noopener noreferrer">
+        Open External ↗
+      </a>
     </div>
+  </div>
 
-    <div class="vote-question">Who gets the result?</div>
-
-    <div class="vote-options">
-      <button onclick="castVote('Arsenal')">Arsenal</button>
-      <button onclick="castVote('Draw')">Draw</button>
-      <button onclick="castVote('Bournemouth')">Bournemouth</button>
-    </div>
+  <!-- Optional: Red Blinking SEE PREDICTION Button (move to your match card footer if preferred) -->
+  <div class="prediction-cta-wrap">
+    <button type="button" id="seePredictionBtn" class="see-prediction-btn blink-red" onclick="handleSeePrediction()">
+      <span class="lock-icon">🔒</span>
+      <span>SEE<br>PREDICTION</span>
+    </button>
   </div>
 
 </div>
@@ -6203,6 +6358,70 @@ function updateDailyStreak() {
 
   const el = document.getElementById('streakCount');
   if (el) el.textContent = streak;
+}
+
+updateDailyStreak();
+</script>
+
+<script>
+const STREAMS = {
+  yt: {
+    title: 'SportyTV — Sevilla vs Racing Santander',
+    embed: 'https://www.youtube.com/embed/KMKc2ITPi08?autoplay=1&mute=1',
+    ext: 'http://www.youtube.com/watch?v=KMKc2ITPi08',
+    note: 'YouTube live embed active.'
+  },
+  alt: {
+    title: 'Backup Stream Source',
+    embed: 'https://www.youtube.com/embed/live_stream?channel=UCwu87p766uwEyzG1p8dEMlg',
+    ext: 'https://www.youtube.com/channel/UCwu87p766uwEyzG1p8dEMlg',
+    note: 'Channel fallback — tap Open External if offline.'
+  },
+  tracker: {
+    title: 'Live Stats & Pitch Tracker',
+    embed: 'about:blank',
+    ext: 'https://www.flashscore.com',
+    note: 'Zero-block fallback for matchdays.'
+  }
+};
+
+function switchStream(key, btn) {
+  const item = STREAMS[key];
+  if (!item) return;
+
+  document.querySelectorAll('.stream-tab').forEach(el => el.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+
+  document.getElementById('liveMatchTitle').textContent = item.title;
+  document.getElementById('liveEmbedFrame').src = item.embed;
+  document.getElementById('externalStreamLink').href = item.ext;
+  document.getElementById('embedStatusNote').textContent = item.note;
+}
+
+function updateDailyStreak() {
+  const today = new Date().toDateString();
+  const lastVisit = localStorage.getItem('ai_last_visit');
+  let streak = parseInt(localStorage.getItem('ai_streak') || '0', 10);
+
+  if (lastVisit !== today) {
+    const yesterday = new Date(Date.now() - 86400000).toDateString();
+    streak = (lastVisit === yesterday) ? streak + 1 : 1;
+    localStorage.setItem('ai_streak', streak);
+    localStorage.setItem('ai_last_visit', today);
+  }
+
+  const el = document.getElementById('streakCount');
+  if (el) el.textContent = streak;
+}
+
+function handleSeePrediction() {
+  const btn = document.getElementById('seePredictionBtn');
+  if (typeof show_10317085 === 'function') {
+    show_10317085();
+  }
+  if (btn) {
+    btn.classList.remove('blink-red');
+  }
 }
 
 updateDailyStreak();
