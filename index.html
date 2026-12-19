@@ -3132,7 +3132,7 @@ style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">
     <div class="stream-tabs">
       <button type="button" class="stream-tab active" onclick="switchStream('yt', this)">Feed 1 (YT)</button>
       <button type="button" class="stream-tab" onclick="switchStream('alt', this)">Feed 2 (Alt)</button>
-      <button type="button" class="stream-tab" onclick="switchStream('tracker', this)">Match Center</button>
+      <button type="button" class="stream-tab" onclick="switchStream('tracker', this)">Feed 3 (Stv)</button>
     </div>
 
     <div class="embed-frame-wrap">
@@ -5183,7 +5183,7 @@ setInterval(updateMatchClocks, 1000);
 // Format: DD Month YYYY at HH:MM
 // Time is always Nigeria time (WAT)
 
-const unlockDateText = "19 December 2026 at 12:00";
+const unlockDateText = "25 December 2026 at 12:00";
 
 function parseUnlockDate(dateText) {
     const months = {
@@ -5934,19 +5934,19 @@ const MONETAG_DIRECT_LINK = 'https://uplcm.com/4/7461956';
 // 2) Paste a YouTube ID (e.g. 'KMKc2ITPi08') OR a full embed URL ('https://...') in each feed
 const STREAMS = {
   yt: {
-    title: 'Sevilla VS Racing',
+    title: 'Sevilla VS Racing Santandar',
     source: 'KMKc2ITPi08',
-    note: 'Sevilla VS Racing.'
+    note: 'Sevilla VS Racing Santandar.'
   },
   alt: {
-    title: 'South VS Black — Feed 2',
+    title: 'Southampton VS Blackburn — Feed 2',
     source: '2QJPYWOjobw',
     note: 'Southampton VS Blackburn.'
   },
   tracker: {
-    title: 'Man City VS Hull city',
+    title: 'Manchester City VS Hull city',
     source: 'NIV-uwciibc',
-    note: 'Man City VS Hull city.'
+    note: 'Manchester City VS Hull city.'
   }
 };
 
