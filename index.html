@@ -1648,6 +1648,45 @@ body.home-locked {
   }
 }
 
+.ad-board {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 58px;
+  padding: 12px 16px;
+  border: 1px solid rgba(239, 68, 68, 0.55);
+  border-radius: 16px;
+  background: linear-gradient(180deg, #7f1d1d 0%, #5c1414 100%);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 1.25;
+  text-align: center;
+  box-shadow: 0 0 14px rgba(220, 38, 38, 0.35);
+  overflow: hidden;
+}
+
+.ad-badge {
+  flex-shrink: 0;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.18);
+  color: #fecaca;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+}
+
+.ad-board-text {
+  transition: opacity 0.35s ease;
+}
+
+.ad-board-text.fade-out {
+  opacity: 0;
+}
+
 </style>
 <meta name="viewport"
 content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
@@ -2929,25 +2968,13 @@ style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">
     </div>
   </div>
 
-<!-- Optional: Red Blinking SEE PREDICTION Button (move to your match card footer if preferred) -->
-<div class="worldcup-header">
-
-<div class="wc-line"></div>
-
-<div class="wc-title">
-
-FREE
-
-<img loading="lazy" class="wc-trophy"
-src="https://upload.wikimedia.org/wikipedia/commons/c/c2/Serie_A.png">
-
-LIVE STREAM
-
-</div>
-
-<div class="wc-line"></div>
-
-</div>
+  <!-- Rotating Advertisement Board (Same Size as SEE PREDICTION) -->
+  <div class="prediction-cta-wrap">
+    <div id="adBoard" class="ad-board">
+      <span class="ad-badge">AD</span>
+      <span id="adBoardText" class="ad-board-text">For sponsored ads message +1 (202) 555-0123</span>
+    </div>
+  </div>
 
 </div>
 
@@ -5783,6 +5810,39 @@ function handleSeePrediction() {
 
 updateDailyStreak();
 switchStream('yt', document.querySelector('.stream-tab.active'));
+</script>
+
+<script>
+const AD_MESSAGES = [
+  'For sponsored ads message +1 (202) 555-0123',
+  'Promote your brand to daily football fans — DM now',
+  'Place your banner or link right here • Limited slots',
+  'Daily AI match tips & live hubs — Advertise with us',
+  'Want more reach on matchdays? Book this ad spot'
+];
+
+let lastAdIndex = -1;
+
+function rotateAdBoard() {
+  const textEl = document.getElementById('adBoardText');
+  if (!textEl || AD_MESSAGES.length === 0) return;
+
+  let nextIndex = Math.floor(Math.random() * AD_MESSAGES.length);
+  if (AD_MESSAGES.length > 1 && nextIndex === lastAdIndex) {
+    nextIndex = (nextIndex + 1) % AD_MESSAGES.length;
+  }
+  lastAdIndex = nextIndex;
+
+  textEl.classList.add('fade-out');
+  setTimeout(() => {
+    textEl.textContent = AD_MESSAGES[nextIndex];
+    textEl.classList.remove('fade-out');
+  }, 350);
+}
+
+// Change text randomly every 4 seconds (4000ms)
+rotateAdBoard();
+setInterval(rotateAdBoard, 4000);
 </script>
 
 </body>
