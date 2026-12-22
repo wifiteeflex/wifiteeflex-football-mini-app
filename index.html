@@ -698,195 +698,251 @@ cursor:pointer;
 
 /* CHAT ROOM */
 #tma-chat-sticky-wrap{
-position:sticky;
-top:6px;
-z-index:10;
-width:100%;
-background:#0b0d10;
-}
-
-#tma-chat-sticky-wrap .total-date-label{
-position:sticky;
-top:0;
-z-index:11;
-background:#0b0d10;
-padding:6px 10px;
+  position:sticky;
+  top:0;
+  z-index:10;
+  width:100%;
+  background:#0b0d10;
+  overflow:hidden;
+  padding-top:4px;
 }
 
 #tma-chat-box{
-display:flex;
-flex-direction:column;
-height:calc(100dvh - 165px);
-min-height:320px;
-max-height:760px;
-margin:8px 10px 0 10px;
-border-radius:14px;
-overflow:hidden;
-background:#14171c;
-border:1px solid rgba(255,255,255,0.08);
-color:#ffffff;
+  display:flex;
+  flex-direction:column;
+  height:calc(100dvh - 185px);
+  min-height:420px;
+  max-height:840px;
+  margin:0 4px 8px 4px;
+  border-radius:14px;
+  overflow:hidden;
+  overscroll-behavior:none;
+  background:#14171c;
+  border:1px solid rgba(255,255,255,0.08);
+  color:#f8fafc;
+}
+
+#tma-reply-alert{
+  display:none;
+  flex-shrink:0;
+  padding:8px 12px;
+  background:linear-gradient(90deg,#0f5132,#166534);
+  border-bottom:1px solid rgba(74,222,128,0.45);
+  color:#ecfdf5;
+  font-size:12px;
+  font-weight:700;
+  cursor:pointer;
 }
 
 #tma-messages{
-flex:1 1 auto;
-min-height:0;
-overflow-y:auto;
--webkit-overflow-scrolling:touch;
-padding:12px;
-display:flex;
-flex-direction:column;
-gap:10px;
-background:#0d0f12;
+  flex:1 1 auto;
+  min-height:0;
+  overflow-y:auto;
+  overflow-x:hidden;
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+  padding:12px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  background:#0d0f12;
 }
 
 .tma-status-note{
-text-align:center;
-font-size:12px;
-color:#9ca3af;
-margin:auto 0;
-padding:12px;
+  text-align:center;
+  font-size:12px;
+  color:#9ca3af;
+  margin:auto 0;
+  padding:12px;
 }
 
 .tma-msg{
-max-width:84%;
-padding:8px 12px;
-border-radius:14px;
-background:#1f242d;
-align-self:flex-start;
-word-wrap:break-word;
+  max-width:85%;
+  padding:9px 12px;
+  border-radius:14px;
+  background:var(--msg-bg, #1f242d);
+  border:1px solid var(--msg-border, rgba(255,255,255,0.12));
+  align-self:flex-start;
+  word-wrap:break-word;
+  color:#f8fafc;
 }
 
 .tma-msg.mine{
-background:#153622;
-border:1px solid rgba(22,163,74,0.45);
-align-self:flex-end;
+  align-self:flex-end;
+  box-shadow:0 0 0 1px rgba(255,255,255,0.06) inset;
 }
 
 .tma-msg-header{
-display:flex;
-justify-content:space-between;
-align-items:center;
-gap:10px;
-margin-bottom:4px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  margin-bottom:4px;
 }
 
 .tma-user-row{
-display:flex;
-align-items:center;
-gap:5px;
-min-width:0;
-}
-
-.tma-avatar-circle{
-width:13px;
-height:13px;
-border-radius:50%;
-display:inline-flex;
-align-items:center;
-justify-content:center;
-font-size:7.5px;
-font-weight:800;
-color:#0d0f12;
-flex-shrink:0;
+  display:flex;
+  align-items:center;
+  gap:5px;
+  min-width:0;
 }
 
 .tma-msg-author{
-font-size:12px;
-font-weight:700;
-white-space:nowrap;
-overflow:hidden;
-text-overflow:ellipsis;
+  font-size:12px;
+  font-weight:700;
+  color:var(--msg-accent, #7dd3fc);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
 }
 
-.tma-country-flag{font-size:12px;line-height:1;flex-shrink:0;}
+.tma-country-flag{
+  font-size:13px;
+  line-height:1;
+  flex-shrink:0;
+}
 
 .tma-header-right{
-display:flex;
-align-items:center;
-gap:6px;
-flex-shrink:0;
+  display:flex;
+  align-items:center;
+  gap:6px;
+  flex-shrink:0;
 }
 
 .tma-msg-time{
-font-size:10px;
-color:#94a3b8;
-font-variant-numeric:tabular-nums;
+  font-size:10px;
+  color:#cbd5e1;
+  opacity:0.8;
+  font-variant-numeric:tabular-nums;
 }
 
-.tma-reply-btn{
-font-size:11px;
-background:none;
-border:none;
-color:#cbd5e1;
-opacity:0.85;
-cursor:pointer;
-padding:0;
+.tma-reply-btn, .tma-delete-btn{
+  font-size:11px;
+  background:none;
+  border:none;
+  color:#e2e8f0;
+  opacity:0.9;
+  cursor:pointer;
+  padding:0;
+}
+
+.tma-delete-btn{
+  color:#fca5a5;
 }
 
 .tma-quoted-reply{
-font-size:11px;
-padding:4px 8px;
-margin-bottom:6px;
-border-left:3px solid #38bdf8;
-background:rgba(0,0,0,0.28);
-border-radius:4px;
+  font-size:11px;
+  padding:4px 8px;
+  margin-bottom:6px;
+  border-left:3px solid var(--msg-accent, #38bdf8);
+  background:rgba(0,0,0,0.32);
+  border-radius:4px;
+  color:#e2e8f0;
 }
 
 .tma-msg-text{
-font-size:14px;
-line-height:1.35;
-color:#f8fafc;
+  font-size:14px;
+  line-height:1.38;
+  color:#f8fafc;
+}
+
+.tma-msg-footer{
+  display:flex;
+  justify-content:flex-end;
+  margin-top:4px;
+}
+
+.tma-read-status{
+  font-size:10px;
+  color:#cbd5e1;
+  font-weight:600;
+}
+
+.tma-read-status.is-read{
+  color:#4ade80;
+}
+
+.tma-booking-code-wrap{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  margin:0 2px;
+  padding:1px 6px;
+  border-radius:6px;
+  background:rgba(255,203,5,0.16);
+  border:1px solid rgba(255,203,5,0.45);
+  vertical-align:middle;
+}
+
+.tma-booking-code{
+  font-family:monospace;
+  font-weight:800;
+  color:#fde047;
+  letter-spacing:0.04em;
+}
+
+.tma-copy-code-btn{
+  padding:2px 7px;
+  border-radius:6px;
+  border:none;
+  background:#16a34a;
+  color:#ffffff;
+  font-size:10.5px;
+  font-weight:800;
+  cursor:pointer;
 }
 
 #tma-reply-preview{
-display:none;
-flex-shrink:0;
-padding:7px 12px;
-background:#1f242d;
-border-top:1px solid rgba(255,255,255,0.1);
-font-size:12px;
-justify-content:space-between;
-align-items:center;
-gap:8px;
+  display:none;
+  flex-shrink:0;
+  padding:7px 12px;
+  background:#1f242d;
+  border-top:1px solid rgba(255,255,255,0.1);
+  font-size:12px;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
 }
 
 #tma-cancel-reply{
-background:none;
-border:none;
-color:#ffffff;
-font-size:15px;
-cursor:pointer;
+  background:none;
+  border:none;
+  color:#ffffff;
+  font-size:15px;
+  cursor:pointer;
 }
 
 #tma-chat-form{
-display:flex;
-flex-shrink:0;
-gap:8px;
-padding:8px 10px;
-background:#14171c;
-border-top:1px solid rgba(255,255,255,0.08);
+  display:flex;
+  flex-shrink:0;
+  gap:8px;
+  padding:8px 10px;
+  background:#14171c;
+  border-top:1px solid rgba(255,255,255,0.08);
 }
 
 #tma-msg-input{
-flex:1;
-padding:10px 14px;
-border-radius:20px;
-border:1px solid rgba(255,255,255,0.12);
-outline:none;
-background:#0d0f12;
-color:#ffffff;
-font-size:14px;
+  flex:1;
+  min-width:0;
+  padding:10px 14px;
+  border-radius:20px;
+  border:1px solid rgba(255,255,255,0.12);
+  outline:none;
+  background:#0d0f12;
+  color:#ffffff;
+  font-size:14px;
 }
 
 #tma-send-btn{
-padding:0 18px;
-border-radius:20px;
-border:none;
-background:#16a34a;
-color:#ffffff;
-font-weight:700;
-font-size:14px;
-cursor:pointer;
+  flex-shrink:0;
+  padding:0 18px;
+  border-radius:20px;
+  border:none;
+  background:#16a34a;
+  color:#ffffff;
+  font-weight:700;
+  font-size:14px;
+  cursor:pointer;
 }
 
 /* FOOTER */
@@ -1608,83 +1664,113 @@ body.home-locked {
   white-space: nowrap;
 }
 
-.prediction-cta-wrap {
-  margin-top: 14px;
-  display: flex;
-  justify-content: center;
+/* ROTATING AD BOARD (COMPACT + PRO TRANSITION) */
+.prediction-cta-wrap{
+  margin-top:10px;
+  display:flex;
+  justify-content:center;
 }
 
-.see-prediction-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  width: 100%;
-  padding: 12px 24px;
-  border: 1px solid rgba(239, 68, 68, 0.55);
-  border-radius: 16px;
-  background: linear-gradient(180deg, #7f1d1d 0%, #5c1414 100%);
-  color: #ffffff;
-  font-weight: 800;
-  font-size: 14px;
-  line-height: 1.15;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  cursor: pointer;
+.ad-board{
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  height:58px;
+  border-radius:12px;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,0.12);
+  background:linear-gradient(120deg,#1a1014 0%,#2a1118 55%,#121822 100%);
+  box-shadow:0 6px 18px rgba(0,0,0,0.38);
 }
 
-.blink-red {
-  animation: redPredictionBlink 1.2s ease-in-out infinite;
+/* Subtle glass sheen on transition */
+.ad-board::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,0.16) 50%,transparent 70%);
+  transform:translateX(-140%);
+  pointer-events:none;
+  z-index:2;
 }
 
-@keyframes redPredictionBlink {
-  0%, 100% {
-    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.8), 0 0 14px rgba(220, 38, 38, 0.55);
-    filter: brightness(1);
-  }
-  50% {
-    box-shadow: 0 0 0 9px rgba(239, 68, 68, 0), 0 0 24px rgba(239, 68, 68, 0.9);
-    filter: brightness(1.18);
-  }
+.ad-board.is-transitioning::after{
+  animation:adSheen 0.55s cubic-bezier(0.22,1,0.36,1) forwards;
 }
 
-.ad-board {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  width: 100%;
-  min-height: 58px;
-  padding: 12px 16px;
-  border: 1px solid rgba(239, 68, 68, 0.55);
-  border-radius: 16px;
-  background: linear-gradient(180deg, #7f1d1d 0%, #5c1414 100%);
-  color: #ffffff;
-  font-weight: 700;
-  font-size: 13px;
-  line-height: 1.25;
-  text-align: center;
-  box-shadow: 0 0 14px rgba(220, 38, 38, 0.35);
-  overflow: hidden;
+@keyframes adSheen{
+  0%{transform:translateX(-140%);}
+  100%{transform:translateX(140%);}
 }
 
-.ad-badge {
-  flex-shrink: 0;
-  padding: 2px 6px;
-  border-radius: 6px;
-  background: rgba(255, 255, 255, 0.18);
-  color: #fecaca;
-  font-size: 10px;
-  font-weight: 900;
-  letter-spacing: 0.06em;
+.ad-badge{
+  position:absolute;
+  top:5px;
+  left:7px;
+  z-index:4;
+  padding:1.5px 5px;
+  border-radius:5px;
+  background:rgba(9,11,15,0.72);
+  border:1px solid rgba(255,255,255,0.14);
+  color:#f8fafc;
+  font-size:8.5px;
+  font-weight:800;
+  letter-spacing:0.08em;
+  pointer-events:none;
+  backdrop-filter:blur(4px);
 }
 
-.ad-board-text {
-  transition: opacity 0.35s ease;
+.ad-board-link{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  height:100%;
+  padding:0 12px 0 64px;
+  color:#ffffff;
+  text-decoration:none;
+  text-align:left;
+  opacity:1;
+  transform:translateY(0) scale(1);
+  transition:opacity 0.28s ease, transform 0.34s cubic-bezier(0.22,1,0.36,1);
 }
 
-.ad-board-text.fade-out {
-  opacity: 0;
+.ad-board-link.is-leaving{
+  opacity:0;
+  transform:translateY(-7px) scale(0.985);
+}
+
+.ad-board-img{
+  display:none;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+}
+
+.ad-board-text{
+  width:100%;
+  font-size:12px;
+  font-weight:700;
+  line-height:1.25;
+  color:#f8fafc;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+.ad-board.is-image .ad-board-link{
+  padding:0;
+}
+
+.ad-board.is-image .ad-board-img{
+  display:block;
+}
+
+.ad-board.is-image .ad-board-text{
+  display:none;
 }
 
 </style>
@@ -2212,34 +2298,22 @@ style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">
 </div>
 
 <div id="contestPage" class="page">
-
-<!-- Chat Room Container (Add id="chatRoomPage" or place inside your chat page wrapper) -->
-<div id="tma-chat-sticky-wrap">
-  <div class="total-date-label">
-    CHAT ROOM
-  </div>
-
-  <div id="tma-chat-box">
-    <div id="tma-reply-alert"></div>
-
-    <div id="tma-messages">
-      <div class="tma-status-note">Connecting to live chat...</div>
+  <div id="tma-chat-sticky-wrap">
+    <div id="tma-chat-box">
+      <div id="tma-reply-alert" role="button" tabindex="0"></div>
+      <div id="tma-messages"><div class="tma-status-note">Connecting to live chat...</div></div>
+      <div id="tma-reply-preview">
+        <span id="tma-reply-text"></span>
+        <button type="button" id="tma-cancel-reply" aria-label="Cancel reply">✕</button>
+      </div>
+      <form id="tma-chat-form">
+        <input type="text" id="tma-msg-input" placeholder="Message community... (codes like XC5X5E get Copy)" autocomplete="off" maxlength="300" />
+        <button type="submit" id="tma-send-btn">Send</button>
+      </form>
     </div>
-
-    <div id="tma-reply-preview">
-      <span id="tma-reply-text"></span>
-      <button type="button" id="tma-cancel-reply" aria-label="Cancel reply">✕</button>
-    </div>
-
-    <form id="tma-chat-form">
-      <input type="text" id="tma-msg-input" placeholder="Message community..." autocomplete="off" maxlength="300" />
-      <button type="submit" id="tma-send-btn">Send</button>
-    </form>
   </div>
 </div>
 
-</div>
-</div>
 <!-- ==================== EARN PAGE (STREAK + LIVE EMBED) ==================== -->
 <div id="earnPage" class="page">
 
@@ -2292,11 +2366,14 @@ style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">
 
   <!-- Rotating Advertisement Board (Same Size as SEE PREDICTION) -->
   <div class="prediction-cta-wrap">
-    <div id="adBoard" class="ad-board">
-      <span class="ad-badge">AD</span>
-      <span id="adBoardText" class="ad-board-text">For sponsored ads message +1 (202) 555-0123</span>
-    </div>
+  <div id="adBoard" class="ad-board">
+    <span class="ad-badge">SPONSORED</span>
+    <a id="adBoardLink" class="ad-board-link" href="https://wa.me/2349156505821?s=p" target="_blank" rel="noopener noreferrer">
+      <img id="adBoardImg" class="ad-board-img" src="" alt="Sponsored Banner" />
+      <span id="adBoardText" class="ad-board-text">For sponsored ads message +234 915 650 5821</span>
+    </a>
   </div>
+</div>
 
 </div>
 
@@ -3766,11 +3843,13 @@ setInterval(updateMatchClocks, 1000);
     getFirestore,
     collection,
     addDoc,
+    deleteDoc,
+    updateDoc,
+    doc,
+    arrayUnion,
     query,
     orderBy,
     limit,
-    startAfter,
-    getDocs,
     onSnapshot,
     serverTimestamp
   } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
@@ -3788,99 +3867,32 @@ setInterval(updateMatchClocks, 1000);
   const db = getFirestore(app);
   const messagesRef = collection(db, "tma_chat");
 
-  const INITIAL_LIMIT = 100;
-  const OLDER_BATCH_SIZE = 100;
+  const BOT_STARTAPP_URL = "https://t.me/LiveFootballMiniApp_bot?startapp";
+  const MONETAG_DIRECT_LINK = "https://uplcm.com/4/7461956";
+  const BOOKING_CODE_REGEX = /\b[A-Z0-9]{5,8}\b/g;
 
-  window.openChatRoom = function (btnEl) {
-    document.querySelectorAll(".nav-item").forEach((item) => item.classList.remove("active"));
-    if (btnEl) btnEl.classList.add("active");
+  const USER_COLOR_PALETTE = [
+    { bg: "#143628", border: "rgba(52, 211, 153, 0.45)", accent: "#6ee7b7" }, // emerald
+    { bg: "#162d4a", border: "rgba(56, 189, 248, 0.45)", accent: "#7dd3fc" }, // sky
+    { bg: "#3b1d4a", border: "rgba(192, 132, 252, 0.45)", accent: "#d8b4fe" }, // purple
+    { bg: "#4a2518", border: "rgba(251, 146, 60, 0.45)", accent: "#fdba74" }, // amber/orange
+    { bg: "#47192d", border: "rgba(244, 114, 182, 0.45)", accent: "#f9a8d4" }, // rose
+    { bg: "#173c3d", border: "rgba(45, 212, 191, 0.45)", accent: "#5eead4" }, // teal
+    { bg: "#3d3514", border: "rgba(250, 204, 21, 0.45)", accent: "#fde047" }, // gold
+    { bg: "#26234d", border: "rgba(129, 140, 248, 0.45)", accent: "#a5b4fc" }  // indigo
+  ];
 
-    const chatWrap = document.getElementById("tma-chat-sticky-wrap");
-    const parentPage = chatWrap ? chatWrap.closest(".page") : null;
-    if (parentPage) {
-      document.querySelectorAll(".page").forEach((p) => {
-        p.classList.remove("active-page");
-        p.style.display = "none";
-      });
-      parentPage.classList.add("active-page");
-      parentPage.style.display = "block";
+  function getUserTheme(userId) {
+    const str = String(userId || "anon");
+    let hash = 0;
+    for (let i = 0; i < str.length; i++) {
+      hash = (hash * 31 + str.charCodeAt(i)) >>> 0;
     }
-
-    if (chatWrap) {
-      chatWrap.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-    const msgs = document.getElementById("tma-messages");
-    if (msgs) msgs.scrollTop = msgs.scrollHeight;
-  };
-
-  let audioCtx = null;
-  function getAudioContext() {
-    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-    if (!AudioContextClass) return null;
-    if (!audioCtx) {
-      audioCtx = new AudioContextClass();
-    }
-    if (audioCtx.state === "suspended") {
-      audioCtx.resume();
-    }
-    return audioCtx;
-  }
-
-  function playSentSound() {
-    try {
-      const ctx = getAudioContext();
-      if (!ctx) return;
-
-      const now = ctx.currentTime;
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-
-      osc.type = "sine";
-      osc.frequency.setValueAtTime(520, now);
-      osc.frequency.exponentialRampToValueAtTime(880, now + 0.09);
-
-      gain.gain.setValueAtTime(0.001, now);
-      gain.gain.linearRampToValueAtTime(0.14, now + 0.015);
-      gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.11);
-
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-
-      osc.start(now);
-      osc.stop(now + 0.12);
-    } catch (_) {}
-  }
-
-  function playIncomingSound() {
-    try {
-      const ctx = getAudioContext();
-      if (!ctx) return;
-
-      const now = ctx.currentTime;
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-
-      osc.type = "sine";
-      osc.frequency.setValueAtTime(640, now);
-      osc.frequency.exponentialRampToValueAtTime(480, now + 0.12);
-
-      gain.gain.setValueAtTime(0.0008, now);
-      gain.gain.linearRampToValueAtTime(0.06, now + 0.02);
-      gain.gain.exponentialRampToValueAtTime(0.0005, now + 0.14);
-
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-
-      osc.start(now);
-      osc.stop(now + 0.15);
-    } catch (_) {}
+    return USER_COLOR_PALETTE[hash % USER_COLOR_PALETTE.length];
   }
 
   const tg = window.Telegram?.WebApp;
-  if (tg) {
-    tg.ready();
-    tg.expand();
-  }
+  if (tg) { tg.ready(); tg.expand(); }
 
   const tgUser = tg?.initDataUnsafe?.user || {
     id: "guest_" + Math.floor(Math.random() * 10000),
@@ -3890,151 +3902,266 @@ setInterval(updateMatchClocks, 1000);
   const currentUser = {
     id: String(tgUser.id),
     name: tgUser.username ? `@${tgUser.username}` : tgUser.first_name,
-    countryCode: sessionStorage.getItem("tma_country_code") || "",
-    countryName: sessionStorage.getItem("tma_country_name") || ""
+    flag: "🌍"
   };
 
   function countryCodeToFlag(code) {
-    const clean = String(code || "").trim().toUpperCase();
-    if (!/^[A-Z]{2}$/.test(clean)) return "";
-    return String.fromCodePoint(
-      ...[...clean].map((c) => 0x1F1E6 + c.charCodeAt(0) - 65)
-    );
+    if (!code || code.length !== 2) return "🌍";
+    const upper = code.toUpperCase();
+    return String.fromCodePoint(...[...upper].map((c) => 127397 + c.charCodeAt(0)));
   }
 
-  async function detectUserCountry() {
-    if (currentUser.countryCode) return;
+  async function initUserFlag() {
+    const cached = localStorage.getItem("tma_user_flag");
+    if (cached) {
+      currentUser.flag = cached;
+      return;
+    }
     try {
-      const res = await fetch("https://ipwho.is/");
+      const res = await fetch("https://ipapi.co/json/");
       const data = await res.json();
-      if (data && data.success && typeof data.country_code === "string") {
-        currentUser.countryCode = data.country_code.toUpperCase();
-        currentUser.countryName = String(data.country || "");
-        sessionStorage.setItem("tma_country_code", currentUser.countryCode);
-        sessionStorage.setItem("tma_country_name", currentUser.countryName);
+      if (data && data.country_code) {
+        currentUser.flag = countryCodeToFlag(data.country_code);
+        localStorage.setItem("tma_user_flag", currentUser.flag);
       }
-    } catch (_) {}
-  }
-
-  detectUserCountry();
-
-  const USER_COLORS = [
-    "#f87171", "#fb923c", "#facc15", "#4ade80",
-    "#2dd4bf", "#38bdf8", "#818cf8", "#c084fc",
-    "#f472b6", "#a3e635", "#22d3ee", "#e879f9"
-  ];
-
-  function getColorForUser(userId) {
-    const str = String(userId || "user");
-    let hash = 0;
-    for (let i = 0; i < str.length; i++) {
-      hash = ((hash << 5) - hash) + str.charCodeAt(i);
-      hash |= 0;
+    } catch (_) {
+      const lang = (tgUser.language_code || navigator.language || "").toUpperCase();
+      const parts = lang.split("-");
+      if (parts.length === 2) {
+        currentUser.flag = countryCodeToFlag(parts[1]);
+      }
     }
-    return USER_COLORS[Math.abs(hash) % USER_COLORS.length];
   }
+  initUserFlag();
 
-  function renderSmallCircle(name, color) {
-    const initial = (String(name || "U").replace(/^@/, "").trim()[0] || "U").toUpperCase();
-    return `<span class="tma-avatar-circle" style="background:${color};">${escapeHTML(initial)}</span>`;
-  }
-
-  function formatSentTime(createdAt, clientTime) {
-    let d = null;
-    if (createdAt && typeof createdAt.toDate === "function") {
-      d = createdAt.toDate();
-    } else if (typeof clientTime === "number" && clientTime > 0) {
-      d = new Date(clientTime);
-    } else {
-      d = new Date();
-    }
-    return d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-  }
+  window.openChatRoom = function (btnEl) {
+  if (typeof showPage === "function") showPage("contestPage", btnEl);
+  requestAnimationFrame(() => {
+    const msgs = document.getElementById("tma-messages");
+    if (msgs) msgs.scrollTop = msgs.scrollHeight;
+    document.getElementById("tma-chat-form")?.scrollIntoView({ block: "nearest" });
+  });
+};
 
   function escapeHTML(str) {
     return String(str ?? "").replace(/[&<>"']/g, (m) => ({
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#39;"
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
     }[m]));
   }
 
+  function openBotStartApp() {
+    if (tg && typeof tg.openTelegramLink === "function") {
+      tg.openTelegramLink(BOT_STARTAPP_URL);
+    } else {
+      window.open(BOT_STARTAPP_URL, "_blank", "noopener,noreferrer");
+    }
+  }
+
+  function triggerReplyNotification(replierName, replyText) {
+    const safeName = String(replierName || "Someone").trim() || "Someone";
+    const body = `${safeName} replied to your message`;
+
+    const alertEl = document.getElementById("tma-reply-alert");
+    if (alertEl) {
+      alertEl.textContent = `🔔 ${body} — Tap to view`;
+      alertEl.style.display = "block";
+      alertEl.onclick = () => {
+        alertEl.style.display = "none";
+        const msgs = document.getElementById("tma-messages");
+        if (msgs) msgs.scrollTop = msgs.scrollHeight;
+        if (tg && typeof tg.openTelegramLink === "function") openBotStartApp();
+      };
+    }
+
+    if (tg && typeof tg.HapticFeedback?.notificationOccurred === "function") {
+      tg.HapticFeedback.notificationOccurred("success");
+    }
+
+    if ("Notification" in window && Notification.permission === "granted") {
+      try {
+        const n = new Notification("AI Football Prediction", {
+          body: `${body}: "${String(replyText || "").slice(0, 80)}"`
+        });
+        n.onclick = () => { window.focus(); openBotStartApp(); };
+      } catch (_) {}
+    }
+  }
+
+  document.addEventListener("pointerdown", () => {
+    if ("Notification" in window && Notification.permission === "default") {
+      Notification.requestPermission().catch(() => {});
+    }
+  }, { once: true });
+
+  async function copyBookingCodeWithMonetag(code, btnEl) {
+    const originalText = btnEl ? btnEl.textContent : "Copy";
+    if (btnEl) { btnEl.disabled = true; btnEl.textContent = "Ad..."; }
+
+    try {
+      if (typeof window.show_10317085 === "function") {
+        await Promise.resolve(window.show_10317085());
+      } else {
+        window.open(MONETAG_DIRECT_LINK, "_blank", "noopener,noreferrer");
+      }
+    } catch (_) {
+      window.open(MONETAG_DIRECT_LINK, "_blank", "noopener,noreferrer");
+    }
+
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(code);
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = code;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+      if (btnEl) btnEl.textContent = "Copied!";
+    } catch (_) {
+      if (btnEl) btnEl.textContent = "Copy";
+    } finally {
+      setTimeout(() => {
+        if (btnEl) { btnEl.disabled = false; btnEl.textContent = originalText; }
+      }, 1800);
+    }
+  }
+
+  function formatMessageTextWithBookingCodes(rawText) {
+    const text = String(rawText || "");
+    const parts = [];
+    let lastIndex = 0;
+    BOOKING_CODE_REGEX.lastIndex = 0;
+    let match;
+
+    while ((match = BOOKING_CODE_REGEX.exec(text)) !== null) {
+      const code = match[0];
+      if (!/[A-Z]/.test(code)) continue;
+      if (match.index > lastIndex) {
+        parts.push(escapeHTML(text.slice(lastIndex, match.index)));
+      }
+      parts.push(
+        `<span class="tma-booking-code-wrap">` +
+          `<span class="tma-booking-code">${escapeHTML(code)}</span>` +
+          `<button type="button" class="tma-copy-code-btn" data-code="${escapeHTML(code)}">Copy</button>` +
+        `</span>`
+      );
+      lastIndex = match.index + code.length;
+    }
+
+    if (lastIndex < text.length) {
+      parts.push(escapeHTML(text.slice(lastIndex)));
+    }
+    return parts.join("");
+  }
+
   let replyingTo = null;
-  let serverMessages = [];
-  let olderMessages = [];
-  let hasMoreOlder = true;
-  let loadingOlder = false;
-  let hasLoadedInitialSnapshot = false;
-  let replyAlertTimer = null;
-  const seenMessageIds = new Set();
+  let hasLoadedInitial = false;
+  const seenIds = new Set();
+  const markedReadIds = new Set();
 
   const messagesEl = document.getElementById("tma-messages");
+  const chatBoxEl = document.getElementById("tma-chat-box");
   const formEl = document.getElementById("tma-chat-form");
   const inputEl = document.getElementById("tma-msg-input");
   const replyBarEl = document.getElementById("tma-reply-preview");
   const replyTextEl = document.getElementById("tma-reply-text");
   const cancelReplyBtn = document.getElementById("tma-cancel-reply");
-  const replyAlertEl = document.getElementById("tma-reply-alert");
 
-  function showInAppReplyAlert(replierName, replyText) {
-    if (!replyAlertEl) return;
-    const safeName = String(replierName || "Someone").trim() || "Someone";
-    const safeText = String(replyText || "").slice(0, 90);
-    replyAlertEl.textContent = `💬 ${safeName} replied to you: "${safeText}"`;
-    replyAlertEl.style.display = "block";
+  // Lock outer chat box scroll so only #tma-messages scrolls
+  let touchStartY = 0;
+  chatBoxEl?.addEventListener("touchstart", (e) => {
+    touchStartY = e.touches[0]?.clientY || 0;
+  }, { passive: true });
 
-    clearTimeout(replyAlertTimer);
-    replyAlertTimer = setTimeout(() => {
-      replyAlertEl.style.display = "none";
-    }, 5000);
+  chatBoxEl?.addEventListener("touchmove", (e) => {
+    if (!messagesEl) return;
+    const targetInMessages = e.target.closest("#tma-messages");
+    if (!targetInMessages) {
+      e.preventDefault();
+      return;
+    }
+    const currentY = e.touches[0]?.clientY || 0;
+    const goingDown = currentY > touchStartY;
+    const goingUp = currentY < touchStartY;
+    const atTop = messagesEl.scrollTop <= 0;
+    const atBottom = messagesEl.scrollTop + messagesEl.clientHeight >= messagesEl.scrollHeight - 1;
+
+    if ((atTop && goingDown) || (atBottom && goingUp)) {
+      e.preventDefault();
+    }
+  }, { passive: false });
+
+  function isChatVisible() {
+    const page = document.getElementById("contestPage");
+    return page && page.classList.contains("active");
   }
 
-  function buildMessageBubble(docItem) {
-    const data = docItem.data;
+  async function markMessageAsRead(id, data) {
+    const senderId = String(data.userId || "");
+    if (!senderId || senderId === currentUser.id) return;
+    const readBy = Array.isArray(data.readBy) ? data.readBy : [];
+    if (readBy.includes(currentUser.id) || markedReadIds.has(id)) return;
+    if (!isChatVisible()) return;
+
+    markedReadIds.add(id);
+    try {
+      await updateDoc(doc(db, "tma_chat", id), {
+        readBy: arrayUnion(currentUser.id)
+      });
+    } catch (_) {
+      markedReadIds.delete(id);
+    }
+  }
+
+  function buildBubble(id, data) {
     const senderId = String(data.userId || "");
     const isMine = senderId === currentUser.id;
-    const userColor = getColorForUser(senderId || data.userName);
-    const flagEmoji = countryCodeToFlag(data.countryCode);
-    const flagTitle = escapeHTML(data.countryName || data.countryCode || "");
-    const sentTime = formatSentTime(data.createdAt, data.clientTime);
-
     const bubble = document.createElement("div");
     bubble.className = `tma-msg ${isMine ? "mine" : ""}`;
 
-    const safeText = escapeHTML(data.text || "");
-    const safeName = escapeHTML(data.userName || "User");
+    const theme = getUserTheme(senderId);
+    bubble.style.setProperty("--msg-bg", theme.bg);
+    bubble.style.setProperty("--msg-border", theme.border);
+    bubble.style.setProperty("--msg-accent", theme.accent);
 
-    const flagHTML = flagEmoji
-      ? `<span class="tma-country-flag" title="${flagTitle}">${flagEmoji}</span>`
+    const timeStr = data.clientTime
+      ? new Date(Number(data.clientTime)).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
       : "";
 
     let replyHTML = "";
     if (data.replyTo) {
-      const quotedColor = getColorForUser(data.replyTo.userId || data.replyTo.name);
-      replyHTML = `
-        <div class="tma-quoted-reply" style="border-left-color:${quotedColor};">
-          <strong style="color:${quotedColor};">${escapeHTML(data.replyTo.name || "")}:</strong>
-          <span>${escapeHTML(data.replyTo.text || "")}</span>
-        </div>
-      `;
+      replyHTML = `<div class="tma-quoted-reply"><strong>${escapeHTML(data.replyTo.name || "")}:</strong> <span>${escapeHTML(data.replyTo.text || "")}</span></div>`;
     }
+
+    const deleteBtnHTML = isMine
+      ? `<button type="button" class="tma-delete-btn" title="Delete message">Delete</button>`
+      : "";
+
+    const flagEmoji = data.userFlag || "🌍";
+    const readBy = Array.isArray(data.readBy) ? data.readBy : [];
+    const seenByOthers = readBy.some((uid) => String(uid) !== senderId);
+
+    const readStatusHTML = isMine
+      ? `<div class="tma-msg-footer"><span class="tma-read-status ${seenByOthers ? "is-read" : ""}">${seenByOthers ? "✓✓ Read" : "✓ Sent"}</span></div>`
+      : "";
 
     bubble.innerHTML = `
       <div class="tma-msg-header">
         <div class="tma-user-row">
-          ${renderSmallCircle(data.userName || "User", userColor)}
-          <span class="tma-msg-author" style="color:${userColor};">${safeName}</span>
-          ${flagHTML}
+          <span class="tma-msg-author">${escapeHTML(data.userName || "User")}</span>
+          <span class="tma-country-flag">${escapeHTML(flagEmoji)}</span>
         </div>
         <div class="tma-header-right">
-          <span class="tma-msg-time">${escapeHTML(sentTime)}</span>
+          <span class="tma-msg-time">${escapeHTML(timeStr)}</span>
           <button type="button" class="tma-reply-btn">Reply</button>
+          ${deleteBtnHTML}
         </div>
       </div>
       ${replyHTML}
-      <div class="tma-msg-text">${safeText}</div>
+      <div class="tma-msg-text">${formatMessageTextWithBookingCodes(data.text || "")}</div>
+      ${readStatusHTML}
     `;
 
     bubble.querySelector(".tma-reply-btn").addEventListener("click", () => {
@@ -4048,129 +4175,53 @@ setInterval(updateMatchClocks, 1000);
       inputEl.focus();
     });
 
+    const delBtn = bubble.querySelector(".tma-delete-btn");
+    if (delBtn) {
+      delBtn.addEventListener("click", async () => {
+        try {
+          await deleteDoc(doc(db, "tma_chat", id));
+        } catch (err) {
+          alert("Could not delete message: " + err.message);
+        }
+      });
+    }
+
+    bubble.querySelectorAll(".tma-copy-code-btn").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        copyBookingCodeWithMonetag(btn.dataset.code, btn);
+      });
+    });
+
     return bubble;
   }
 
-  async function loadOlderMessages() {
-    if (loadingOlder || !hasMoreOlder || !messagesEl) return;
-    const allLoaded = [...olderMessages, ...serverMessages];
-    if (!allLoaded.length) return;
+  const q = query(messagesRef, orderBy("clientTime", "asc"), limit(100));
+  onSnapshot(q, (snapshot) => {
+    snapshot.docs.forEach((d) => {
+      const data = d.data();
+      const isNew = !seenIds.has(d.id);
+      seenIds.add(d.id);
 
-    const earliestTime = Math.min(...allLoaded.map((m) => Number(m.data.clientTime || 0)).filter(Boolean));
-    if (!earliestTime) return;
-
-    loadingOlder = true;
-    renderMessages({ scrollToBottom: false });
-
-    try {
-      const olderQuery = query(
-        messagesRef,
-        orderBy("clientTime", "desc"),
-        startAfter(earliestTime),
-        limit(OLDER_BATCH_SIZE)
-      );
-      const snap = await getDocs(olderQuery);
-      if (snap.empty) {
-        hasMoreOlder = false;
-      } else {
-        const fetched = snap.docs.map((d) => {
-          seenMessageIds.add(d.id);
-          return { id: d.id, data: d.data() };
-        });
-        const existingIds = new Set([...olderMessages, ...serverMessages].map((m) => m.id));
-        const uniqueNew = fetched.filter((item) => !existingIds.has(item.id));
-        olderMessages = [...uniqueNew, ...olderMessages];
-        if (snap.docs.length < OLDER_BATCH_SIZE) {
-          hasMoreOlder = false;
+      if (hasLoadedInitial && isNew) {
+        const senderId = String(data.userId || "");
+        const repliedToUserId = String(data.replyTo?.userId || "");
+        if (senderId && senderId !== currentUser.id && repliedToUserId === currentUser.id) {
+          triggerReplyNotification(data.userName, data.text);
         }
       }
-    } catch (err) {
-      console.error("Load older error:", err);
-    } finally {
-      loadingOlder = false;
-      renderMessages({ preserveScroll: true });
-    }
-  }
 
-  function renderMessages({ scrollToBottom = true, preserveScroll = false } = {}) {
-    if (!messagesEl) return;
-
-    const prevScrollHeight = messagesEl.scrollHeight;
-    const prevScrollTop = messagesEl.scrollTop;
-
-    const byId = new Map();
-    [...olderMessages, ...serverMessages].forEach((m) => {
-      if (m.id) byId.set(m.id, m);
+      markMessageAsRead(d.id, data);
     });
-
-    const combined = Array.from(byId.values()).sort(
-      (a, b) => Number(a.data.clientTime || 0) - Number(b.data.clientTime || 0)
-    );
+    hasLoadedInitial = true;
 
     messagesEl.innerHTML = "";
-    if (!combined.length) {
+    if (!snapshot.docs.length) {
       messagesEl.innerHTML = `<div class="tma-status-note">No messages yet. Say hello!</div>`;
       return;
     }
-
-    if (hasMoreOlder) {
-      const loadBtn = document.createElement("button");
-      loadBtn.type = "button";
-      loadBtn.textContent = loadingOlder ? "Loading older messages..." : "Load older messages";
-      loadBtn.disabled = loadingOlder;
-      loadBtn.style.cssText =
-        "align-self:center;padding:6px 12px;border-radius:12px;border:1px solid rgba(255,255,255,0.14);background:#1f242d;color:#e2e8f0;font-size:12px;cursor:pointer;";
-      loadBtn.addEventListener("click", loadOlderMessages);
-      messagesEl.appendChild(loadBtn);
-    }
-
-    combined.forEach((item) => {
-      messagesEl.appendChild(buildMessageBubble(item));
-    });
-
-    if (preserveScroll) {
-      messagesEl.scrollTop = Math.max(0, messagesEl.scrollHeight - prevScrollHeight + prevScrollTop);
-    } else if (scrollToBottom) {
-      messagesEl.scrollTop = messagesEl.scrollHeight;
-    }
-  }
-
-  const q = query(messagesRef, orderBy("clientTime", "asc"), limit(INITIAL_LIMIT));
-  onSnapshot(q, (snapshot) => {
-    let shouldPlayIncoming = false;
-
-    snapshot.docs.forEach((d) => {
-      const isNewId = !seenMessageIds.has(d.id);
-      seenMessageIds.add(d.id);
-
-      if (hasLoadedInitialSnapshot && isNewId) {
-        const msgData = d.data();
-        const senderId = String(msgData.userId || "");
-        if (senderId && senderId !== currentUser.id) {
-          shouldPlayIncoming = true;
-
-          const repliedToUserId = String(msgData.replyTo?.userId || "");
-          if (repliedToUserId && repliedToUserId === currentUser.id) {
-            showInAppReplyAlert(msgData.userName, msgData.text);
-          }
-        }
-      }
-    });
-
-    hasLoadedInitialSnapshot = true;
-
-    serverMessages = snapshot.docs.map((d) => ({
-      id: d.id,
-      data: d.data()
-    }));
-
-    renderMessages({ scrollToBottom: true });
-
-    if (shouldPlayIncoming) {
-      playIncomingSound();
-    }
-  }, (err) => {
-    messagesEl.innerHTML = `<div class="tma-status-note" style="color:#f87171;">Error loading chat: ${escapeHTML(err.message)}</div>`;
+    snapshot.docs.forEach((d) => messagesEl.appendChild(buildBubble(d.id, d.data())));
+    messagesEl.scrollTop = messagesEl.scrollHeight;
   });
 
   cancelReplyBtn.addEventListener("click", () => {
@@ -4182,31 +4233,21 @@ setInterval(updateMatchClocks, 1000);
     e.preventDefault();
     const text = inputEl.value.trim();
     if (!text) return;
-
-    if (!currentUser.countryCode) {
-      await detectUserCountry();
-    }
-
     inputEl.value = "";
     const replyPayload = replyingTo;
     replyingTo = null;
     replyBarEl.style.display = "none";
 
-    try {
-      await addDoc(messagesRef, {
-        userId: currentUser.id,
-        userName: currentUser.name,
-        countryCode: currentUser.countryCode,
-        countryName: currentUser.countryName,
-        text: text,
-        replyTo: replyPayload,
-        clientTime: Date.now(),
-        createdAt: serverTimestamp()
-      });
-      playSentSound();
-    } catch (err) {
-      alert("Message failed to send: " + err.message);
-    }
+    await addDoc(messagesRef, {
+      userId: currentUser.id,
+      userName: currentUser.name,
+      userFlag: currentUser.flag || "🌍",
+      text,
+      replyTo: replyPayload,
+      readBy: [],
+      clientTime: Date.now(),
+      createdAt: serverTimestamp()
+    });
   });
 </script>
 
@@ -5137,31 +5178,41 @@ switchStream('yt', document.querySelector('.stream-tab.active'));
 <script>
 (() => {
   const WHATSAPP_AD_LINK = 'https://wa.me/2349156505821?s=p';
-  const MONETAG_FALLBACK_LINK = 'https://YOUR-MONETAG-DIRECT-LINK.com';
+  const MONETAG_FALLBACK_LINK = 'https://uplcm.com/4/7461956';
+  const IMAGE_DURATION_MS = 6000;
+  const TEXT_DURATION_MS = 3500;
 
-  const AD_ITEMS = [
+  const SPONSOR_IMAGE_ADS = [
     {
       type: 'image',
       src: 'https://i.imgur.com/J1RXehW.jpeg',
       alt: 'Iconiq Fest Live Banner',
       href: 'https://www.iconiqfest.com/',
-      label: 'SPONSOR'
+      label: 'SPONSOR',
+      duration: IMAGE_DURATION_MS
     },
-    { type: 'text', text: 'For sponsored ads message +234 915 650 5821', href: WHATSAPP_AD_LINK },
-    { type: 'text', text: 'Promote your brand to daily football fans — DM now', href: WHATSAPP_AD_LINK },
-    { type: 'text', text: 'Place your banner or link right here • Limited slots', href: WHATSAPP_AD_LINK },
-    { type: 'text', text: 'Daily AI match tips & live hubs — Advertise with us', href: WHATSAPP_AD_LINK },
-    { type: 'text', text: 'Want more reach on matchdays? Book this ad spot', href: WHATSAPP_AD_LINK },
-    { type: 'text', text: 'Sponsored slot open — Reach active football fans today', href: WHATSAPP_AD_LINK },
-    { type: 'text', text: 'Grow your Telegram channel here • Message to book', href: WHATSAPP_AD_LINK },
-    { type: 'text', text: 'Matchday traffic is LIVE — Put your business in front of fans', href: WHATSAPP_AD_LINK },
-    { type: 'text', text: 'Advertise your app, channel, or store right on this board', href: WHATSAPP_AD_LINK },
-    { type: 'text', text: 'High-visibility banner space available — DM for rates', href: WHATSAPP_AD_LINK },
-    { type: 'text', text: 'Be seen every time fans check today’s live matches', href: WHATSAPP_AD_LINK },
-    { type: 'text', text: 'Tap into peak Premier League & UCL traffic — Book now', href: WHATSAPP_AD_LINK }
+    {
+      type: 'image',
+      src: 'https://i.imgur.com/6DFqN86.jpeg',
+      alt: 'Premier League Banner',
+      href: 'https://www.premierleague.com/en/',
+      label: 'SPONSOR',
+      duration: IMAGE_DURATION_MS
+    }
   ];
 
-  let lastAdIndex = -1;
+  const TEXT_ADS = [
+    { type: 'text', text: 'Ads? DM +234 915 650 5821', href: WHATSAPP_AD_LINK, label: 'AD', duration: TEXT_DURATION_MS },
+    { type: 'text', text: 'Book this matchday slot now', href: WHATSAPP_AD_LINK, label: 'AD', duration: TEXT_DURATION_MS },
+    { type: 'text', text: 'Promote your channel to fans', href: WHATSAPP_AD_LINK, label: 'AD', duration: TEXT_DURATION_MS },
+    { type: 'text', text: 'Limited banner spots open', href: WHATSAPP_AD_LINK, label: 'AD', duration: TEXT_DURATION_MS }
+  ];
+
+  let step = 0;          // even = sponsor image, odd = 1 short text ad
+  let imageIndex = 0;
+  let textIndex = 0;
+  let timeoutId = null;
+  let transitionTimeoutId = null;
 
   function renderAdItem(item) {
     const board = document.getElementById('adBoard');
@@ -5171,47 +5222,70 @@ switchStream('yt', document.querySelector('.stream-tab.active'));
     const badge = board ? board.querySelector('.ad-badge') : null;
     if (!board || !link || !img || !textEl) return;
 
-    const defaultHref = item.type === 'text' ? WHATSAPP_AD_LINK : MONETAG_FALLBACK_LINK;
-    link.href = item.href || defaultHref;
+    link.href = item.href || (item.type === 'text' ? WHATSAPP_AD_LINK : MONETAG_FALLBACK_LINK);
     if (badge) badge.textContent = item.label || (item.type === 'image' ? 'SPONSOR' : 'AD');
 
     if (item.type === 'image' && item.src) {
-      board.classList.add('is-image');
       img.onload = () => board.classList.add('is-image');
       img.onerror = () => {
         board.classList.remove('is-image');
-        textEl.textContent = 'For sponsored ads message +234 915 650 5821';
+        img.removeAttribute('src');
+        textEl.textContent = 'Ads? DM +234 915 650 5821';
       };
-      img.src = item.src;
       img.alt = item.alt || 'Sponsored Banner';
+      img.src = item.src;
     } else {
       board.classList.remove('is-image');
+      img.onload = null;
+      img.onerror = null;
       img.removeAttribute('src');
       textEl.textContent = item.text || '';
     }
   }
 
-  function rotateAdBoard() {
-    const link = document.getElementById('adBoardLink');
-    if (!link || AD_ITEMS.length === 0) return;
-
-    let nextIndex = Math.floor(Math.random() * AD_ITEMS.length);
-    if (AD_ITEMS.length > 1 && nextIndex === lastAdIndex) {
-      nextIndex = (nextIndex + 1) % AD_ITEMS.length;
+  function getNextAd() {
+    step += 1;
+    if (step % 2 === 0) {
+      const nextImage = SPONSOR_IMAGE_ADS[imageIndex % SPONSOR_IMAGE_ADS.length];
+      imageIndex += 1;
+      return nextImage;
     }
-    lastAdIndex = nextIndex;
+    const nextText = TEXT_ADS[textIndex % TEXT_ADS.length];
+    textIndex += 1;
+    return nextText;
+  }
 
-    link.classList.add('fade-out');
-    setTimeout(() => {
-      renderAdItem(AD_ITEMS[nextIndex]);
-      link.classList.remove('fade-out');
-    }, 250);
+  function scheduleNextRotation(delayMs) {
+    clearTimeout(timeoutId);
+    timeoutId = setTimeout(rotateAdBoard, delayMs);
+  }
+
+  function rotateAdBoard() {
+    const board = document.getElementById('adBoard');
+    const link = document.getElementById('adBoardLink');
+    if (!board || !link) return;
+
+    const nextItem = getNextAd();
+    link.classList.add('is-leaving');
+    board.classList.remove('is-transitioning');
+    void board.offsetWidth;
+    board.classList.add('is-transitioning');
+
+    clearTimeout(transitionTimeoutId);
+    transitionTimeoutId = setTimeout(() => {
+      renderAdItem(nextItem);
+      link.classList.remove('is-leaving');
+      scheduleNextRotation(nextItem.duration || TEXT_DURATION_MS);
+    }, 240);
   }
 
   function startAdRotator() {
-    if (!document.getElementById('adBoard')) return;
-    renderAdItem(AD_ITEMS[0]); // Show Iconiq Fest banner immediately on load
-    setInterval(rotateAdBoard, 5000);
+    if (!document.getElementById('adBoard') || timeoutId) return;
+    step = 0;
+    const firstAd = SPONSOR_IMAGE_ADS[0];
+    imageIndex = 1;
+    renderAdItem(firstAd);
+    scheduleNextRotation(firstAd.duration || IMAGE_DURATION_MS);
   }
 
   if (document.readyState === 'loading') {
