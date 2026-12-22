@@ -5135,43 +5135,78 @@ switchStream('yt', document.querySelector('.stream-tab.active'));
 </script>
 
 <script>
-const AD_MESSAGES = [
-  'For sponsored ads message +1 (202) 555-0123',
-  'Promote your brand to daily football fans — DM now',
-  'Place your banner or link right here • Limited slots',
-  'Daily AI match tips & live hubs — Advertise with us',
-  'Want more reach on matchdays? Book this ad spot',
-  'Sponsored slot open — Reach active football fans today',
-  'Grow your Telegram channel here • Message to book',
-  'Matchday traffic is LIVE — Put your business in front of fans',
-  'Advertise your app, channel, or store right on this board',
-  'High-visibility banner space available — DM for rates',
-  'Be seen every time fans check today’s live matches',
-  'Tap into peak Premier League & UCL traffic — Book now'
+const WHATSAPP_AD_LINK = 'https://wa.me/2349156505821?s=p';
+const MONETAG_FALLBACK_LINK = 'https://uplcm.com/4/8729428';
+
+const AD_ITEMS = [
+  // Paid Iconiq Fest banner
+  {
+    type: 'image',
+    src: 'https://i.imgur.com/J1RXehW.jpeg',
+    alt: 'Iconiq Fest Live Banner',
+    href: 'https://www.iconiqfest.com/',
+    label: 'SPONSOR'
+  },
+
+  // Text sponsor slots -> WhatsApp
+  { type: 'text', text: 'For sponsored ads message +234 915 650 5821', href: WHATSAPP_AD_LINK },
+  { type: 'text', text: 'Promote your brand to daily football fans — DM now', href: WHATSAPP_AD_LINK },
+  { type: 'text', text: 'Place your banner or link right here • Limited slots', href: WHATSAPP_AD_LINK },
+  { type: 'text', text: 'Daily AI match tips & live hubs — Advertise with us', href: WHATSAPP_AD_LINK },
+  { type: 'text', text: 'Want more reach on matchdays? Book this ad spot', href: WHATSAPP_AD_LINK },
+  { type: 'text', text: 'Sponsored slot open — Reach active football fans today', href: WHATSAPP_AD_LINK },
+  { type: 'text', text: 'Grow your Telegram channel here • Message to book', href: WHATSAPP_AD_LINK },
+  { type: 'text', text: 'Matchday traffic is LIVE — Put your business in front of fans', href: WHATSAPP_AD_LINK },
+  { type: 'text', text: 'Advertise your app, channel, or store right on this board', href: WHATSAPP_AD_LINK },
+  { type: 'text', text: 'High-visibility banner space available — DM for rates', href: WHATSAPP_AD_LINK },
+  { type: 'text', text: 'Be seen every time fans check today’s live matches', href: WHATSAPP_AD_LINK },
+  { type: 'text', text: 'Tap into peak Premier League & UCL traffic — Book now', href: WHATSAPP_AD_LINK }
 ];
 
 let lastAdIndex = -1;
 
-function rotateAdBoard() {
+function renderAdItem(item) {
+  const board = document.getElementById('adBoard');
+  const link = document.getElementById('adBoardLink');
+  const img = document.getElementById('adBoardImg');
   const textEl = document.getElementById('adBoardText');
-  if (!textEl || AD_MESSAGES.length === 0) return;
+  const badge = board ? board.querySelector('.ad-badge') : null;
+  if (!board || !link || !img || !textEl) return;
 
-  let nextIndex = Math.floor(Math.random() * AD_MESSAGES.length);
-  if (AD_MESSAGES.length > 1 && nextIndex === lastAdIndex) {
-    nextIndex = (nextIndex + 1) % AD_MESSAGES.length;
+  const defaultHref = item.type === 'text' ? WHATSAPP_AD_LINK : MONETAG_FALLBACK_LINK;
+  link.href = item.href || defaultHref;
+  if (badge) badge.textContent = item.label || (item.type === 'image' ? 'SPONSOR' : 'AD');
+
+  if (item.type === 'image' && item.src) {
+    img.src = item.src;
+    img.alt = item.alt || 'Sponsored Banner';
+    board.classList.add('is-image');
+  } else {
+    img.removeAttribute('src');
+    textEl.textContent = item.text || '';
+    board.classList.remove('is-image');
+  }
+}
+
+function rotateAdBoard() {
+  const link = document.getElementById('adBoardLink');
+  if (!link || AD_ITEMS.length === 0) return;
+
+  let nextIndex = Math.floor(Math.random() * AD_ITEMS.length);
+  if (AD_ITEMS.length > 1 && nextIndex === lastAdIndex) {
+    nextIndex = (nextIndex + 1) % AD_ITEMS.length;
   }
   lastAdIndex = nextIndex;
 
-  textEl.classList.add('fade-out');
+  link.classList.add('fade-out');
   setTimeout(() => {
-    textEl.textContent = AD_MESSAGES[nextIndex];
-    textEl.classList.remove('fade-out');
-  }, 350);
+    renderAdItem(AD_ITEMS[nextIndex]);
+    link.classList.remove('fade-out');
+  }, 300);
 }
 
-// Change text randomly every 4 seconds (4000ms)
 rotateAdBoard();
-setInterval(rotateAdBoard, 4000);
+setInterval(rotateAdBoard, 5000);
 </script>
 
 </body>
