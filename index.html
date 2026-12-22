@@ -5135,78 +5135,91 @@ switchStream('yt', document.querySelector('.stream-tab.active'));
 </script>
 
 <script>
-const WHATSAPP_AD_LINK = 'https://wa.me/2349156505821?s=p';
-const MONETAG_FALLBACK_LINK = 'https://uplcm.com/4/8729428';
+(() => {
+  const WHATSAPP_AD_LINK = 'https://wa.me/2349156505821?s=p';
+  const MONETAG_FALLBACK_LINK = 'https://YOUR-MONETAG-DIRECT-LINK.com';
 
-const AD_ITEMS = [
-  // Paid Iconiq Fest banner
-  {
-    type: 'image',
-    src: 'https://i.imgur.com/J1RXehW.jpeg',
-    alt: 'Iconiq Fest Live Banner',
-    href: 'https://www.iconiqfest.com/',
-    label: 'SPONSOR'
-  },
+  const AD_ITEMS = [
+    {
+      type: 'image',
+      src: 'https://i.imgur.com/J1RXehW.jpeg',
+      alt: 'Iconiq Fest Live Banner',
+      href: 'https://www.iconiqfest.com/',
+      label: 'SPONSOR'
+    },
+    { type: 'text', text: 'For sponsored ads message +234 915 650 5821', href: WHATSAPP_AD_LINK },
+    { type: 'text', text: 'Promote your brand to daily football fans — DM now', href: WHATSAPP_AD_LINK },
+    { type: 'text', text: 'Place your banner or link right here • Limited slots', href: WHATSAPP_AD_LINK },
+    { type: 'text', text: 'Daily AI match tips & live hubs — Advertise with us', href: WHATSAPP_AD_LINK },
+    { type: 'text', text: 'Want more reach on matchdays? Book this ad spot', href: WHATSAPP_AD_LINK },
+    { type: 'text', text: 'Sponsored slot open — Reach active football fans today', href: WHATSAPP_AD_LINK },
+    { type: 'text', text: 'Grow your Telegram channel here • Message to book', href: WHATSAPP_AD_LINK },
+    { type: 'text', text: 'Matchday traffic is LIVE — Put your business in front of fans', href: WHATSAPP_AD_LINK },
+    { type: 'text', text: 'Advertise your app, channel, or store right on this board', href: WHATSAPP_AD_LINK },
+    { type: 'text', text: 'High-visibility banner space available — DM for rates', href: WHATSAPP_AD_LINK },
+    { type: 'text', text: 'Be seen every time fans check today’s live matches', href: WHATSAPP_AD_LINK },
+    { type: 'text', text: 'Tap into peak Premier League & UCL traffic — Book now', href: WHATSAPP_AD_LINK }
+  ];
 
-  // Text sponsor slots -> WhatsApp
-  { type: 'text', text: 'For sponsored ads message +234 915 650 5821', href: WHATSAPP_AD_LINK },
-  { type: 'text', text: 'Promote your brand to daily football fans — DM now', href: WHATSAPP_AD_LINK },
-  { type: 'text', text: 'Place your banner or link right here • Limited slots', href: WHATSAPP_AD_LINK },
-  { type: 'text', text: 'Daily AI match tips & live hubs — Advertise with us', href: WHATSAPP_AD_LINK },
-  { type: 'text', text: 'Want more reach on matchdays? Book this ad spot', href: WHATSAPP_AD_LINK },
-  { type: 'text', text: 'Sponsored slot open — Reach active football fans today', href: WHATSAPP_AD_LINK },
-  { type: 'text', text: 'Grow your Telegram channel here • Message to book', href: WHATSAPP_AD_LINK },
-  { type: 'text', text: 'Matchday traffic is LIVE — Put your business in front of fans', href: WHATSAPP_AD_LINK },
-  { type: 'text', text: 'Advertise your app, channel, or store right on this board', href: WHATSAPP_AD_LINK },
-  { type: 'text', text: 'High-visibility banner space available — DM for rates', href: WHATSAPP_AD_LINK },
-  { type: 'text', text: 'Be seen every time fans check today’s live matches', href: WHATSAPP_AD_LINK },
-  { type: 'text', text: 'Tap into peak Premier League & UCL traffic — Book now', href: WHATSAPP_AD_LINK }
-];
+  let lastAdIndex = -1;
 
-let lastAdIndex = -1;
+  function renderAdItem(item) {
+    const board = document.getElementById('adBoard');
+    const link = document.getElementById('adBoardLink');
+    const img = document.getElementById('adBoardImg');
+    const textEl = document.getElementById('adBoardText');
+    const badge = board ? board.querySelector('.ad-badge') : null;
+    if (!board || !link || !img || !textEl) return;
 
-function renderAdItem(item) {
-  const board = document.getElementById('adBoard');
-  const link = document.getElementById('adBoardLink');
-  const img = document.getElementById('adBoardImg');
-  const textEl = document.getElementById('adBoardText');
-  const badge = board ? board.querySelector('.ad-badge') : null;
-  if (!board || !link || !img || !textEl) return;
+    const defaultHref = item.type === 'text' ? WHATSAPP_AD_LINK : MONETAG_FALLBACK_LINK;
+    link.href = item.href || defaultHref;
+    if (badge) badge.textContent = item.label || (item.type === 'image' ? 'SPONSOR' : 'AD');
 
-  const defaultHref = item.type === 'text' ? WHATSAPP_AD_LINK : MONETAG_FALLBACK_LINK;
-  link.href = item.href || defaultHref;
-  if (badge) badge.textContent = item.label || (item.type === 'image' ? 'SPONSOR' : 'AD');
+    if (item.type === 'image' && item.src) {
+      board.classList.add('is-image');
+      img.onload = () => board.classList.add('is-image');
+      img.onerror = () => {
+        board.classList.remove('is-image');
+        textEl.textContent = 'For sponsored ads message +234 915 650 5821';
+      };
+      img.src = item.src;
+      img.alt = item.alt || 'Sponsored Banner';
+    } else {
+      board.classList.remove('is-image');
+      img.removeAttribute('src');
+      textEl.textContent = item.text || '';
+    }
+  }
 
-  if (item.type === 'image' && item.src) {
-    img.src = item.src;
-    img.alt = item.alt || 'Sponsored Banner';
-    board.classList.add('is-image');
+  function rotateAdBoard() {
+    const link = document.getElementById('adBoardLink');
+    if (!link || AD_ITEMS.length === 0) return;
+
+    let nextIndex = Math.floor(Math.random() * AD_ITEMS.length);
+    if (AD_ITEMS.length > 1 && nextIndex === lastAdIndex) {
+      nextIndex = (nextIndex + 1) % AD_ITEMS.length;
+    }
+    lastAdIndex = nextIndex;
+
+    link.classList.add('fade-out');
+    setTimeout(() => {
+      renderAdItem(AD_ITEMS[nextIndex]);
+      link.classList.remove('fade-out');
+    }, 250);
+  }
+
+  function startAdRotator() {
+    if (!document.getElementById('adBoard')) return;
+    renderAdItem(AD_ITEMS[0]); // Show Iconiq Fest banner immediately on load
+    setInterval(rotateAdBoard, 5000);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', startAdRotator);
   } else {
-    img.removeAttribute('src');
-    textEl.textContent = item.text || '';
-    board.classList.remove('is-image');
+    startAdRotator();
   }
-}
-
-function rotateAdBoard() {
-  const link = document.getElementById('adBoardLink');
-  if (!link || AD_ITEMS.length === 0) return;
-
-  let nextIndex = Math.floor(Math.random() * AD_ITEMS.length);
-  if (AD_ITEMS.length > 1 && nextIndex === lastAdIndex) {
-    nextIndex = (nextIndex + 1) % AD_ITEMS.length;
-  }
-  lastAdIndex = nextIndex;
-
-  link.classList.add('fade-out');
-  setTimeout(() => {
-    renderAdItem(AD_ITEMS[nextIndex]);
-    link.classList.remove('fade-out');
-  }, 300);
-}
-
-rotateAdBoard();
-setInterval(rotateAdBoard, 5000);
+})();
 </script>
 
 </body>
