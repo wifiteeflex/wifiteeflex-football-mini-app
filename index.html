@@ -745,11 +745,10 @@ border-radius:50%;
   flex-shrink:0;
 }
 
-.tma-msg-time{
- font-size:10px;
- color: #cbd5e1;
- opacity:0.8;
- font-variant-numeric:tabular-nums;
+.tma-msg-text{
+  font-size:14px;
+  line-height:1.38;
+  color:#f8fafc;
 }
 
 .tma-reply-btn, .tma-delete-btn{
@@ -1655,6 +1654,38 @@ animation:liveButtonBlink 1s infinite;
 .ad-board.is-image .ad-board-img{display:block;}
 .ad-board.is-image .ad-board-text{display:none;}
 
+.live-viewers {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  padding: 4px 9px;
+  margin-top: 5px; /* or swap with: transform: translateY(5px); */
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.live-viewers .eye-icon {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+  font-size: 12px;
+  transform: translateY(0.5px);
+}
+
+#liveViewerCount {
+  display: inline-block;
+  line-height: 1;
+}
+
 </style>
 </head>
 
@@ -1792,24 +1823,24 @@ animation:liveButtonBlink 1s infinite;
     </div>
 
     <!-- TODAY 1 -->
-    <div class="card ai-tip-card" data-correct-score="3 - 1">
+    <div class="card ai-tip-card" data-correct-score="1 - 3">
       <div class="card-top">
         <div class="left-info"><div class="upcoming-badge">UPCOMING</div></div>
-        <div class="hot">Super League</div>
+        <div class="hot">Jamaica League</div>
       </div>
       <div class="match-area">
         <div class="team">
-          <div class="team-logo"><img loading="lazy" src="https://s.sporty.net/ng/main/res/1fe41b069e59a07cb0a81319d639cde5.png"></div>
-          <div class="team-name">Johor Daru</div>
+          <div class="team-logo"><img loading="lazy" src="https://s.sporty.net/global/main/brand/sportybet/mobile/images/default_league_logo_01.aae6e4c3f1.png"></div>
+          <div class="team-name">Dunbeholden FC</div>
         </div>
         <div class="center">
-          <div class="minute" data-kickoff="2026-12-23T13:15:00+01:00">Today 13:15</div>
+          <div class="minute" data-kickoff="2026-12-24T21:00:00+01:00">Today 21:00</div>
           <div class="vs">VS</div>
-          <div class="odds-box"><span>Odds</span><strong>1.50</strong></div>
+          <div class="odds-box"><span>Odds</span><strong>1.70</strong></div>
         </div>
         <div class="team">
-          <div class="team-logo"><img loading="lazy" src="https://s.sporty.net/ng/main/res/bd83587722475b71458bff7252a7f765.png"></div>
-          <div class="team-name">Selangor FC</div>
+          <div class="team-logo"><img loading="lazy" src="https://s.sporty.net/global/main/brand/sportybet/mobile/images/default_league_logo_02.d18449aea2.png"></div>
+          <div class="team-name">Arnett FC</div>
         </div>
       </div>
       <div class="confidence-wrap">
@@ -1820,10 +1851,10 @@ animation:liveButtonBlink 1s infinite;
           <a href="https://omg10.com/4/7461956">H2H</a>
           <a href="https://omg10.com/4/7461956" class="active">Chat</a>
           <a href="https://omg10.com/4/7461956">Lineups</a>
-          <a href="https://omg10.com/4/7461956">Odds</a>
+          <a href="https://omg10.com/4/7461956">Share</a>
         </div>
       </div>
-      <div class="prediction">Home win (HT)</div>
+      <div class="prediction">Over 2.5 Goals (early)</div>
       <div class="buttons">
         <button class="watch no-blink" type="button" onclick="showPage('contestPage', this)" style="background:#3b3b3b;color:#d1d5db;cursor:pointer;animation:none;">💬 LIVE CHAT</button>
         <button class="watch blink-red" onclick="unlockPrediction(this)" style="color:#ffffff;cursor:pointer;">🔒 SEE PREDICTION</button>
@@ -1832,24 +1863,24 @@ animation:liveButtonBlink 1s infinite;
     </div>
 
     <!-- TODAY 2 -->
-    <div class="card ai-tip-card" data-correct-score="2 - 1">
+    <div class="card ai-tip-card" data-correct-score="1 - 2">
       <div class="card-top">
         <div class="left-info"><div class="upcoming-badge">UPCOMING</div></div>
-        <div class="hot">Greece Cup</div>
+        <div class="hot">Jamaica league</div>
       </div>
       <div class="match-area">
         <div class="team">
-          <div class="team-logo"><img loading="lazy" src="https://s.sporty.net/common/main/res/9a2d93f68f6cf000d50421ec381da41.png"></div>
-          <div class="team-name">Thessaloniki</div>
+          <div class="team-logo"><img loading="lazy" src="https://s.sporty.net/global/main/brand/sportybet/mobile/images/default_league_logo_01.aae6e4c3f1.png"></div>
+          <div class="team-name">Racing United FC</div>
         </div>
         <div class="center">
-          <div class="minute" data-kickoff="2026-12-23T14:00:00+01:00">Today 14:00</div>
+          <div class="minute" data-kickoff="2026-12-24T21:00:00+01:00">Today 21:00</div>
           <div class="vs">VS</div>
-          <div class="odds-box"><span>Odds</span><strong>1.15</strong></div>
+          <div class="odds-box"><span>Odds</span><strong>1.53</strong></div>
         </div>
         <div class="team">
-          <div class="team-logo"><img loading="lazy" src="https://s.sporty.net/gh/main/res/ee622cd34c36fd9bee8c00b97187cdf8.png"></div>
-          <div class="team-name">Niki Volou</div>
+          <div class="team-logo"><img loading="lazy" src="https://s.sporty.net/ng/main/res/2fd05fa98d6c47e8113ba0eb6ad89600.png"></div>
+          <div class="team-name">Mount Pleasant FC</div>
         </div>
       </div>
       <div class="confidence-wrap">
@@ -1860,10 +1891,10 @@ animation:liveButtonBlink 1s infinite;
           <a href="https://omg10.com/4/7461956">H2H</a>
           <a href="https://omg10.com/4/7461956" class="active">Chat</a>
           <a href="https://omg10.com/4/7461956">Lineups</a>
-          <a href="https://omg10.com/4/7461956">Odds</a>
+          <a href="https://omg10.com/4/7461956">Share</a>
         </div>
       </div>
-      <div class="prediction">Home win (2up)</div>
+      <div class="prediction">Home or Away (HT)</div>
       <div class="buttons">
         <button class="watch no-blink" type="button" onclick="showPage('contestPage', this)" style="background:#3b3b3b;color:#d1d5db;cursor:pointer;animation:none;">💬 LIVE CHAT</button>
         <button class="watch blink-red" onclick="unlockPrediction(this)" style="color:#ffffff;cursor:pointer;">🔒 SEE PREDICTION</button>
@@ -1872,24 +1903,24 @@ animation:liveButtonBlink 1s infinite;
     </div>
 
     <!-- TODAY 3 -->
-    <div class="card ai-tip-card" data-correct-score="3 - 1">
+    <div class="card ai-tip-card" data-correct-score="1 - 2">
       <div class="card-top">
         <div class="left-info"><div class="upcoming-badge">UPCOMING</div></div>
-        <div class="hot">Greece Cup</div>
+        <div class="hot">Jamaica league</div>
       </div>
       <div class="match-area">
         <div class="team">
-          <div class="team-logo"><img loading="lazy" src="https://s.sporty.net/common/main/res/c2e7b43c331bcf9a42a0642dc3b3bfde.png"></div>
-          <div class="team-name">PAOK</div>
+          <div class="team-logo"><img loading="lazy" src="https://s.sporty.net/global/main/brand/sportybet/mobile/images/default_league_logo_01.aae6e4c3f1.png"></div>
+          <div class="team-name">Tru-Juice FC</div>
         </div>
         <div class="center">
-          <div class="minute" data-kickoff="2026-12-23T18:00:00+01:00">Today 18:00</div>
+          <div class="minute" data-kickoff="2026-12-24T21:00:00+01:00">Today 21:00</div>
           <div class="vs">VS</div>
-          <div class="odds-box"><span>Odds</span><strong>1.14</strong></div>
+          <div class="odds-box"><span>Odds</span><strong>1.18</strong></div>
         </div>
         <div class="team">
-          <div class="team-logo"><img loading="lazy" src="https://s.sporty.net/gh/main/res/e29fe1bddfdf975c8c7366b7f1298fee.png"></div>
-          <div class="team-name">AE Larissa FC</div>
+          <div class="team-logo"><img loading="lazy" src="https://s.sporty.net/global/main/brand/sportybet/mobile/images/default_league_logo_02.d18449aea2.png"></div>
+          <div class="team-name">Montego United</div>
         </div>
       </div>
       <div class="confidence-wrap">
@@ -1900,7 +1931,7 @@ animation:liveButtonBlink 1s infinite;
           <a href="https://omg10.com/4/7461956">H2H</a>
           <a href="https://omg10.com/4/7461956" class="active">Chat</a>
           <a href="https://omg10.com/4/7461956">Lineups</a>
-          <a href="https://omg10.com/4/7461956">Odds</a>
+          <a href="https://omg10.com/4/7461956">Share</a>
         </div>
       </div>
       <div class="prediction">Home Win</div>
@@ -1944,12 +1975,18 @@ animation:liveButtonBlink 1s infinite;
 
   <div class="live-embed-card">
     <div class="live-embed-header">
-      <div>
-        <h3>📺 LIVE MATCH HUB</h3>
-        <p id="liveMatchTitle">Live Football — Feed 1</p>
-      </div>
-      <span class="live-pill">Live</span>
-    </div>
+  <div>
+    <h3>📺 LIVE MATCH HUB</h3>
+    <p id="liveMatchTitle">Live Football — Feed 1</p>
+  </div>
+  <div class="live-status-group">
+  <span class="live-viewers" id="liveViewersBadge">
+    <span class="eye-icon" aria-hidden="true">👁️</span>
+    <span id="liveViewerCount">1</span>
+  </span>
+  <span class="live-pill">Live</span>
+</div>
+</div>
 
     <div class="stream-tabs">
       <button type="button" class="stream-tab active" onclick="switchStream('yt', this)">Feed 1 (YT)</button>
@@ -2665,10 +2702,10 @@ document.addEventListener('DOMContentLoaded', function() {
       "🔐 Securing Connection.",
       "📡 Syncing Match Data...",
       "📊 Checking Team H2H...",
-      "⚽ Getting Team Factor.",
-      "🧠 Running Ai Analysis...",
+      "⚽ Getting Factors...",
+      "🧠 Running Analysis...",
       "⚽ Analyzing Injuries...",
-      "🏆 Final Prediction...."
+      "🏆 Final Prediction..."
     ];
 
     let i = 0;
@@ -3667,8 +3704,15 @@ setInterval(() => {
 })();
 </script>
 
+<!-- Firebase Compat SDK (only needed for real multi-user count) -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
 <script>
-/* STREAK + LIVE STREAMS */
+/* STREAK + LIVE STREAMS + REALTIME VIEWER COUNT (30s LEAVE GRACE) */
+const FIREBASE_DB_URL = "https://pitchpulse-live-default-rtdb.firebaseio.com";
+const LEAVE_GRACE_MS = 30000; // 30 seconds
+
 function updateDailyStreak() {
   const today = new Date().toDateString();
   const lastVisit = localStorage.getItem('ai_last_visit');
@@ -3690,6 +3734,83 @@ const STREAMS = {
   tracker: { title: 'Repiertswiller VS RC Lens', source: 'fddoDoujqO4', note: 'Repiertswiller VS RC Lens.' }
 };
 
+let currentStreamKey = 'yt';
+let db = null;
+let myPresenceRef = null;
+let activeCountRef = null;
+let activeCountListener = null;
+let leaveTimer = null;
+
+function clearLeaveTimer() {
+  if (leaveTimer) {
+    clearTimeout(leaveTimer);
+    leaveTimer = null;
+  }
+}
+
+// Unique viewer ID per device session
+const VIEWER_ID = (() => {
+  try {
+    let id = sessionStorage.getItem('tma_viewer_id');
+    if (!id) {
+      id = 'u_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+      sessionStorage.setItem('tma_viewer_id', id);
+    }
+    return id;
+  } catch (_) {
+    return 'u_' + Math.random().toString(36).slice(2, 10);
+  }
+})();
+
+function initLiveCounter() {
+  if (!FIREBASE_DB_URL || typeof firebase === 'undefined') return;
+  try {
+    if (!firebase.apps.length) {
+      firebase.initializeApp({ databaseURL: FIREBASE_DB_URL });
+    }
+    db = firebase.database();
+  } catch (err) {
+    console.warn('Live counter init skipped:', err);
+  }
+}
+
+function setViewerCountUI(num) {
+  const el = document.getElementById('liveViewerCount');
+  if (el) el.textContent = String(Math.max(1, Number(num) || 1));
+}
+
+function joinStreamPresence(streamKey) {
+  if (!db) {
+    setViewerCountUI(1);
+    return;
+  }
+
+  // Remove old stream listener & presence when switching feeds
+  if (myPresenceRef) {
+    myPresenceRef.remove().catch(() => {});
+    myPresenceRef = null;
+  }
+  if (activeCountRef && activeCountListener) {
+    activeCountRef.off('value', activeCountListener);
+    activeCountRef = null;
+    activeCountListener = null;
+  }
+
+  const streamPath = `live_viewers/${streamKey}`;
+  myPresenceRef = db.ref(`${streamPath}/${VIEWER_ID}`);
+
+  // Auto-remove user immediately when they close the app or lose connection
+  myPresenceRef.onDisconnect().remove();
+  myPresenceRef.set({ joinedAt: firebase.database.ServerValue.TIMESTAMP });
+
+  // Listen to live viewer count for this stream
+  activeCountRef = db.ref(streamPath);
+  activeCountListener = activeCountRef.on('value', (snap) => {
+    const count = snap.exists() ? snap.numChildren() : 1;
+    setViewerCountUI(count);
+  });
+}
+
 function resolveEmbedSrc(source) {
   if (!source) return 'about:blank';
   if (/^https?:\/\//i.test(source)) return source;
@@ -3699,14 +3820,43 @@ function resolveEmbedSrc(source) {
 function switchStream(key, btn) {
   const item = STREAMS[key];
   if (!item) return;
+  clearLeaveTimer();
+  currentStreamKey = key;
   document.querySelectorAll('.stream-tab').forEach(el => el.classList.remove('active'));
   if (btn) btn.classList.add('active');
   document.getElementById('liveMatchTitle').textContent = item.title;
   document.getElementById('liveEmbedFrame').src = resolveEmbedSrc(item.source);
   document.getElementById('externalStreamLink').href = STREAM_MONETAG_LINK;
   document.getElementById('embedStatusNote').textContent = item.note;
+
+  // Move this user's live viewer count to the selected stream
+  joinStreamPresence(key);
 }
 
+// Clean up when user leaves or closes the page
+window.addEventListener('beforeunload', () => {
+  clearLeaveTimer();
+  if (myPresenceRef) myPresenceRef.remove().catch(() => {});
+});
+
+// 30-second grace delay before removing presence on tab switch / background
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) {
+    clearLeaveTimer();
+    leaveTimer = setTimeout(() => {
+      if (document.hidden && myPresenceRef) {
+        myPresenceRef.remove().catch(() => {});
+      }
+    }, LEAVE_GRACE_MS);
+  } else {
+    clearLeaveTimer();
+    if (currentStreamKey) {
+      joinStreamPresence(currentStreamKey);
+    }
+  }
+});
+
+initLiveCounter();
 updateDailyStreak();
 switchStream('yt', document.querySelector('.stream-tab.active'));
 </script>
