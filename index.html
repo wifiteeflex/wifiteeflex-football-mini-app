@@ -1686,6 +1686,71 @@ animation:liveButtonBlink 1s infinite;
   line-height: 1;
 }
 
+.xmas-gift-fab {
+  position: fixed;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 950;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 10px 11px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 16px;
+  background: linear-gradient(160deg, #b91c1c, #15803d);
+  color: #fff;
+  font-weight: 700;
+  font-size: 11px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+}
+.xmas-gift-fab .emoji { font-size: 24px; line-height: 1; }
+.xmas-gift-fab.is-locked { opacity: 0.72; filter: grayscale(0.25); }
+
+.xmas-gift-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.72);
+}
+.xmas-gift-modal.open { display: flex; }
+.xmas-gift-card {
+  width: 100%;
+  max-width: 340px;
+  padding: 18px;
+  border-radius: 16px;
+  background: #141821;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  text-align: center;
+}
+.xmas-gift-pin {
+  margin: 12px 0;
+  padding: 12px;
+  border-radius: 10px;
+  background: #0b0e14;
+  font-family: monospace;
+  font-size: 16px;
+  letter-spacing: 1px;
+  user-select: all;
+}
+.xmas-gift-close {
+  margin-top: 8px;
+  width: 100%;
+  padding: 10px;
+  border: 0;
+  border-radius: 10px;
+  background: #22c55e;
+  color: #07130b;
+  font-weight: 700;
+}
+
 </style>
 </head>
 
@@ -1958,6 +2023,22 @@ animation:liveButtonBlink 1s infinite;
         <button type="submit" id="tma-send-btn">Send</button>
       </form>
     </div>
+
+    <!-- 1. Floating Gift Box stays inside the chat wrapper -->
+    <button id="xmasGiftFab" class="xmas-gift-fab" type="button" aria-label="Christmas Airtime Gift">
+      <span class="emoji">🎁</span>
+      <span id="xmasGiftTimer">OPEN</span>
+    </button>
+  </div>
+</div>
+
+<!-- 2. Modal sits at root level (outside .page) so it's never clipped -->
+<div id="xmasGiftModal" class="xmas-gift-modal" role="dialog" aria-modal="true">
+  <div class="xmas-gift-card">
+    <h3 id="xmasGiftTitle">Christmas Airtime Drop</h3>
+    <p id="xmasGiftDesc">Watch ad first to try claiming the recharge PIN.</p>
+    <div id="xmasGiftPin" class="xmas-gift-pin" style="display:none;"></div>
+    <button id="xmasGiftClose" class="xmas-gift-close" type="button">Close</button>
   </div>
 </div>
 
@@ -3995,6 +4076,167 @@ switchStream('yt', document.querySelector('.stream-tab.active'));
 
     setTimeout(() => tree.remove(), 560);
   }, { passive: true });
+</script>
+
+<script>
+(function () {
+  const GIFT_COOLDOWN_MS = 5 * 60 * 1000;
+  const AD_WAIT_SECONDS = 10;
+  const db = firebase.database();
+  const giftRef = db.ref('chat_gift');
+
+  const fab = document.getElementById('xmasGiftFab');
+  const timerEl = document.getElementById('xmasGiftTimer');
+  const modal = document.getElementById('xmasGiftModal');
+  const titleEl = document.getElementById('xmasGiftTitle');
+  const descEl = document.getElementById('xmasGiftDesc');
+  const pinEl = document.getElementById('xmasGiftPin');
+  const closeBtn = document.getElementById('xmasGiftClose');
+
+  const claimerId = (window.Telegram && Telegram.WebApp && Telegram.WebApp.initDataUnsafe && Telegram.WebApp.initDataUnsafe.user && Telegram.WebApp.initDataUnsafe.user.id)
+    ? 'tg_' + Telegram.WebApp.initDataUnsafe.user.id
+    : (localStorage.getItem('pp_claimer_id') || (() => {
+        const id = 'u_' + Math.random().toString(36).slice(2, 10);
+        localStorage.setItem('pp_claimer_id', id);
+        return id;
+      })());
+
+  let latestGift = null;
+  let busy = false;
+
+  function formatLeft(ms) {
+    const totalSec = Math.max(0, Math.ceil(ms / 1000));
+    const m = String(Math.floor(totalSec / 60)).padStart(2, '0');
+    const s = String(totalSec % 60).padStart(2, '0');
+    return `${m}:${s}`;
+  }
+
+  function renderFab() {
+    const now = Date.now();
+    const nextDropAt = (latestGift && latestGift.nextDropAt) || 0;
+    const hasUnclaimedPin = Boolean(latestGift && latestGift.pin && !latestGift.claimedBy && now >= nextDropAt);
+
+    if (hasUnclaimedPin) {
+      fab.classList.remove('is-locked');
+      timerEl.textContent = 'CLAIM';
+    } else if (nextDropAt > now) {
+      fab.classList.add('is-locked');
+      timerEl.textContent = formatLeft(nextDropAt - now);
+    } else {
+      fab.classList.add('is-locked');
+      timerEl.textContent = 'SOON';
+    }
+  }
+
+  function openModal(title, desc, pin) {
+    titleEl.textContent = title;
+    descEl.textContent = desc;
+    if (pin) {
+      pinEl.textContent = pin;
+      pinEl.style.display = 'block';
+    } else {
+      pinEl.style.display = 'none';
+    }
+    modal.classList.add('open');
+  }
+
+  function runTenSecondAdGate(onTick) {
+    return new Promise((resolve) => {
+      const endsAt = Date.now() + AD_WAIT_SECONDS * 1000;
+      let done = false;
+
+      if (typeof window.show_10317085 === 'function') {
+        Promise.resolve(window.show_10317085()).catch(() => {});
+      }
+
+      const tick = () => {
+        if (done) return;
+        const left = Math.max(0, Math.ceil((endsAt - Date.now()) / 1000));
+        onTick(left);
+        if (left <= 0) {
+          done = true;
+          clearInterval(timer);
+          document.removeEventListener('visibilitychange', tick);
+          resolve();
+        }
+      };
+
+      tick();
+      const timer = setInterval(tick, 250);
+      document.addEventListener('visibilitychange', tick);
+    });
+  }
+
+  giftRef.on('value', (snap) => {
+    latestGift = snap.val() || null;
+    renderFab();
+  });
+
+  setInterval(renderFab, 1000);
+
+  closeBtn.addEventListener('click', () => {
+    if (!closeBtn.disabled) modal.classList.remove('open');
+  });
+
+  fab.addEventListener('click', async () => {
+    if (busy) return;
+    const now = Date.now();
+    const nextDropAt = (latestGift && latestGift.nextDropAt) || 0;
+
+    if (!latestGift || !latestGift.pin || latestGift.claimedBy || now < nextDropAt) {
+      openModal(
+        'Next Drop Loading',
+        nextDropAt > now
+          ? `Already claimed. Next airtime drop in ${formatLeft(nextDropAt - now)}.`
+          : 'Waiting for the next MTN / Glo / Airtel PIN drop.'
+      );
+      return;
+    }
+
+    busy = true;
+    pinEl.style.display = 'none';
+    closeBtn.disabled = true;
+    openModal('Ad Check In Progress', 'Complete the 10s Monetag interstitial before unlocking the gift...');
+
+    try {
+      await runTenSecondAdGate((secLeft) => {
+        descEl.textContent = secLeft > 0
+          ? `Please wait ${secLeft}s to verify your ad view...`
+          : 'Checking if the gift is still available...';
+      });
+
+      const tx = await giftRef.transaction((curr) => {
+        if (!curr || !curr.pin || curr.claimedBy || Date.now() < (curr.nextDropAt || 0)) {
+          return;
+        }
+        return {
+          ...curr,
+          claimedBy: claimerId,
+          claimedAt: Date.now(),
+          nextDropAt: Date.now() + GIFT_COOLDOWN_MS
+        };
+      });
+
+      if (tx.committed && tx.snapshot && tx.snapshot.val() && tx.snapshot.val().claimedBy === claimerId) {
+        const won = tx.snapshot.val();
+        openModal(
+          `🎉 You Won ${won.network || 'Airtime'}!`,
+          'Tap and hold to copy your recharge PIN before the next drop.',
+          won.pin
+        );
+      } else {
+        const updated = (tx.snapshot && tx.snapshot.val()) || latestGift;
+        const left = updated && updated.nextDropAt ? formatLeft(updated.nextDropAt - Date.now()) : '05:00';
+        openModal('Too Late!', `Someone else grabbed it first. Next drop in ${left}.`);
+      }
+    } catch (err) {
+      openModal('Try Again', 'Could not verify the gift drop right now.');
+    } finally {
+      closeBtn.disabled = false;
+      busy = false;
+    }
+  });
+})();
 </script>
 
 </body>
