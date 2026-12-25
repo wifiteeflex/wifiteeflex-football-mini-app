@@ -1686,27 +1686,6 @@ animation:liveButtonBlink 1s infinite;
   line-height: 1;
 }
 
-.xmas-bubble {
-  position: fixed;
-  width: 26px;
-  height: 26px;
-  border-radius: 999px;
-  border: 2px solid rgba(255, 255, 255, 0.9);
-  background: radial-gradient(circle, rgba(239, 68, 68, 0.35), rgba(34, 197, 94, 0.15));
-  pointer-events: none;
-  transform: translate(-50%, -50%) scale(0.35);
-  opacity: 0.95;
-  z-index: 9998;
-  animation: xmasPop 420ms ease-out forwards;
-}
-
-@keyframes xmasPop {
-  to {
-    transform: translate(-50%, -50%) scale(1.9);
-    opacity: 0;
-  }
-}
-
 </style>
 </head>
 
@@ -3975,19 +3954,40 @@ switchStream('yt', document.querySelector('.stream-tab.active'));
 })();
 </script>
 
+<style>
+  .xmas-bubble {
+    position: fixed;
+    width: 28px;
+    height: 28px;
+    border-radius: 999px;
+    border: 2px solid #ffffff;
+    background: radial-gradient(circle, rgba(239, 68, 68, 0.55), rgba(34, 197, 94, 0.25));
+    pointer-events: none;
+    transform: translate(-50%, -50%) scale(0.35);
+    opacity: 1;
+    z-index: 2147483647;
+    animation: xmasPop 450ms ease-out forwards;
+  }
+  @keyframes xmasPop {
+    to {
+      transform: translate(-50%, -50%) scale(2);
+      opacity: 0;
+    }
+  }
+</style>
 <script>
-document.addEventListener('pointerdown', (e) => {
-  const target = e.target.closest('button, a, .stream-tab, [role="button"]');
-  if (!target) return;
+  document.addEventListener('pointerdown', function (e) {
+    const target = e.target.closest('button, a, .stream-tab, [role="button"]');
+    if (!target) return;
 
-  const bubble = document.createElement('span');
-  bubble.className = 'xmas-bubble';
-  bubble.style.left = `${e.clientX}px`;
-  bubble.style.top = `${e.clientY}px`;
-  document.body.appendChild(bubble);
+    const bubble = document.createElement('span');
+    bubble.className = 'xmas-bubble';
+    bubble.style.left = `${e.clientX}px`;
+    bubble.style.top = `${e.clientY}px`;
+    document.body.appendChild(bubble);
 
-  bubble.addEventListener('animationend', () => bubble.remove(), { once: true });
-}, { passive: true });
+    setTimeout(() => bubble.remove(), 500);
+  }, { passive: true });
 </script>
 
 </body>
