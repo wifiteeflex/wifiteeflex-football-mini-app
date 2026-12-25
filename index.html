@@ -1700,7 +1700,7 @@ animation:liveButtonBlink 1s infinite;
 
 .xmas-gift-top-card {
   display: none;
-  width: 220px;
+  width: 224px;
   padding: 10px 12px;
   border-radius: 12px;
   background: #101820;
@@ -1712,8 +1712,22 @@ animation:liveButtonBlink 1s infinite;
 }
 .xmas-gift-top-card.open { display: block; }
 .xmas-gift-top-net { font-weight: 800; color: #4ade80; text-transform: uppercase; }
-.xmas-gift-top-pin { margin-top: 4px; font-family: monospace; font-size: 13px; user-select: all; }
+.xmas-gift-top-pin { margin-top: 4px; font-family: monospace; font-size: 13px; user-select: all; word-break: break-all; }
 .xmas-gift-top-amt { margin-top: 2px; color: #fde047; font-weight: 700; }
+
+.xmas-gift-copy-btn {
+  margin-top: 8px;
+  width: 100%;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: #22c55e;
+  color: #07130b;
+  font-weight: 800;
+  font-size: 12px;
+  cursor: pointer;
+}
+.xmas-gift-copy-btn.copied { background: #fde047; }
 
 .xmas-gift-fab {
   display: flex;
@@ -1732,8 +1746,9 @@ animation:liveButtonBlink 1s infinite;
 }
 .xmas-gift-fab.is-open {
   background: linear-gradient(160deg, #16a34a, #15803d);
-  cursor: default;
+  cursor: pointer;
 }
+.xmas-gift-fab:disabled { opacity: 0.92; cursor: default; }
 .xmas-gift-fab .emoji { font-size: 24px; line-height: 1; }
 
 </style>
@@ -2014,8 +2029,9 @@ animation:liveButtonBlink 1s infinite;
         <div id="xmasGiftNet" class="xmas-gift-top-net"></div>
         <div id="xmasGiftPin" class="xmas-gift-top-pin"></div>
         <div id="xmasGiftAmt" class="xmas-gift-top-amt"></div>
+        <button id="xmasGiftCopy" class="xmas-gift-copy-btn" type="button">Copy PIN</button>
       </div>
-      <button id="xmasGiftFab" class="xmas-gift-fab" type="button" aria-label="Christmas Airtime Gift">
+      <button id="xmasGiftFab" class="xmas-gift-fab" type="button" aria-label="Christmas Airtime Gift" disabled>
         <span class="emoji">🎁</span>
         <span id="xmasGiftTimer">05:00</span>
       </button>
@@ -4063,21 +4079,23 @@ switchStream('yt', document.querySelector('.stream-tab.active'));
 <script>
 (function () {
   const EPOCH_ANCHOR_MS = Date.UTC(2026, 11, 25, 0, 0, 0);
-  const GIFT_INTERVAL_MS = 5 * 15 * 1000; // 5 min countdown
-  const OPEN_WINDOW_MS = 30 * 1000;     // 1 min OPEN to claim
-  const CARD_SHOW_MS = 60 * 1000;       // 1 min card stays visible after claim
+  const GIFT_INTERVAL_MS = 5 * 15 * 1000; // 5-minute locked countdown
+  const OPEN_WINDOW_MS = 30 * 1000;     // 1-minute OPEN window to tap
+  const CARD_SHOW_MS = 60 * 1000;       // 1-minute card display before auto-close
   const MONETAG_ONCLICK_URL = 'https://otieu.com/4/YOUR_ONCLICK_ZONE_ID';
 
+  // Edit your manual cards here (one card shown per cycle)
   const GIFT_CARDS = [
-    { network: 'AIRTEL', pin: '1234-5678-9012-3456', amount: '₦2000' },
-    { network: 'MTN',    pin: '2345-6789-0123-4567', amount: '₦500' },
-    { network: 'GLO',    pin: '3456-7890-1234-5678', amount: '₦1000' }
+    { network: 'AIRTEL', pin: '1234-5678-9012-3456', amount: '₦200' },
+    { network: 'MTN',    pin: '2345-6789-0123-4567', amount: '₦200' },
+    { network: 'GLO',    pin: '3456-7890-1234-5678', amount: '₦200' }
   ];
 
   const topCard = document.getElementById('xmasGiftTopCard');
   const netEl = document.getElementById('xmasGiftNet');
   const pinEl = document.getElementById('xmasGiftPin');
   const amtEl = document.getElementById('xmasGiftAmt');
+  const copyBtn = document.getElementById('xmasGiftCopy');
   const fab = document.getElementById('xmasGiftFab');
   const emojiEl = fab ? fab.querySelector('.emoji') : null;
   const timerEl = document.getElementById('xmasGiftTimer');
@@ -4085,9 +4103,10 @@ switchStream('yt', document.querySelector('.stream-tab.active'));
   if (!topCard || !fab || !timerEl) return;
 
   const CYCLE_MS = GIFT_INTERVAL_MS + OPEN_WINDOW_MS;
-  let adDoneForCycle = -1;
+  let openingCycle = -1;
   let revealedCycle = -1;
   let cardExpiresAt = 0;
+  let copyResetTimer = null;
 
   function getCycleState(now = Date.now()) {
     const elapsed = Math.max(0, now - EPOCH_ANCHOR_MS);
@@ -4109,20 +4128,44 @@ switchStream('yt', document.querySelector('.stream-tab.active'));
     netEl.textContent = card.network || 'AIRTIME';
     pinEl.textContent = card.pin || '';
     amtEl.textContent = card.amount || '';
+    if (copyBtn && !copyBtn.classList.contains('copied')) {
+      copyBtn.textContent = 'Copy PIN';
+    }
     topCard.classList.add('open');
   }
 
   function hideCard() {
     topCard.classList.remove('open');
+    if (copyBtn) {
+      copyBtn.textContent = 'Copy PIN';
+      copyBtn.classList.remove('copied');
+    }
   }
 
   function triggerMonetagOnclick() {
+    const promises = [];
     if (typeof window.show_10317085 === 'function') {
-      try { window.show_10317085(); } catch (_) {}
+      try {
+        promises.push(Promise.resolve(window.show_10317085()).catch(() => {}));
+      } catch (_) {}
     }
     if (MONETAG_ONCLICK_URL && !MONETAG_ONCLICK_URL.includes('YOUR_ONCLICK_ZONE_ID')) {
-      window.open(MONETAG_ONCLICK_URL, '_blank', 'noopener,noreferrer');
+      try {
+        window.open(MONETAG_ONCLICK_URL, '_blank', 'noopener,noreferrer');
+      } catch (_) {}
     }
+    return Promise.all(promises);
+  }
+
+  function revealForCycle(cycle, card, now = Date.now()) {
+    revealedCycle = cycle;
+    openingCycle = -1;
+    cardExpiresAt = now + CARD_SHOW_MS;
+    fab.disabled = true;
+    fab.classList.add('is-open');
+    if (emojiEl) emojiEl.textContent = '📭';
+    timerEl.textContent = formatMMSS(CARD_SHOW_MS);
+    showCard(card);
   }
 
   function syncUI() {
@@ -4130,7 +4173,6 @@ switchStream('yt', document.querySelector('.stream-tab.active'));
     const { cycle, isOpenWindow, countdownLeftMs } = getCycleState(now);
     const card = GIFT_CARDS[cycle % GIFT_CARDS.length];
 
-    // 1. Card already revealed: keep showing for 1 minute, then close
     if (revealedCycle === cycle && now < cardExpiresAt) {
       fab.disabled = true;
       fab.classList.add('is-open');
@@ -4145,7 +4187,14 @@ switchStream('yt', document.querySelector('.stream-tab.active'));
       hideCard();
     }
 
-    // 2. Countdown still running: box locked
+    if (openingCycle === cycle && isOpenWindow) {
+      fab.disabled = true;
+      fab.classList.add('is-open');
+      if (emojiEl) emojiEl.textContent = '📭';
+      timerEl.textContent = 'AD...';
+      return;
+    }
+
     if (!isOpenWindow) {
       hideCard();
       fab.disabled = true;
@@ -4155,36 +4204,86 @@ switchStream('yt', document.querySelector('.stream-tab.active'));
       return;
     }
 
-    // 3. Countdown finished: stays 📭 OPEN for 1 minute so users can claim
     fab.disabled = false;
     fab.classList.add('is-open');
     if (emojiEl) emojiEl.textContent = '📭';
-    timerEl.textContent = adDoneForCycle === cycle ? 'CLAIM' : 'OPEN';
+    timerEl.textContent = 'OPEN';
   }
 
-  fab.addEventListener('click', () => {
+  function fallbackCopy(text) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function copyPinValue(text) {
+    if (!text) return Promise.resolve(false);
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      return navigator.clipboard.writeText(text)
+        .then(() => true)
+        .catch(() => fallbackCopy(text));
+    }
+    return Promise.resolve(fallbackCopy(text));
+  }
+
+  if (copyBtn) {
+    copyBtn.addEventListener('click', async (e) => {
+      e.stopPropagation();
+      const pinValue = (pinEl && pinEl.textContent || '').trim();
+      const ok = await copyPinValue(pinValue);
+      copyBtn.textContent = ok ? 'Copied!' : 'Copy failed';
+      copyBtn.classList.toggle('copied', ok);
+      clearTimeout(copyResetTimer);
+      copyResetTimer = setTimeout(() => {
+        copyBtn.textContent = 'Copy PIN';
+        copyBtn.classList.remove('copied');
+      }, 2000);
+    });
+  }
+
+  fab.addEventListener('click', async () => {
     const now = Date.now();
     const { cycle, isOpenWindow } = getCycleState(now);
-    if (!isOpenWindow || fab.disabled || revealedCycle === cycle) return;
+    if (!isOpenWindow || fab.disabled || openingCycle === cycle || revealedCycle === cycle) return;
 
     const card = GIFT_CARDS[cycle % GIFT_CARDS.length];
-
-    // Tap 1: Monetag onclick first
-    if (adDoneForCycle !== cycle) {
-      adDoneForCycle = cycle;
-      triggerMonetagOnclick();
-      timerEl.textContent = 'CLAIM';
-      return;
-    }
-
-    // Tap 2: Reveal card above box + start 1-minute countdown
-    revealedCycle = cycle;
-    cardExpiresAt = now + CARD_SHOW_MS;
+    openingCycle = cycle;
     fab.disabled = true;
-    fab.classList.add('is-open');
-    if (emojiEl) emojiEl.textContent = '📭';
-    timerEl.textContent = formatMMSS(CARD_SHOW_MS);
-    showCard(card);
+    timerEl.textContent = 'AD...';
+
+    await triggerMonetagOnclick();
+
+    const finishReveal = () => {
+      document.removeEventListener('visibilitychange', onVisible);
+      const current = getCycleState();
+      if (current.cycle === cycle && revealedCycle !== cycle) {
+        revealForCycle(cycle, GIFT_CARDS[cycle % GIFT_CARDS.length]);
+      } else {
+        openingCycle = -1;
+        syncUI();
+      }
+    };
+
+    const onVisible = () => {
+      if (!document.hidden) finishReveal();
+    };
+
+    if (document.hidden) {
+      document.addEventListener('visibilitychange', onVisible);
+    } else {
+      finishReveal();
+    }
   });
 
   syncUI();
