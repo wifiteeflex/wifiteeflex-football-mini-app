@@ -3450,7 +3450,7 @@ setInterval(updateMatchClocks, 1000);
 
 <script>
 /* COUNTDOWN FOR PREMIER LEAGUE CARDS */
-const unlockDateText = "01 January 2026 at 12:00";
+const unlockDateText = "02 January 2027 at 13:30";
 
 function parseUnlockDate(dateText) {
   const months = {
@@ -3460,6 +3460,7 @@ function parseUnlockDate(dateText) {
   const match = dateText.match(/^(\d{1,2}) (\w+) (\d{4}) at (\d{1,2}):(\d{2})$/);
   if (!match || months[match[2]] === undefined) throw new Error("Invalid countdown date format");
   const [, day, month, year, hour, minute] = match;
+  // WAT is UTC+1, so subtract 1 hour when building the UTC timestamp
   return Date.UTC(Number(year), months[month], Number(day), Number(hour) - 1, Number(minute));
 }
 
