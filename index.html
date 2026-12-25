@@ -4062,17 +4062,16 @@ switchStream('yt', document.querySelector('.stream-tab.active'));
 
 <script>
 (function () {
-  // Synchronized global clock so all phones stay aligned and refreshes never reset
   const EPOCH_ANCHOR_MS = Date.UTC(2026, 11, 25, 0, 0, 0);
-  const GIFT_INTERVAL_MS = 5 * 60 * 1000;
-  const CARD_SHOW_MS = 60 * 1000; // 1 minute open window once claimed
-  const MONETAG_ONCLICK_URL = 'https://otieu.com/4/YOUR_ONCLICK_ZONE_ID'; // Replace with your Monetag onclick link
+  const GIFT_INTERVAL_MS = 5 * 15 * 1000; // 5 min countdown
+  const OPEN_WINDOW_MS = 30 * 1000;     // 1 min OPEN to claim
+  const CARD_SHOW_MS = 60 * 1000;       // 1 min card stays visible after claim
+  const MONETAG_ONCLICK_URL = 'https://otieu.com/4/YOUR_ONCLICK_ZONE_ID';
 
-  // Edit your manual cards here (only ONE card is shown per slot)
   const GIFT_CARDS = [
-    { network: 'AIRTEL', pin: '1234-5678-9012-3456', amount: '₦200' },
-    { network: 'MTN',    pin: '2345-6789-0123-4567', amount: '₦200' },
-    { network: 'GLO',    pin: '3456-7890-1234-5678', amount: '₦200' }
+    { network: 'AIRTEL', pin: '1234-5678-9012-3456', amount: '₦2000' },
+    { network: 'MTN',    pin: '2345-6789-0123-4567', amount: '₦500' },
+    { network: 'GLO',    pin: '3456-7890-1234-5678', amount: '₦1000' }
   ];
 
   const topCard = document.getElementById('xmasGiftTopCard');
@@ -4085,16 +4084,18 @@ switchStream('yt', document.querySelector('.stream-tab.active'));
 
   if (!topCard || !fab || !timerEl) return;
 
-  let adDoneForSlot = -1;
-  let openedSlot = -1;
-  let openExpiresAt = 0;
+  const CYCLE_MS = GIFT_INTERVAL_MS + OPEN_WINDOW_MS;
+  let adDoneForCycle = -1;
+  let revealedCycle = -1;
+  let cardExpiresAt = 0;
 
-  function getSlotState(now = Date.now()) {
+  function getCycleState(now = Date.now()) {
     const elapsed = Math.max(0, now - EPOCH_ANCHOR_MS);
-    const slot = Math.floor(elapsed / GIFT_INTERVAL_MS);
-    const nextSlotMs = (slot + 1) * GIFT_INTERVAL_MS;
-    const remainingMs = Math.max(0, nextSlotMs - elapsed);
-    return { slot, remainingMs };
+    const cycle = Math.floor(elapsed / CYCLE_MS);
+    const posInCycle = elapsed % CYCLE_MS;
+    const isOpenWindow = posInCycle >= GIFT_INTERVAL_MS;
+    const countdownLeftMs = isOpenWindow ? 0 : (GIFT_INTERVAL_MS - posInCycle);
+    return { cycle, isOpenWindow, countdownLeftMs };
   }
 
   function formatMMSS(ms) {
@@ -4126,60 +4127,59 @@ switchStream('yt', document.querySelector('.stream-tab.active'));
 
   function syncUI() {
     const now = Date.now();
-    const { slot, remainingMs } = getSlotState(now);
-    const card = GIFT_CARDS[slot % GIFT_CARDS.length];
+    const { cycle, isOpenWindow, countdownLeftMs } = getCycleState(now);
+    const card = GIFT_CARDS[cycle % GIFT_CARDS.length];
 
-    // If a card was revealed, keep it up for 1 minute, then close back to the 5-min box
-    if (openedSlot === slot && now < openExpiresAt) {
+    // 1. Card already revealed: keep showing for 1 minute, then close
+    if (revealedCycle === cycle && now < cardExpiresAt) {
       fab.disabled = true;
       fab.classList.add('is-open');
       if (emojiEl) emojiEl.textContent = '📭';
-      timerEl.textContent = formatMMSS(openExpiresAt - now);
+      timerEl.textContent = formatMMSS(cardExpiresAt - now);
       showCard(card);
       return;
     }
 
-    // 1-minute window finished (or new slot arrived): close card and return to box
-    if (openedSlot !== -1 && (openedSlot !== slot || now >= openExpiresAt)) {
-      openedSlot = -1;
-      openExpiresAt = 0;
+    if (cardExpiresAt && now >= cardExpiresAt) {
+      cardExpiresAt = 0;
       hideCard();
     }
 
-    // Countdown still running -> box cannot be clicked
-    if (remainingMs > 0) {
+    // 2. Countdown still running: box locked
+    if (!isOpenWindow) {
+      hideCard();
       fab.disabled = true;
       fab.classList.remove('is-open');
       if (emojiEl) emojiEl.textContent = '🎁';
-      timerEl.textContent = formatMMSS(remainingMs);
+      timerEl.textContent = formatMMSS(countdownLeftMs);
       return;
     }
 
-    // Countdown completed -> show OPEN so user can claim
+    // 3. Countdown finished: stays 📭 OPEN for 1 minute so users can claim
     fab.disabled = false;
     fab.classList.add('is-open');
     if (emojiEl) emojiEl.textContent = '📭';
-    timerEl.textContent = adDoneForSlot === slot ? 'CLAIM' : 'OPEN';
+    timerEl.textContent = adDoneForCycle === cycle ? 'CLAIM' : 'OPEN';
   }
 
   fab.addEventListener('click', () => {
     const now = Date.now();
-    const { slot, remainingMs } = getSlotState(now);
-    if (remainingMs > 0 || fab.disabled || openedSlot === slot) return;
+    const { cycle, isOpenWindow } = getCycleState(now);
+    if (!isOpenWindow || fab.disabled || revealedCycle === cycle) return;
 
-    const card = GIFT_CARDS[slot % GIFT_CARDS.length];
+    const card = GIFT_CARDS[cycle % GIFT_CARDS.length];
 
-    // Step 1: Monetag onclick FIRST before card PIN reveals
-    if (adDoneForSlot !== slot) {
-      adDoneForSlot = slot;
+    // Tap 1: Monetag onclick first
+    if (adDoneForCycle !== cycle) {
+      adDoneForCycle = cycle;
       triggerMonetagOnclick();
       timerEl.textContent = 'CLAIM';
       return;
     }
 
-    // Step 2: Reveal single card above box and start 1-minute countdown
-    openedSlot = slot;
-    openExpiresAt = now + CARD_SHOW_MS;
+    // Tap 2: Reveal card above box + start 1-minute countdown
+    revealedCycle = cycle;
+    cardExpiresAt = now + CARD_SHOW_MS;
     fab.disabled = true;
     fab.classList.add('is-open');
     if (emojiEl) emojiEl.textContent = '📭';
