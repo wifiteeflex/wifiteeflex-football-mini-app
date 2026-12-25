@@ -4082,6 +4082,8 @@ switchStream('yt', document.querySelector('.stream-tab.active'));
 (function () {
   const GIFT_COOLDOWN_MS = 5 * 60 * 1000;
   const AD_WAIT_SECONDS = 10;
+  const STORAGE_KEY = 'pp_xmas_gift_next_drop_at';
+
   const db = firebase.database();
   const giftRef = db.ref('chat_gift');
 
@@ -4093,7 +4095,15 @@ switchStream('yt', document.querySelector('.stream-tab.active'));
   const pinEl = document.getElementById('xmasGiftPin');
   const closeBtn = document.getElementById('xmasGiftClose');
 
-  const claimerId = (window.Telegram && Telegram.WebApp && Telegram.WebApp.initDataUnsafe && Telegram.WebApp.initDataUnsafe.user && Telegram.WebApp.initDataUnsafe.user.id)
+  if (!fab || !timerEl || !modal || !closeBtn) return;
+
+  const claimerId = (
+    window.Telegram &&
+    Telegram.WebApp &&
+    Telegram.WebApp.initDataUnsafe &&
+    Telegram.WebApp.initDataUnsafe.user &&
+    Telegram.WebApp.initDataUnsafe.user.id
+  )
     ? 'tg_' + Telegram.WebApp.initDataUnsafe.user.id
     : (localStorage.getItem('pp_claimer_id') || (() => {
         const id = 'u_' + Math.random().toString(36).slice(2, 10);
@@ -4103,6 +4113,34 @@ switchStream('yt', document.querySelector('.stream-tab.active'));
 
   let latestGift = null;
   let busy = false;
+  let modalMode = 'closed'; // 'closed' | 'loading' | 'ad' | 'result'
+  let lastAutoResetAt = 0;
+
+  function readLocalNextDrop() {
+    const raw = Number(localStorage.getItem(STORAGE_KEY) || 0);
+    return Number.isFinite(raw) ? raw : 0;
+  }
+
+  function writeLocalNextDrop(ts) {
+    localStorage.setItem(STORAGE_KEY, String(Math.max(0, Number(ts) || 0)));
+  }
+
+  function getNextDropAt() {
+    const now = Date.now();
+    const remoteNext = (latestGift && Number(latestGift.nextDropAt)) || 0;
+    let localNext = readLocalNextDrop();
+
+    if (remoteNext > now) {
+      if (remoteNext !== localNext) writeLocalNextDrop(remoteNext);
+      return remoteNext;
+    }
+
+    if (localNext <= now) {
+      localNext = now + GIFT_COOLDOWN_MS;
+      writeLocalNextDrop(localNext);
+    }
+    return localNext;
+  }
 
   function formatLeft(ms) {
     const totalSec = Math.max(0, Math.ceil(ms / 1000));
@@ -4111,92 +4149,162 @@ switchStream('yt', document.querySelector('.stream-tab.active'));
     return `${m}:${s}`;
   }
 
-  function renderFab() {
+  function isClaimReady() {
     const now = Date.now();
-    const nextDropAt = (latestGift && latestGift.nextDropAt) || 0;
-    const hasUnclaimedPin = Boolean(latestGift && latestGift.pin && !latestGift.claimedBy && now >= nextDropAt);
-
-    if (hasUnclaimedPin) {
-      fab.classList.remove('is-locked');
-      timerEl.textContent = 'CLAIM';
-    } else if (nextDropAt > now) {
-      fab.classList.add('is-locked');
-      timerEl.textContent = formatLeft(nextDropAt - now);
-    } else {
-      fab.classList.add('is-locked');
-      timerEl.textContent = 'SOON';
-    }
+    const remoteNext = (latestGift && Number(latestGift.nextDropAt)) || 0;
+    return Boolean(
+      latestGift &&
+      latestGift.pin &&
+      !latestGift.claimedBy &&
+      (remoteNext === 0 || now >= remoteNext)
+    );
   }
 
-  function openModal(title, desc, pin) {
+  function setModalState({ mode, title, desc, pin = '', lockClose = false }) {
+    modalMode = mode;
     titleEl.textContent = title;
     descEl.textContent = desc;
     if (pin) {
       pinEl.textContent = pin;
       pinEl.style.display = 'block';
     } else {
+      pinEl.textContent = '';
       pinEl.style.display = 'none';
     }
+    closeBtn.disabled = Boolean(lockClose);
     modal.classList.add('open');
+  }
+
+  function closeModal() {
+    if (closeBtn.disabled || modalMode === 'ad') return;
+    modalMode = 'closed';
+    modal.classList.remove('open');
+  }
+
+  function renderUI() {
+    const now = Date.now();
+    const nextDropAt = getNextDropAt();
+    const leftMs = Math.max(0, nextDropAt - now);
+    const formatted = formatLeft(leftMs);
+
+    if (isClaimReady()) {
+      fab.classList.remove('is-locked');
+      timerEl.textContent = 'CLAIM';
+    } else {
+      fab.classList.add('is-locked');
+      timerEl.textContent = formatted;
+    }
+
+    if (modal.classList.contains('open') && modalMode === 'loading') {
+      descEl.textContent = `Waiting for the next MTN / Glo / Airtel PIN drop (${formatted}).`;
+    }
   }
 
   function runTenSecondAdGate(onTick) {
     return new Promise((resolve) => {
       const endsAt = Date.now() + AD_WAIT_SECONDS * 1000;
-      let done = false;
+      let finished = false;
 
       if (typeof window.show_10317085 === 'function') {
         Promise.resolve(window.show_10317085()).catch(() => {});
       }
 
-      const tick = () => {
-        if (done) return;
+      const step = () => {
+        if (finished) return;
         const left = Math.max(0, Math.ceil((endsAt - Date.now()) / 1000));
         onTick(left);
         if (left <= 0) {
-          done = true;
-          clearInterval(timer);
-          document.removeEventListener('visibilitychange', tick);
+          finished = true;
+          clearInterval(intervalId);
+          document.removeEventListener('visibilitychange', step);
           resolve();
         }
       };
 
-      tick();
-      const timer = setInterval(tick, 250);
-      document.addEventListener('visibilitychange', tick);
+      step();
+      const intervalId = setInterval(step, 250);
+      document.addEventListener('visibilitychange', step);
     });
   }
 
+  // Block every click outside Close while the modal is open (capture phase beats other handlers)
+  document.addEventListener('click', (e) => {
+    if (!modal.classList.contains('open')) return;
+    if (e.target === closeBtn || closeBtn.contains(e.target)) {
+      if (closeBtn.disabled || modalMode === 'ad') {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+      }
+      return;
+    }
+    e.preventDefault();
+    e.stopImmediatePropagation();
+  }, true);
+
+  closeBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    closeModal();
+  });
+
   giftRef.on('value', (snap) => {
     latestGift = snap.val() || null;
-    renderFab();
+    const remoteNext = (latestGift && Number(latestGift.nextDropAt)) || 0;
+    if (remoteNext > Date.now()) {
+      writeLocalNextDrop(remoteNext);
+    }
+    renderUI();
   });
 
-  setInterval(renderFab, 1000);
+  setInterval(() => {
+    renderUI();
 
-  closeBtn.addEventListener('click', () => {
-    if (!closeBtn.disabled) modal.classList.remove('open');
-  });
-
-  fab.addEventListener('click', async () => {
-    if (busy) return;
     const now = Date.now();
-    const nextDropAt = (latestGift && latestGift.nextDropAt) || 0;
+    const localNext = readLocalNextDrop();
+    if (localNext > 0 && now >= localNext) {
+      const nextCycle = now + GIFT_COOLDOWN_MS;
+      writeLocalNextDrop(nextCycle);
 
-    if (!latestGift || !latestGift.pin || latestGift.claimedBy || now < nextDropAt) {
-      openModal(
-        'Next Drop Loading',
-        nextDropAt > now
-          ? `Already claimed. Next airtime drop in ${formatLeft(nextDropAt - now)}.`
-          : 'Waiting for the next MTN / Glo / Airtel PIN drop.'
-      );
+      if (
+        latestGift &&
+        latestGift.claimedBy &&
+        now - lastAutoResetAt > 15000
+      ) {
+        lastAutoResetAt = now;
+        giftRef.update({
+          claimedBy: null,
+          claimedAt: null,
+          nextDropAt: nextCycle
+        }).catch(() => {});
+      }
+    }
+  }, 1000);
+
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) renderUI();
+  });
+
+  fab.addEventListener('click', async (e) => {
+    e.stopPropagation();
+    if (busy || modal.classList.contains('open')) return;
+
+    if (!isClaimReady()) {
+      const formatted = formatLeft(Math.max(0, getNextDropAt() - Date.now()));
+      setModalState({
+        mode: 'loading',
+        title: 'Next Drop Loading',
+        desc: `Waiting for the next MTN / Glo / Airtel PIN drop (${formatted}).`,
+        lockClose: false
+      });
       return;
     }
 
     busy = true;
-    pinEl.style.display = 'none';
-    closeBtn.disabled = true;
-    openModal('Ad Check In Progress', 'Complete the 10s Monetag interstitial before unlocking the gift...');
+    setModalState({
+      mode: 'ad',
+      title: 'Ad Check In Progress',
+      desc: 'Please wait 10s to verify your Monetag ad view...',
+      lockClose: true
+    });
 
     try {
       await runTenSecondAdGate((secLeft) => {
@@ -4206,36 +4314,53 @@ switchStream('yt', document.querySelector('.stream-tab.active'));
       });
 
       const tx = await giftRef.transaction((curr) => {
-        if (!curr || !curr.pin || curr.claimedBy || Date.now() < (curr.nextDropAt || 0)) {
+        if (!curr || !curr.pin || curr.claimedBy || (curr.nextDropAt && Date.now() < curr.nextDropAt)) {
           return;
         }
+        const nextCycle = Date.now() + GIFT_COOLDOWN_MS;
         return {
           ...curr,
           claimedBy: claimerId,
           claimedAt: Date.now(),
-          nextDropAt: Date.now() + GIFT_COOLDOWN_MS
+          nextDropAt: nextCycle
         };
       });
 
       if (tx.committed && tx.snapshot && tx.snapshot.val() && tx.snapshot.val().claimedBy === claimerId) {
         const won = tx.snapshot.val();
-        openModal(
-          `🎉 You Won ${won.network || 'Airtime'}!`,
-          'Tap and hold to copy your recharge PIN before the next drop.',
-          won.pin
-        );
+        if (won.nextDropAt) writeLocalNextDrop(won.nextDropAt);
+        setModalState({
+          mode: 'result',
+          title: `🎉 You Won ${won.network || 'Airtime'}!`,
+          desc: 'Tap and hold to copy your recharge PIN before the next drop.',
+          pin: won.pin,
+          lockClose: false
+        });
       } else {
         const updated = (tx.snapshot && tx.snapshot.val()) || latestGift;
-        const left = updated && updated.nextDropAt ? formatLeft(updated.nextDropAt - Date.now()) : '05:00';
-        openModal('Too Late!', `Someone else grabbed it first. Next drop in ${left}.`);
+        const nextCycle = (updated && updated.nextDropAt) || (Date.now() + GIFT_COOLDOWN_MS);
+        writeLocalNextDrop(nextCycle);
+        setModalState({
+          mode: 'result',
+          title: 'Too Late!',
+          desc: `Someone else grabbed it first. Next drop in ${formatLeft(nextCycle - Date.now())}.`,
+          lockClose: false
+        });
       }
     } catch (err) {
-      openModal('Try Again', 'Could not verify the gift drop right now.');
+      setModalState({
+        mode: 'result',
+        title: 'Try Again',
+        desc: 'Could not verify the gift drop right now.',
+        lockClose: false
+      });
     } finally {
-      closeBtn.disabled = false;
       busy = false;
+      renderUI();
     }
   });
+
+  renderUI();
 })();
 </script>
 
