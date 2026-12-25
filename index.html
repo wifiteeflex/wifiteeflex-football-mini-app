@@ -1686,7 +1686,7 @@ animation:liveButtonBlink 1s infinite;
   line-height: 1;
 }
 
-.xmas-gift-fab {
+.xmas-gift-wrap {
   position: fixed;
   right: 12px;
   top: 50%;
@@ -1694,9 +1694,33 @@ animation:liveButtonBlink 1s infinite;
   z-index: 950;
   display: flex;
   flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.xmas-gift-top-card {
+  display: none;
+  width: 220px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #101820;
+  color: #ffffff;
+  border: 1px solid rgba(34, 197, 94, 0.55);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+  font-size: 12px;
+  line-height: 1.35;
+}
+.xmas-gift-top-card.open { display: block; }
+.xmas-gift-top-net { font-weight: 800; color: #4ade80; text-transform: uppercase; }
+.xmas-gift-top-pin { margin-top: 4px; font-family: monospace; font-size: 13px; user-select: all; }
+.xmas-gift-top-amt { margin-top: 2px; color: #fde047; font-weight: 700; }
+
+.xmas-gift-fab {
+  display: flex;
+  flex-direction: column;
   align-items: center;
   gap: 2px;
-  padding: 10px 11px;
+  padding: 10px 12px;
   border: 1px solid rgba(255, 255, 255, 0.35);
   border-radius: 16px;
   background: linear-gradient(160deg, #b91c1c, #15803d);
@@ -1706,50 +1730,11 @@ animation:liveButtonBlink 1s infinite;
   box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
   cursor: pointer;
 }
+.xmas-gift-fab.is-open {
+  background: linear-gradient(160deg, #16a34a, #15803d);
+  cursor: default;
+}
 .xmas-gift-fab .emoji { font-size: 24px; line-height: 1; }
-.xmas-gift-fab.is-locked { opacity: 0.72; filter: grayscale(0.25); }
-
-.xmas-gift-modal {
-  position: fixed;
-  inset: 0;
-  z-index: 2000;
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
-  background: rgba(0, 0, 0, 0.72);
-}
-.xmas-gift-modal.open { display: flex; }
-.xmas-gift-card {
-  width: 100%;
-  max-width: 340px;
-  padding: 18px;
-  border-radius: 16px;
-  background: #141821;
-  color: #fff;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  text-align: center;
-}
-.xmas-gift-pin {
-  margin: 12px 0;
-  padding: 12px;
-  border-radius: 10px;
-  background: #0b0e14;
-  font-family: monospace;
-  font-size: 16px;
-  letter-spacing: 1px;
-  user-select: all;
-}
-.xmas-gift-close {
-  margin-top: 8px;
-  width: 100%;
-  padding: 10px;
-  border: 0;
-  border-radius: 10px;
-  background: #22c55e;
-  color: #07130b;
-  font-weight: 700;
-}
 
 </style>
 </head>
@@ -2024,6 +2009,20 @@ animation:liveButtonBlink 1s infinite;
       </form>
     </div>
 
+    <div id="xmasGiftWrap" class="xmas-gift-wrap">
+      <div id="xmasGiftTopCard" class="xmas-gift-top-card" aria-live="polite">
+        <div id="xmasGiftNet" class="xmas-gift-top-net"></div>
+        <div id="xmasGiftPin" class="xmas-gift-top-pin"></div>
+        <div id="xmasGiftAmt" class="xmas-gift-top-amt"></div>
+      </div>
+      <button id="xmasGiftFab" class="xmas-gift-fab" type="button" aria-label="Christmas Airtime Gift">
+        <span class="emoji">🎁</span>
+        <span id="xmasGiftTimer">05:00</span>
+      </button>
+    </div>
+  </div>
+</div>
+
     <!-- 1. Floating Gift Box stays inside the chat wrapper -->
     <button id="xmasGiftFab" class="xmas-gift-fab" type="button" aria-label="Christmas Airtime Gift">
       <span class="emoji">🎁</span>
@@ -2128,7 +2127,7 @@ animation:liveButtonBlink 1s infinite;
 
   <div class="simple-card">
     <h2>🏆 Daily 2 odds</h2>
-    <p>Come back daily and get your 2 odds</p>
+    <p>Come back daily and get your 2 odds🎄</p>
     <div class="reward" id="dailyRewardBox" onclick="handleDailyBooking()" style="cursor:pointer;">
       🪙 <span id="dailyRewardText">GET CODE</span>
     </div>
@@ -4080,287 +4079,120 @@ switchStream('yt', document.querySelector('.stream-tab.active'));
 
 <script>
 (function () {
-  const GIFT_COOLDOWN_MS = 5 * 60 * 1000;
-  const AD_WAIT_SECONDS = 10;
-  const STORAGE_KEY = 'pp_xmas_gift_next_drop_at';
+  // Same UTC anchor on every user's phone so the 5-minute countdown never resets
+  const EPOCH_ANCHOR_MS = Date.UTC(2026, 11, 25, 0, 0, 0);
+  const GIFT_INTERVAL_MS = 5 * 60 * 1000;
+  const MONETAG_ONCLICK_URL = 'https://otieu.com/4/YOUR_ONCLICK_ZONE_ID'; // Replace with your Monetag onclick link
 
-  const db = firebase.database();
-  const giftRef = db.ref('chat_gift');
+  // Edit your manual cards here (only ONE card is shown at a time)
+  const GIFT_CARDS = [
+    { network: 'AIRTEL', pin: '1234-5678-9012-3456', amount: '₦200' },
+    { network: 'MTN',    pin: '2345-6789-0123-4567', amount: '₦200' },
+    { network: 'GLO',    pin: '3456-7890-1234-5678', amount: '₦200' }
+  ];
 
-  const fab = document.getElementById('xmasGiftFab');
-  const timerEl = document.getElementById('xmasGiftTimer');
-  const modal = document.getElementById('xmasGiftModal');
-  const titleEl = document.getElementById('xmasGiftTitle');
-  const descEl = document.getElementById('xmasGiftDesc');
+  const wrap = document.getElementById('xmasGiftWrap');
+  const topCard = document.getElementById('xmasGiftTopCard');
+  const netEl = document.getElementById('xmasGiftNet');
   const pinEl = document.getElementById('xmasGiftPin');
-  const closeBtn = document.getElementById('xmasGiftClose');
+  const amtEl = document.getElementById('xmasGiftAmt');
+  const fab = document.getElementById('xmasGiftFab');
+  const emojiEl = fab ? fab.querySelector('.emoji') : null;
+  const timerEl = document.getElementById('xmasGiftTimer');
 
-  if (!fab || !timerEl || !modal || !closeBtn) return;
+  if (!wrap || !topCard || !fab || !timerEl) return;
 
-  const claimerId = (
-    window.Telegram &&
-    Telegram.WebApp &&
-    Telegram.WebApp.initDataUnsafe &&
-    Telegram.WebApp.initDataUnsafe.user &&
-    Telegram.WebApp.initDataUnsafe.user.id
-  )
-    ? 'tg_' + Telegram.WebApp.initDataUnsafe.user.id
-    : (localStorage.getItem('pp_claimer_id') || (() => {
-        const id = 'u_' + Math.random().toString(36).slice(2, 10);
-        localStorage.setItem('pp_claimer_id', id);
-        return id;
-      })());
+  let adClickedForSlot = -1;
+  let revealedSlot = -1;
+  let lastNotifiedSlot = -1;
 
-  let latestGift = null;
-  let busy = false;
-  let modalMode = 'closed'; // 'closed' | 'loading' | 'ad' | 'result'
-  let lastAutoResetAt = 0;
-
-  function readLocalNextDrop() {
-    const raw = Number(localStorage.getItem(STORAGE_KEY) || 0);
-    return Number.isFinite(raw) ? raw : 0;
+  function getSlotInfo(now = Date.now()) {
+    const elapsed = Math.max(0, now - EPOCH_ANCHOR_MS);
+    const slot = Math.floor(elapsed / GIFT_INTERVAL_MS);
+    const nextSlotMs = (slot + 1) * GIFT_INTERVAL_MS;
+    const remainingMs = Math.max(0, nextSlotMs - elapsed);
+    return { slot, remainingMs };
   }
 
-  function writeLocalNextDrop(ts) {
-    localStorage.setItem(STORAGE_KEY, String(Math.max(0, Number(ts) || 0)));
-  }
-
-  function getNextDropAt() {
-    const now = Date.now();
-    const remoteNext = (latestGift && Number(latestGift.nextDropAt)) || 0;
-    let localNext = readLocalNextDrop();
-
-    if (remoteNext > now) {
-      if (remoteNext !== localNext) writeLocalNextDrop(remoteNext);
-      return remoteNext;
-    }
-
-    if (localNext <= now) {
-      localNext = now + GIFT_COOLDOWN_MS;
-      writeLocalNextDrop(localNext);
-    }
-    return localNext;
-  }
-
-  function formatLeft(ms) {
-    const totalSec = Math.max(0, Math.ceil(ms / 1000));
+  function formatMMSS(ms) {
+    const totalSec = Math.ceil(ms / 1000);
     const m = String(Math.floor(totalSec / 60)).padStart(2, '0');
     const s = String(totalSec % 60).padStart(2, '0');
     return `${m}:${s}`;
   }
 
-  function isClaimReady() {
-    const now = Date.now();
-    const remoteNext = (latestGift && Number(latestGift.nextDropAt)) || 0;
-    return Boolean(
-      latestGift &&
-      latestGift.pin &&
-      !latestGift.claimedBy &&
-      (remoteNext === 0 || now >= remoteNext)
-    );
+  function renderCard(card) {
+    netEl.textContent = card.network || 'AIRTIME';
+    pinEl.textContent = card.pin || '';
+    amtEl.textContent = card.amount || '';
+    topCard.classList.add('open');
   }
 
-  function setModalState({ mode, title, desc, pin = '', lockClose = false }) {
-    modalMode = mode;
-    titleEl.textContent = title;
-    descEl.textContent = desc;
-    if (pin) {
-      pinEl.textContent = pin;
-      pinEl.style.display = 'block';
-    } else {
-      pinEl.textContent = '';
-      pinEl.style.display = 'none';
-    }
-    closeBtn.disabled = Boolean(lockClose);
-    modal.classList.add('open');
-  }
+  function syncUI() {
+    const { slot, remainingMs } = getSlotInfo();
+    const card = GIFT_CARDS[slot % GIFT_CARDS.length];
 
-  function closeModal() {
-    if (closeBtn.disabled || modalMode === 'ad') return;
-    modalMode = 'closed';
-    modal.classList.remove('open');
-  }
-
-  function renderUI() {
-    const now = Date.now();
-    const nextDropAt = getNextDropAt();
-    const leftMs = Math.max(0, nextDropAt - now);
-    const formatted = formatLeft(leftMs);
-
-    if (isClaimReady()) {
-      fab.classList.remove('is-locked');
-      timerEl.textContent = 'CLAIM';
-    } else {
-      fab.classList.add('is-locked');
-      timerEl.textContent = formatted;
+    // New 5-minute window: reset local open state without clicking again
+    if (slot !== revealedSlot) {
+      topCard.classList.remove('open');
+      fab.classList.remove('is-open');
+      fab.disabled = false;
+      if (emojiEl) emojiEl.textContent = '🎁';
     }
 
-    if (modal.classList.contains('open') && modalMode === 'loading') {
-      descEl.textContent = `Waiting for the next MTN / Glo / Airtel PIN drop (${formatted}).`;
-    }
-  }
-
-  function runTenSecondAdGate(onTick) {
-    return new Promise((resolve) => {
-      const endsAt = Date.now() + AD_WAIT_SECONDS * 1000;
-      let finished = false;
-
-      if (typeof window.show_10317085 === 'function') {
-        Promise.resolve(window.show_10317085()).catch(() => {});
-      }
-
-      const step = () => {
-        if (finished) return;
-        const left = Math.max(0, Math.ceil((endsAt - Date.now()) / 1000));
-        onTick(left);
-        if (left <= 0) {
-          finished = true;
-          clearInterval(intervalId);
-          document.removeEventListener('visibilitychange', step);
-          resolve();
-        }
-      };
-
-      step();
-      const intervalId = setInterval(step, 250);
-      document.addEventListener('visibilitychange', step);
-    });
-  }
-
-  // Block every click outside Close while the modal is open (capture phase beats other handlers)
-  document.addEventListener('click', (e) => {
-    if (!modal.classList.contains('open')) return;
-    if (e.target === closeBtn || closeBtn.contains(e.target)) {
-      if (closeBtn.disabled || modalMode === 'ad') {
-        e.preventDefault();
-        e.stopImmediatePropagation();
-      }
-      return;
-    }
-    e.preventDefault();
-    e.stopImmediatePropagation();
-  }, true);
-
-  closeBtn.addEventListener('click', (e) => {
-    e.stopPropagation();
-    closeModal();
-  });
-
-  giftRef.on('value', (snap) => {
-    latestGift = snap.val() || null;
-    const remoteNext = (latestGift && Number(latestGift.nextDropAt)) || 0;
-    if (remoteNext > Date.now()) {
-      writeLocalNextDrop(remoteNext);
-    }
-    renderUI();
-  });
-
-  setInterval(() => {
-    renderUI();
-
-    const now = Date.now();
-    const localNext = readLocalNextDrop();
-    if (localNext > 0 && now >= localNext) {
-      const nextCycle = now + GIFT_COOLDOWN_MS;
-      writeLocalNextDrop(nextCycle);
-
-      if (
-        latestGift &&
-        latestGift.claimedBy &&
-        now - lastAutoResetAt > 15000
-      ) {
-        lastAutoResetAt = now;
-        giftRef.update({
-          claimedBy: null,
-          claimedAt: null,
-          nextDropAt: nextCycle
-        }).catch(() => {});
-      }
-    }
-  }, 1000);
-
-  document.addEventListener('visibilitychange', () => {
-    if (!document.hidden) renderUI();
-  });
-
-  fab.addEventListener('click', async (e) => {
-    e.stopPropagation();
-    if (busy || modal.classList.contains('open')) return;
-
-    if (!isClaimReady()) {
-      const formatted = formatLeft(Math.max(0, getNextDropAt() - Date.now()));
-      setModalState({
-        mode: 'loading',
-        title: 'Next Drop Loading',
-        desc: `Waiting for the next MTN / Glo / Airtel PIN drop (${formatted}).`,
-        lockClose: false
-      });
+    if (revealedSlot === slot) {
+      // Already opened in this slot: stays OPEN and locked from re-clicking
+      fab.classList.add('is-open');
+      fab.disabled = true;
+      if (emojiEl) emojiEl.textContent = '📭';
+      timerEl.textContent = 'OPEN';
+      renderCard(card);
       return;
     }
 
-    busy = true;
-    setModalState({
-      mode: 'ad',
-      title: 'Ad Check In Progress',
-      desc: 'Please wait 10s to verify your Monetag ad view...',
-      lockClose: true
-    });
+    timerEl.textContent = formatMMSS(remainingMs);
 
-    try {
-      await runTenSecondAdGate((secLeft) => {
-        descEl.textContent = secLeft > 0
-          ? `Please wait ${secLeft}s to verify your ad view...`
-          : 'Checking if the gift is still available...';
-      });
-
-      const tx = await giftRef.transaction((curr) => {
-        if (!curr || !curr.pin || curr.claimedBy || (curr.nextDropAt && Date.now() < curr.nextDropAt)) {
-          return;
-        }
-        const nextCycle = Date.now() + GIFT_COOLDOWN_MS;
-        return {
-          ...curr,
-          claimedBy: claimerId,
-          claimedAt: Date.now(),
-          nextDropAt: nextCycle
-        };
-      });
-
-      if (tx.committed && tx.snapshot && tx.snapshot.val() && tx.snapshot.val().claimedBy === claimerId) {
-        const won = tx.snapshot.val();
-        if (won.nextDropAt) writeLocalNextDrop(won.nextDropAt);
-        setModalState({
-          mode: 'result',
-          title: `🎉 You Won ${won.network || 'Airtime'}!`,
-          desc: 'Tap and hold to copy your recharge PIN before the next drop.',
-          pin: won.pin,
-          lockClose: false
-        });
-      } else {
-        const updated = (tx.snapshot && tx.snapshot.val()) || latestGift;
-        const nextCycle = (updated && updated.nextDropAt) || (Date.now() + GIFT_COOLDOWN_MS);
-        writeLocalNextDrop(nextCycle);
-        setModalState({
-          mode: 'result',
-          title: 'Too Late!',
-          desc: `Someone else grabbed it first. Next drop in ${formatLeft(nextCycle - Date.now())}.`,
-          lockClose: false
-        });
-      }
-    } catch (err) {
-      setModalState({
-        mode: 'result',
-        title: 'Try Again',
-        desc: 'Could not verify the gift drop right now.',
-        lockClose: false
-      });
-    } finally {
-      busy = false;
-      renderUI();
+    // Optional in-app Telegram alert when a new box turns OPEN
+    if (slot !== lastNotifiedSlot && window.Telegram && Telegram.WebApp && Telegram.WebApp.HapticFeedback) {
+      lastNotifiedSlot = slot;
+      Telegram.WebApp.HapticFeedback.notificationOccurred('success');
     }
+  }
+
+  function triggerMonetagOnclick() {
+    if (typeof window.show_10317085 === 'function') {
+      try { window.show_10317085(); } catch (_) {}
+    }
+    if (MONETAG_ONCLICK_URL && !MONETAG_ONCLICK_URL.includes('YOUR_ONCLICK_ZONE_ID')) {
+      window.open(MONETAG_ONCLICK_URL, '_blank', 'noopener,noreferrer');
+    }
+  }
+
+  fab.addEventListener('click', () => {
+    const { slot } = getSlotInfo();
+    if (revealedSlot === slot || fab.disabled) return;
+
+    const card = GIFT_CARDS[slot % GIFT_CARDS.length];
+
+    // Step 1: Monetag onclick FIRST before card PIN displays
+    if (adClickedForSlot !== slot) {
+      adClickedForSlot = slot;
+      triggerMonetagOnclick();
+      timerEl.textContent = 'TAP AGAIN';
+      return;
+    }
+
+    // Step 2: Reveal single card at the top of the gift box and lock button (no re-click)
+    revealedSlot = slot;
+    fab.classList.add('is-open');
+    fab.disabled = true;
+    if (emojiEl) emojiEl.textContent = '📭';
+    timerEl.textContent = 'OPEN';
+    renderCard(card);
   });
 
-  renderUI();
+  syncUI();
+  setInterval(syncUI, 500);
 })();
 </script>
 
