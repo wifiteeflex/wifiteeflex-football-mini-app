@@ -1690,26 +1690,26 @@ animation:liveButtonBlink 1s infinite;
   position: fixed;
   right: 10px;
   top: 50%;
-  transform: translateY(-50%);
+  transform: none;
   z-index: 950;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 6px;
+  width: 0;
+  height: 0;
 }
 
 .xmas-gift-top-card {
   display: none;
+  position: fixed;
   width: auto;
-  max-width: 196px;
+  max-width: min(204px, calc(100vw - 20px));
   padding: 7px 9px;
   border-radius: 10px;
   background: #101820;
   color: #ffffff;
   border: 1px solid rgba(34, 197, 94, 0.55);
-  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.55);
   font-size: 11px;
   line-height: 1.25;
+  z-index: 951;
 }
 .xmas-gift-top-card.open { display: block; }
 .xmas-gift-top-net { font-weight: 800; color: #4ade80; font-size: 10px; text-transform: uppercase; }
@@ -1739,6 +1739,7 @@ animation:liveButtonBlink 1s infinite;
 .xmas-gift-copy-btn.copied { background: #fde047; }
 
 .xmas-gift-fab {
+  position: fixed;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1751,13 +1752,20 @@ animation:liveButtonBlink 1s infinite;
   font-weight: 700;
   font-size: 10px;
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
-  cursor: pointer;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  z-index: 950;
 }
+.xmas-gift-fab:active { cursor: grabbing; }
 .xmas-gift-fab.is-open {
   background: linear-gradient(160deg, #16a34a, #15803d);
   cursor: pointer;
 }
-.xmas-gift-fab:disabled { opacity: 0.92; cursor: default; }
+.xmas-gift-fab.is-locked {
+  opacity: 0.92;
+  cursor: grab;
+}
 .xmas-gift-fab .emoji { font-size: 19px; line-height: 1; }
 
 </style>
@@ -2033,7 +2041,7 @@ animation:liveButtonBlink 1s infinite;
       </form>
     </div>
 
-      <div id="xmasGiftWrap" class="xmas-gift-wrap">
+    <div id="xmasGiftWrap" class="xmas-gift-wrap">
       <div id="xmasGiftTopCard" class="xmas-gift-top-card" aria-live="polite">
         <div id="xmasGiftNet" class="xmas-gift-top-net"></div>
         <div id="xmasGiftPin" class="xmas-gift-top-pin"></div>
@@ -2042,7 +2050,7 @@ animation:liveButtonBlink 1s infinite;
           <button id="xmasGiftCopy" class="xmas-gift-copy-btn" type="button">Copy PIN</button>
         </div>
       </div>
-      <button id="xmasGiftFab" class="xmas-gift-fab" type="button" aria-label="Christmas Airtime Gift" disabled>
+      <button id="xmasGiftFab" class="xmas-gift-fab is-locked" type="button" aria-label="Christmas Airtime Gift" aria-disabled="true">
         <span class="emoji">🎁</span>
         <span id="xmasGiftTimer">05:00</span>
       </button>
@@ -4090,16 +4098,21 @@ switchStream('yt', document.querySelector('.stream-tab.active'));
 <script>
 (function () {
   const EPOCH_ANCHOR_MS = Date.UTC(2026, 11, 25, 0, 0, 0);
-  const GIFT_INTERVAL_MS = 5 * 15 * 1000; // 5-minute locked countdown
-  const OPEN_WINDOW_MS = 30 * 1000;     // 1-minute OPEN window to tap
+  const GIFT_INTERVAL_MS = 5 * 60 * 1000; // 5-minute locked countdown
+  const OPEN_WINDOW_MS = 60 * 1000;     // 1-minute OPEN window to tap
   const CARD_SHOW_MS = 60 * 1000;       // 1-minute card display before auto-close
   const MONETAG_ONCLICK_URL = 'https://otieu.com/4/YOUR_ONCLICK_ZONE_ID';
 
+  const POS_KEY = 'pp_xmas_gift_pos_v1';
+  const PAD = 10;
+  const TOP_SAFE = 72;
+  const BOTTOM_SAFE = 86;
+
   // Edit your manual cards here (one card shown per cycle)
   const GIFT_CARDS = [
-    { network: 'AIRTEL', pin: '1234-5678-9012-3456', amount: '₦200' },
-    { network: 'MTN',    pin: '2345-6789-0123-4567', amount: '₦200' },
-    { network: 'GLO',    pin: '3456-7890-1234-5678', amount: '₦200' }
+    { network: 'AIRTEL', pin: '1234-5678-9012-3456', amount: '₦500' },
+    { network: 'MTN',    pin: '2345-6789-0123-4567', amount: '₦700' },
+    { network: 'GLO',    pin: '3456-7890-1234-5678', amount: '₦1000' }
   ];
 
   const topCard = document.getElementById('xmasGiftTopCard');
@@ -4117,7 +4130,80 @@ switchStream('yt', document.querySelector('.stream-tab.active'));
   let openingCycle = -1;
   let revealedCycle = -1;
   let cardExpiresAt = 0;
+  let isInteractiveOpen = false;
   let copyResetTimer = null;
+
+  let isDragging = false;
+  let movedDuringDrag = false;
+  let suppressClickOnce = false;
+  let dragOffsetX = 0;
+  let dragOffsetY = 0;
+
+  function getBounds(elW, elH) {
+    const maxLeft = Math.max(PAD, window.innerWidth - elW - PAD);
+    const maxTop = Math.max(TOP_SAFE, window.innerHeight - elH - BOTTOM_SAFE);
+    return { minLeft: PAD, maxLeft, minTop: TOP_SAFE, maxTop };
+  }
+
+  function clampPos(left, top, elW, elH) {
+    const b = getBounds(elW, elH);
+    return {
+      left: Math.min(b.maxLeft, Math.max(b.minLeft, left)),
+      top: Math.min(b.maxTop, Math.max(b.minTop, top))
+    };
+  }
+
+  function positionCardSmart() {
+    if (!topCard.classList.contains('open')) return;
+    const fabRect = fab.getBoundingClientRect();
+    const cardRect = topCard.getBoundingClientRect();
+    const cw = cardRect.width || 180;
+    const ch = cardRect.height || 72;
+    const gap = 8;
+
+    let top = fabRect.top - ch - gap;
+    if (top < TOP_SAFE) {
+      top = fabRect.bottom + gap;
+    }
+
+    const onRightHalf = (fabRect.left + fabRect.width / 2) > (window.innerWidth / 2);
+    const left = onRightHalf ? (fabRect.right - cw) : fabRect.left;
+
+    const clamped = clampPos(left, top, cw, ch);
+    topCard.style.left = `${clamped.left}px`;
+    topCard.style.top = `${clamped.top}px`;
+  }
+
+  function positionFab(left, top, save = true) {
+    const rect = fab.getBoundingClientRect();
+    const w = rect.width || 56;
+    const h = rect.height || 56;
+    const clamped = clampPos(left, top, w, h);
+    fab.style.left = `${clamped.left}px`;
+    fab.style.top = `${clamped.top}px`;
+    fab.style.right = 'auto';
+    fab.style.bottom = 'auto';
+    if (save) {
+      try { localStorage.setItem(POS_KEY, JSON.stringify(clamped)); } catch (_) {}
+    }
+    if (topCard.classList.contains('open')) {
+      positionCardSmart();
+    }
+  }
+
+  function restoreFabPos() {
+    const fabRect = fab.getBoundingClientRect();
+    const defaultLeft = window.innerWidth - (fabRect.width || 56) - PAD;
+    const defaultTop = Math.round(window.innerHeight * 0.5);
+    try {
+      const saved = JSON.parse(localStorage.getItem(POS_KEY) || 'null');
+      if (saved && typeof saved.left === 'number' && typeof saved.top === 'number') {
+        positionFab(saved.left, saved.top, false);
+        return;
+      }
+    } catch (_) {}
+    positionFab(defaultLeft, defaultTop, false);
+  }
 
   function getCycleState(now = Date.now()) {
     const elapsed = Math.max(0, now - EPOCH_ANCHOR_MS);
@@ -4135,6 +4221,11 @@ switchStream('yt', document.querySelector('.stream-tab.active'));
     return `${m}:${s}`;
   }
 
+  function setFabClickable(clickable) {
+    isInteractiveOpen = clickable;
+    fab.setAttribute('aria-disabled', clickable ? 'false' : 'true');
+  }
+
   function showCard(card) {
     netEl.textContent = card.network || 'AIRTIME';
     pinEl.textContent = card.pin || '';
@@ -4143,6 +4234,7 @@ switchStream('yt', document.querySelector('.stream-tab.active'));
       copyBtn.textContent = 'Copy PIN';
     }
     topCard.classList.add('open');
+    positionCardSmart();
   }
 
   function hideCard() {
@@ -4172,8 +4264,9 @@ switchStream('yt', document.querySelector('.stream-tab.active'));
     revealedCycle = cycle;
     openingCycle = -1;
     cardExpiresAt = now + CARD_SHOW_MS;
-    fab.disabled = true;
+    setFabClickable(false);
     fab.classList.add('is-open');
+    fab.classList.remove('is-locked');
     if (emojiEl) emojiEl.textContent = '📭';
     timerEl.textContent = formatMMSS(CARD_SHOW_MS);
     showCard(card);
@@ -4185,8 +4278,9 @@ switchStream('yt', document.querySelector('.stream-tab.active'));
     const card = GIFT_CARDS[cycle % GIFT_CARDS.length];
 
     if (revealedCycle === cycle && now < cardExpiresAt) {
-      fab.disabled = true;
+      setFabClickable(false);
       fab.classList.add('is-open');
+      fab.classList.remove('is-locked');
       if (emojiEl) emojiEl.textContent = '📭';
       timerEl.textContent = formatMMSS(cardExpiresAt - now);
       showCard(card);
@@ -4199,8 +4293,9 @@ switchStream('yt', document.querySelector('.stream-tab.active'));
     }
 
     if (openingCycle === cycle && isOpenWindow) {
-      fab.disabled = true;
+      setFabClickable(false);
       fab.classList.add('is-open');
+      fab.classList.remove('is-locked');
       if (emojiEl) emojiEl.textContent = '📭';
       timerEl.textContent = 'AD...';
       return;
@@ -4208,15 +4303,17 @@ switchStream('yt', document.querySelector('.stream-tab.active'));
 
     if (!isOpenWindow) {
       hideCard();
-      fab.disabled = true;
+      setFabClickable(false);
       fab.classList.remove('is-open');
+      fab.classList.add('is-locked');
       if (emojiEl) emojiEl.textContent = '🎁';
       timerEl.textContent = formatMMSS(countdownLeftMs);
       return;
     }
 
-    fab.disabled = false;
+    setFabClickable(true);
     fab.classList.add('is-open');
+    fab.classList.remove('is-locked');
     if (emojiEl) emojiEl.textContent = '📭';
     timerEl.textContent = 'OPEN';
   }
@@ -4263,14 +4360,58 @@ switchStream('yt', document.querySelector('.stream-tab.active'));
     });
   }
 
+  fab.addEventListener('pointerdown', (e) => {
+    if (e.button !== undefined && e.button !== 0) return;
+    const rect = fab.getBoundingClientRect();
+    isDragging = true;
+    movedDuringDrag = false;
+    dragOffsetX = e.clientX - rect.left;
+    dragOffsetY = e.clientY - rect.top;
+    if (fab.setPointerCapture) {
+      try { fab.setPointerCapture(e.pointerId); } catch (_) {}
+    }
+  });
+
+  fab.addEventListener('pointermove', (e) => {
+    if (!isDragging) return;
+    const nextLeft = e.clientX - dragOffsetX;
+    const nextTop = e.clientY - dragOffsetY;
+    const rect = fab.getBoundingClientRect();
+    if (Math.abs(nextLeft - rect.left) > 3 || Math.abs(nextTop - rect.top) > 3) {
+      movedDuringDrag = true;
+    }
+    positionFab(nextLeft, nextTop, true);
+  });
+
+  function endDrag(e) {
+    if (!isDragging) return;
+    isDragging = false;
+    if (fab.hasPointerCapture && fab.hasPointerCapture(e.pointerId)) {
+      try { fab.releasePointerCapture(e.pointerId); } catch (_) {}
+    }
+    if (movedDuringDrag) {
+      suppressClickOnce = true;
+      setTimeout(() => { suppressClickOnce = false; }, 60);
+    }
+  }
+
+  fab.addEventListener('pointerup', endDrag);
+  fab.addEventListener('pointercancel', endDrag);
+
+  window.addEventListener('resize', () => {
+    const rect = fab.getBoundingClientRect();
+    positionFab(rect.left, rect.top, false);
+  });
+
   fab.addEventListener('click', async () => {
+    if (suppressClickOnce) return;
     const now = Date.now();
     const { cycle, isOpenWindow } = getCycleState(now);
-    if (!isOpenWindow || fab.disabled || openingCycle === cycle || revealedCycle === cycle) return;
+    if (!isOpenWindow || !isInteractiveOpen || openingCycle === cycle || revealedCycle === cycle) return;
 
     const card = GIFT_CARDS[cycle % GIFT_CARDS.length];
     openingCycle = cycle;
-    fab.disabled = true;
+    setFabClickable(false);
     timerEl.textContent = 'AD...';
 
     await triggerMonetagOnclick();
@@ -4297,6 +4438,7 @@ switchStream('yt', document.querySelector('.stream-tab.active'));
     }
   });
 
+  restoreFabPos();
   syncUI();
   setInterval(syncUI, 250);
 })();
