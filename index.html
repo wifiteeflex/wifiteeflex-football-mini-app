@@ -1780,13 +1780,13 @@ animation:liveButtonBlink 1s infinite;
 
     <div class="preview-card">
       <div class="preview-card-top">
-        <span>Premier • league</span>
+        <span>Liga • portugal</span>
         <span class="preview-badge">PICKS READY</span>
       </div>
       <div class="preview-teams">
-        <span>New castle</span>
+        <span>Porto</span>
         <span class="preview-vs">VS</span>
-        <span>Man City</span>
+        <span>Nacional da</span>
       </div>
       <div class="preview-meta">
         <span class="preview-chip">🔒 1-Tap Pick</span>
@@ -1940,7 +1940,7 @@ animation:liveButtonBlink 1s infinite;
     <div class="card ai-tip-card" data-correct-score="2 - 3">
       <div class="card-top">
         <div class="left-info"><div class="upcoming-badge">UPCOMING</div></div>
-        <div class="hot">Liga Portuga</div>
+        <div class="hot">Liga Portugal</div>
       </div>
       <div class="match-area">
         <div class="team">
@@ -2990,7 +2990,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
 <script>
 /* DAILY BOOKING CODE */
-const MY_BOOKING_CODE = "Z781M5";
+const MY_BOOKING_CODE = "L36498";
 const CLAIM_INTERVAL = 24 * 60 * 60 * 1000;
 const CODE_DURATION = 10 * 60 * 1000;
 const STORAGE_KEY = "footballDailyBooking";
@@ -3608,28 +3608,6 @@ setInterval(updateAllCountdowns, 1000);
 </script>
 
 <script>
-/* ROTATING LEAGUE LABELS */
-const hotTexts = ["Premier League", "powered by Grok", "See Prediction", "Best Odds", "AI Football"];
-let hotIndex = 0;
-setInterval(() => {
-  hotIndex = (hotIndex + 1) % hotTexts.length;
-  document.querySelectorAll(".rotating-epl").forEach(item => { item.textContent = hotTexts[hotIndex]; });
-}, 2500);
-</script>
-
-<script>
-/* ROTATING UPCOMING LABELS */
-const upcomingTexts = ["UPCOMING", "SATURDAY"];
-let upcomingIndex = 0;
-setInterval(() => {
-  upcomingIndex = (upcomingIndex + 1) % upcomingTexts.length;
-  document.querySelectorAll(".rotating-upcoming").forEach(item => {
-    item.textContent = upcomingTexts[upcomingIndex];
-  });
-}, 2500);
-</script>
-
-<script>
 /* SPLASH */
 (() => {
   const splashEl = document.getElementById("tma-splash");
@@ -3940,9 +3918,9 @@ function updateDailyStreak() {
 
 const STREAM_MONETAG_LINK = 'https://uplcm.com/4/7461956';
 const STREAMS = {
-  yt: { title: 'Al Nassr Club VS Al-Kholood', source: 'lq92AppvCDo', note: 'Al Nassr Club VS Al-Kholood.' },
-  alt: { title: 'Atalanta VS Napoli', source: 'IWHEMpzgqcg', note: 'Atalanta VS Napoli.' },
-  tracker: { title: 'Repiertswiller VS RC Lens', source: 'fddoDoujqO4', note: 'Repiertswiller VS RC Lens.' }
+  yt: { title: 'Maritimo VS Braga', source: '7KEdZgnxy7U', note: 'Maritimo VS Braga.' },
+  alt: { title: 'FC porto VS National', source: 'heA2weRznCA', note: 'FC porto VS National.' },
+  tracker: { title: 'Fenerbahce Istanbul VS Panathinaikos', source: 'CkHBmJJUinU', note: 'Fenerbahce Istanbul VS Panathinaikos.' }
 };
 
 let currentStreamKey = 'yt';
@@ -4220,7 +4198,7 @@ switchStream('yt', document.querySelector('.stream-tab.active'));
   const GIFT_CARDS = [
     { network: 'AIRTEL', pin: '1234-5678-9012-3456', amount: '₦500' },
     { network: 'MTN',    pin: '2345-6789-0123-4567', amount: '₦1000' },
-    { network: 'GLO',    pin: '3456-7890-1234-5678', amount: '₦200' }
+    { network: 'GLO',    pin: '3456-7890-1234-5678', amount: '₦2000' }
   ];
 
   const topCard = document.getElementById('xmasGiftTopCard');
