@@ -3898,8 +3898,9 @@ setInterval(updateAllCountdowns, 1000);
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 
 <script>
-/* STREAK + LIVE STREAMS + STRICT LIVE-PAGE REALTIME VIEWER COUNT */
+/* STREAK + LIVE STREAMS + REALTIME VIEWER COUNT */
 const FIREBASE_DB_URL = "https://pitchpulse-live-default-rtdb.firebaseio.com";
+const LEAVE_GRACE_MS = 30000;
 
 function updateDailyStreak() {
   const today = new Date().toDateString();
@@ -3927,11 +3928,9 @@ let db = null;
 let myPresenceRef = null;
 let activeCountRef = null;
 let activeCountListener = null;
-let activeStreamPath = null;
-let isOnLivePage = false;
-let isAppVisible = !document.hidden;
+let leaveTimer = null;
+let isOnLivePage = true; // Only turns false when your app explicitly leaves Live
 
-// Unique viewer ID per device session
 const VIEWER_ID = (() => {
   try {
     let id = sessionStorage.getItem('tma_viewer_id');
@@ -3944,6 +3943,13 @@ const VIEWER_ID = (() => {
     return 'u_' + Math.random().toString(36).slice(2, 10);
   }
 })();
+
+function clearLeaveTimer() {
+  if (leaveTimer) {
+    clearTimeout(leaveTimer);
+    leaveTimer = null;
+  }
+}
 
 function initLiveCounter() {
   if (!FIREBASE_DB_URL || typeof firebase === 'undefined') return;
@@ -3962,66 +3968,51 @@ function setViewerCountUI(num) {
   if (el) el.textContent = String(Math.max(0, Number(num) || 0));
 }
 
-function leaveStreamPresence(detachListener = true) {
+function removeMyPresence() {
   if (myPresenceRef) {
     try { myPresenceRef.onDisconnect().cancel(); } catch (_) {}
     myPresenceRef.remove().catch(() => {});
     myPresenceRef = null;
   }
-  if (detachListener && activeCountRef && activeCountListener) {
+}
+
+function joinStreamPresence(streamKey) {
+  if (!db || !isOnLivePage || document.hidden) {
+    removeMyPresence();
+    setViewerCountUI(0);
+    return;
+  }
+
+  removeMyPresence();
+  if (activeCountRef && activeCountListener) {
     activeCountRef.off('value', activeCountListener);
     activeCountRef = null;
     activeCountListener = null;
-    activeStreamPath = null;
-  }
-}
-
-function syncLivePresence() {
-  if (!db || !currentStreamKey) {
-    setViewerCountUI(0);
-    return;
   }
 
-  // Only count while BOTH on the Live tab AND viewing the app
-  if (!isOnLivePage || !isAppVisible) {
-    leaveStreamPresence(true);
-    setViewerCountUI(0);
-    return;
-  }
-
-  const streamPath = `live_viewers/${currentStreamKey}`;
-
-  // If switching feeds, remove old presence and re-bind listener to new stream
-  if (activeStreamPath && activeStreamPath !== streamPath) {
-    leaveStreamPresence(true);
-  }
-
+  const streamPath = `live_viewers/${streamKey}`;
   myPresenceRef = db.ref(`${streamPath}/${VIEWER_ID}`);
   myPresenceRef.onDisconnect().remove();
-  myPresenceRef.set({ joinedAt: firebase.database.ServerValue.TIMESTAMP });
+  myPresenceRef.set({ joinedAt: firebase.database.ServerValue.TIMESTAMP })
+    .catch(err => console.error('Presence write failed:', err));
 
-  if (!activeCountRef) {
-    activeStreamPath = streamPath;
-    activeCountRef = db.ref(streamPath);
-    activeCountListener = activeCountRef.on('value', (snap) => {
-      const count = snap.exists() ? snap.numChildren() : 0;
-      setViewerCountUI(count);
-    });
-  }
+  activeCountRef = db.ref(streamPath);
+  activeCountListener = activeCountRef.on('value', (snap) => {
+    const count = snap.exists() ? snap.numChildren() : 0;
+    setViewerCountUI(count);
+  });
 }
 
-function detectLivePageActive() {
-  const livePage = document.getElementById('livePage');
-  if (!livePage) return false;
-  if (livePage.classList.contains('active')) return true;
-  const style = window.getComputedStyle(livePage);
-  return style.display !== 'none' && style.visibility !== 'hidden';
-}
-
-// Call this from your Mini App navigation whenever tabs change
+// Call from your tab switcher: setLivePageActive(true) on Live, setLivePageActive(false) on other tabs
 window.setLivePageActive = function (active) {
   isOnLivePage = Boolean(active);
-  syncLivePresence();
+  if (!isOnLivePage) {
+    clearLeaveTimer();
+    removeMyPresence();
+    setViewerCountUI(0);
+  } else if (currentStreamKey) {
+    joinStreamPresence(currentStreamKey);
+  }
 };
 
 function resolveEmbedSrc(source) {
@@ -4033,7 +4024,7 @@ function resolveEmbedSrc(source) {
 function switchStream(key, btn) {
   const item = STREAMS[key];
   if (!item) return;
-  leaveStreamPresence(true);
+  clearLeaveTimer();
   currentStreamKey = key;
   document.querySelectorAll('.stream-tab').forEach(el => el.classList.remove('active'));
   if (btn) btn.classList.add('active');
@@ -4041,40 +4032,36 @@ function switchStream(key, btn) {
   document.getElementById('liveEmbedFrame').src = resolveEmbedSrc(item.source);
   document.getElementById('externalStreamLink').href = STREAM_MONETAG_LINK;
   document.getElementById('embedStatusNote').textContent = item.note;
-  syncLivePresence();
+  joinStreamPresence(key);
 }
 
-// Immediate removal on background / tab switch
-document.addEventListener('visibilitychange', () => {
-  isAppVisible = !document.hidden;
-  syncLivePresence();
+window.addEventListener('pagehide', () => {
+  clearLeaveTimer();
+  removeMyPresence();
 });
 
-// Watch for class/style changes on #livePage in case your nav doesn't call setLivePageActive
-const livePageEl = document.getElementById('livePage');
-if (livePageEl && typeof MutationObserver !== 'undefined') {
-  const observer = new MutationObserver(() => {
-    const nextActive = detectLivePageActive();
-    if (nextActive !== isOnLivePage) {
-      isOnLivePage = nextActive;
-      syncLivePresence();
-    }
-  });
-  observer.observe(livePageEl, { attributes: true, attributeFilter: ['class', 'style'] });
-}
+window.addEventListener('beforeunload', () => {
+  clearLeaveTimer();
+  removeMyPresence();
+});
 
-window.addEventListener('pagehide', () => leaveStreamPresence(true));
-window.addEventListener('beforeunload', () => leaveStreamPresence(true));
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) {
+    clearLeaveTimer();
+    leaveTimer = setTimeout(() => {
+      if (document.hidden) removeMyPresence();
+    }, LEAVE_GRACE_MS);
+  } else {
+    clearLeaveTimer();
+    if (currentStreamKey && isOnLivePage) {
+      joinStreamPresence(currentStreamKey);
+    }
+  }
+});
 
 initLiveCounter();
 updateDailyStreak();
-isOnLivePage = detectLivePageActive();
-
-const activeTab = document.querySelector('.stream-tab.active');
-const initialKey = (activeTab && activeTab.dataset.stream && STREAMS[activeTab.dataset.stream])
-  ? activeTab.dataset.stream
-  : 'yt';
-switchStream(initialKey, activeTab);
+switchStream('yt', document.querySelector('.stream-tab.active'));
 </script>
 
 <script>
