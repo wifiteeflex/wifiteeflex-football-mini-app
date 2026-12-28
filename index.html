@@ -3893,14 +3893,15 @@ setInterval(updateAllCountdowns, 1000);
 })();
 </script>
 
+
 <!-- Firebase Compat SDK (only needed for real multi-user count) -->
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 
 <script>
-/* STREAK + LIVE STREAMS + REALTIME VIEWER COUNT */
+/* STREAK + LIVE STREAMS + REALTIME VIEWER COUNT (30s LEAVE GRACE) */
 const FIREBASE_DB_URL = "https://pitchpulse-live-default-rtdb.firebaseio.com";
-const LEAVE_GRACE_MS = 30000;
+const LEAVE_GRACE_MS = 30000; // 30 seconds
 
 function updateDailyStreak() {
   const today = new Date().toDateString();
@@ -3929,8 +3930,15 @@ let myPresenceRef = null;
 let activeCountRef = null;
 let activeCountListener = null;
 let leaveTimer = null;
-let isOnLivePage = true; // Only turns false when your app explicitly leaves Live
 
+function clearLeaveTimer() {
+  if (leaveTimer) {
+    clearTimeout(leaveTimer);
+    leaveTimer = null;
+  }
+}
+
+// Unique viewer ID per device session
 const VIEWER_ID = (() => {
   try {
     let id = sessionStorage.getItem('tma_viewer_id');
@@ -3943,13 +3951,6 @@ const VIEWER_ID = (() => {
     return 'u_' + Math.random().toString(36).slice(2, 10);
   }
 })();
-
-function clearLeaveTimer() {
-  if (leaveTimer) {
-    clearTimeout(leaveTimer);
-    leaveTimer = null;
-  }
-}
 
 function initLiveCounter() {
   if (!FIREBASE_DB_URL || typeof firebase === 'undefined') return;
@@ -3965,25 +3966,20 @@ function initLiveCounter() {
 
 function setViewerCountUI(num) {
   const el = document.getElementById('liveViewerCount');
-  if (el) el.textContent = String(Math.max(0, Number(num) || 0));
-}
-
-function removeMyPresence() {
-  if (myPresenceRef) {
-    try { myPresenceRef.onDisconnect().cancel(); } catch (_) {}
-    myPresenceRef.remove().catch(() => {});
-    myPresenceRef = null;
-  }
+  if (el) el.textContent = String(Math.max(1, Number(num) || 1));
 }
 
 function joinStreamPresence(streamKey) {
-  if (!db || !isOnLivePage || document.hidden) {
-    removeMyPresence();
-    setViewerCountUI(0);
+  if (!db) {
+    setViewerCountUI(1);
     return;
   }
 
-  removeMyPresence();
+  // Remove old stream listener & presence when switching feeds
+  if (myPresenceRef) {
+    myPresenceRef.remove().catch(() => {});
+    myPresenceRef = null;
+  }
   if (activeCountRef && activeCountListener) {
     activeCountRef.off('value', activeCountListener);
     activeCountRef = null;
@@ -3992,28 +3988,18 @@ function joinStreamPresence(streamKey) {
 
   const streamPath = `live_viewers/${streamKey}`;
   myPresenceRef = db.ref(`${streamPath}/${VIEWER_ID}`);
-  myPresenceRef.onDisconnect().remove();
-  myPresenceRef.set({ joinedAt: firebase.database.ServerValue.TIMESTAMP })
-    .catch(err => console.error('Presence write failed:', err));
 
+  // Auto-remove user immediately when they close the app or lose connection
+  myPresenceRef.onDisconnect().remove();
+  myPresenceRef.set({ joinedAt: firebase.database.ServerValue.TIMESTAMP });
+
+  // Listen to live viewer count for this stream
   activeCountRef = db.ref(streamPath);
   activeCountListener = activeCountRef.on('value', (snap) => {
-    const count = snap.exists() ? snap.numChildren() : 0;
+    const count = snap.exists() ? snap.numChildren() : 1;
     setViewerCountUI(count);
   });
 }
-
-// Call from your tab switcher: setLivePageActive(true) on Live, setLivePageActive(false) on other tabs
-window.setLivePageActive = function (active) {
-  isOnLivePage = Boolean(active);
-  if (!isOnLivePage) {
-    clearLeaveTimer();
-    removeMyPresence();
-    setViewerCountUI(0);
-  } else if (currentStreamKey) {
-    joinStreamPresence(currentStreamKey);
-  }
-};
 
 function resolveEmbedSrc(source) {
   if (!source) return 'about:blank';
@@ -4032,28 +4018,29 @@ function switchStream(key, btn) {
   document.getElementById('liveEmbedFrame').src = resolveEmbedSrc(item.source);
   document.getElementById('externalStreamLink').href = STREAM_MONETAG_LINK;
   document.getElementById('embedStatusNote').textContent = item.note;
+
+  // Move this user's live viewer count to the selected stream
   joinStreamPresence(key);
 }
 
-window.addEventListener('pagehide', () => {
-  clearLeaveTimer();
-  removeMyPresence();
-});
-
+// Clean up when user leaves or closes the page
 window.addEventListener('beforeunload', () => {
   clearLeaveTimer();
-  removeMyPresence();
+  if (myPresenceRef) myPresenceRef.remove().catch(() => {});
 });
 
+// 30-second grace delay before removing presence on tab switch / background
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) {
     clearLeaveTimer();
     leaveTimer = setTimeout(() => {
-      if (document.hidden) removeMyPresence();
+      if (document.hidden && myPresenceRef) {
+        myPresenceRef.remove().catch(() => {});
+      }
     }, LEAVE_GRACE_MS);
   } else {
     clearLeaveTimer();
-    if (currentStreamKey && isOnLivePage) {
+    if (currentStreamKey) {
       joinStreamPresence(currentStreamKey);
     }
   }
