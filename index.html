@@ -1773,11 +1773,16 @@ animation:liveButtonBlink 1s infinite;
   justify-content: center;
   align-self: center;
   width: 100%;
-  max-width: 220px;
+  max-width: 240px;
   min-width: 0;
   margin: 0 auto;
-  padding: 6px 14px;
+  padding: 7px 16px;
   box-sizing: border-box;
+  text-align: center;
+}
+
+.odds-box.dual-odds > span {
+  width: 100%;
   text-align: center;
 }
 
@@ -1785,16 +1790,94 @@ animation:liveButtonBlink 1s infinite;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 48px;
+  flex: 1 1 auto;
+  gap: 56px;
   width: 100%;
+  box-sizing: border-box;
 }
 
 .odds-box.dual-odds .odds-pair strong,
 .odds-box.dual-odds strong {
-  font-size: 13.5px;
+  font-size: 14px;
   line-height: 1.25;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
+  margin: 0;
+  padding: 0;
+  width: auto;
+  flex: 0 0 auto;
+}
+
+.odds-box.dual-odds .odds-pair strong:first-child {
+  text-align: left;
+}
+
+.odds-box.dual-odds .odds-secondary {
+  text-align: right;
+  margin-left: auto;
+}
+
+.odds-box.is-live {
+  border: 1px solid rgba(239, 68, 68, 0.7);
+  background: rgba(239, 68, 68, 0.12);
+}
+
+.odds-box.is-live > span {
+  color: #ef4444;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  animation: livePulse 1.2s infinite ease-in-out;
+}
+
+.odds-box.is-live .odds-pair {
+  justify-content: center;
+  gap: 0;
+}
+
+.odds-box.is-live .odds-pair strong,
+.odds-box.is-live strong {
+  font-size: 16px;
+  letter-spacing: 1px;
+}
+
+.odds-box.is-ft {
+  border: 1px solid rgba(34, 197, 94, 0.6);
+  background: rgba(34, 197, 94, 0.12);
+}
+
+.odds-box.is-ft > span {
+  color: #22c55e;
+  font-weight: 700;
+}
+
+.odds-box.is-ft .odds-pair {
+  justify-content: center;
+  gap: 0;
+}
+
+@keyframes livePulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@media (max-width: 390px) {
+  .odds-box.dual-odds {
+    max-width: 205px;
+    padding: 6px 12px;
+  }
+
+  .odds-box.dual-odds .odds-pair {
+    gap: 36px;
+  }
+
+  .odds-box.dual-odds .odds-pair strong,
+  .odds-box.dual-odds strong {
+    font-size: 13px;
+  }
 }
 
 </style>
