@@ -1760,6 +1760,25 @@ animation:liveButtonBlink 1s infinite;
 .xmas-gift-fab:disabled { opacity: 0.92; cursor: default; }
 .xmas-gift-fab .emoji { font-size: 19px; line-height: 1; }
 
+.odds-box.dual-odds {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 112px;
+}
+
+.odds-box.dual-odds .odds-pair {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  width: 100%;
+}
+
+.odds-box.dual-odds strong {
+  font-variant-numeric: tabular-nums;
+}
+
 </style>
 </head>
 
@@ -1910,7 +1929,13 @@ animation:liveButtonBlink 1s infinite;
         <div class="center">
           <div class="minute" data-kickoff="2026-12-30T20:30:00+01:00">26/12 20:30</div>
           <div class="vs">VS</div>
-          <div class="odds-box"><span>Odds</span><strong>1.62</strong></div>
+<div class="odds-box dual-odds" data-default-odds="1.62" data-second-odds="2.40">
+  <span>Odds</span>
+  <div class="odds-pair">
+    <strong>1.62</strong>
+    <strong class="odds-secondary">2.40</strong>
+  </div>
+</div>
         </div>
         <div class="team">
           <div class="team-logo"><img loading="lazy" src="https://s.sporty.net/common/main/res/b5750140d9f323788bd216b904fdcd1e.png"></div>
