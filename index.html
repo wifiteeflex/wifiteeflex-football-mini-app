@@ -1760,26 +1760,6 @@ animation:liveButtonBlink 1s infinite;
 .xmas-gift-fab:disabled { opacity: 0.92; cursor: default; }
 .xmas-gift-fab .emoji { font-size: 19px; line-height: 1; }
 
-.match-area {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.match-area .team {
-  flex: 0 0 74px;
-  min-width: 0;
-}
-
-.match-area .center {
-  flex: 1 1 auto;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
 .odds-box.dual-odds {
   display: flex;
   flex-direction: column;
@@ -1787,10 +1767,10 @@ animation:liveButtonBlink 1s infinite;
   justify-content: center;
   align-self: center;
   width: 100%;
-  max-width: 280px;
+  max-width: 240px;
   min-width: 0;
   margin: 0 auto;
-  padding: 7px 20px;
+  padding: 7px 16px;
   box-sizing: border-box;
   text-align: center;
 }
@@ -1805,7 +1785,7 @@ animation:liveButtonBlink 1s infinite;
   align-items: center;
   justify-content: space-between;
   flex: 1 1 auto;
-  gap: 88px;
+  gap: 56px;
   width: 100%;
   box-sizing: border-box;
 }
@@ -1879,17 +1859,13 @@ animation:liveButtonBlink 1s infinite;
 }
 
 @media (max-width: 390px) {
-  .match-area .team {
-    flex: 0 0 64px;
-  }
-
   .odds-box.dual-odds {
-    max-width: 240px;
-    padding: 6px 14px;
+    max-width: 205px;
+    padding: 6px 12px;
   }
 
   .odds-box.dual-odds .odds-pair {
-    gap: 64px;
+    gap: 36px;
   }
 
   .odds-box.dual-odds .odds-pair strong,
@@ -2048,10 +2024,10 @@ animation:liveButtonBlink 1s infinite;
         <div class="center">
           <div class="minute" data-kickoff="2026-12-31T14:00:00+01:00">26/12 14:00</div>
           <div class="vs">VS</div>
-          <div class="odds-box dual-odds" data-default-odds="1.41" data-second-odds="2.40">
+          <div class="odds-box dual-odds" data-default-odds="4.34" data-second-odds="2.40">
           <span>Odds</span>
           <div class="odds-pair">
-          <strong>4.34</strong>
+          <strong>1.41</strong>
           <strong class="odds-secondary">7.10</strong>
           </div>
          </div>
