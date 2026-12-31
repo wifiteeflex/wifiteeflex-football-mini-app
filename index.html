@@ -1760,7 +1760,21 @@ animation:liveButtonBlink 1s infinite;
 .xmas-gift-fab:disabled { opacity: 0.92; cursor: default; }
 .xmas-gift-fab .emoji { font-size: 19px; line-height: 1; }
 
+.match-area {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.match-area .team {
+  flex: 0 0 74px;
+  min-width: 0;
+}
+
 .match-area .center {
+  flex: 1 1 auto;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1773,10 +1787,10 @@ animation:liveButtonBlink 1s infinite;
   justify-content: center;
   align-self: center;
   width: 100%;
-  max-width: 240px;
+  max-width: 280px;
   min-width: 0;
   margin: 0 auto;
-  padding: 7px 16px;
+  padding: 7px 20px;
   box-sizing: border-box;
   text-align: center;
 }
@@ -1791,7 +1805,7 @@ animation:liveButtonBlink 1s infinite;
   align-items: center;
   justify-content: space-between;
   flex: 1 1 auto;
-  gap: 56px;
+  gap: 88px;
   width: 100%;
   box-sizing: border-box;
 }
@@ -1865,13 +1879,17 @@ animation:liveButtonBlink 1s infinite;
 }
 
 @media (max-width: 390px) {
+  .match-area .team {
+    flex: 0 0 64px;
+  }
+
   .odds-box.dual-odds {
-    max-width: 205px;
-    padding: 6px 12px;
+    max-width: 240px;
+    padding: 6px 14px;
   }
 
   .odds-box.dual-odds .odds-pair {
-    gap: 36px;
+    gap: 64px;
   }
 
   .odds-box.dual-odds .odds-pair strong,
@@ -1900,13 +1918,13 @@ animation:liveButtonBlink 1s infinite;
 
     <div class="preview-card">
       <div class="preview-card-top">
-        <span>Premier • League</span>
+        <span>Egypt • Cup</span>
         <span class="preview-badge">PICKS READY</span>
       </div>
       <div class="preview-teams">
-        <span>Everton</span>
+        <span>Pyramids FC</span>
         <span class="preview-vs">VS</span>
-        <span>Man City</span>
+        <span>Bank of Egypt</span>
       </div>
       <div class="preview-meta">
         <span class="preview-chip">🔒 1-Tap Pick</span>
@@ -2017,30 +2035,30 @@ animation:liveButtonBlink 1s infinite;
     </div>
 
     <!-- CARD 1 -->
-    <div class="card ai-tip-card" data-correct-score="1 - 2">
+    <div class="card ai-tip-card" data-correct-score="3 - 1">
       <div class="card-top">
         <div class="left-info"><div class="upcoming-badge">UPCOMING</div></div>
-        <div class="hot">Premier League</div>
+        <div class="hot">Egypt Cup</div>
       </div>
       <div class="match-area">
         <div class="team">
-          <div class="team-logo"><img loading="lazy" src="https://s.sporty.net/common/main/res/adcb1bfee50ec016c560c007941dccf4.png"></div>
-          <div class="team-name">Coventry City</div>
+          <div class="team-logo"><img loading="lazy" src="https://s.sporty.net/common/main/res/db00561561a9d238ed8825ee8e12c1bc.png"></div>
+          <div class="team-name">Pyramids FC</div>
         </div>
         <div class="center">
-          <div class="minute" data-kickoff="2026-12-30T20:30:00+01:00">26/12 20:30</div>
+          <div class="minute" data-kickoff="2026-12-31T14:00:00+01:00">26/12 14:00</div>
           <div class="vs">VS</div>
-<div class="odds-box dual-odds" data-default-odds="1.62" data-second-odds="2.40">
-  <span>Odds</span>
-  <div class="odds-pair">
-    <strong>4.34</strong>
-    <strong class="odds-secondary">1.85</strong>
-  </div>
-</div>
+          <div class="odds-box dual-odds" data-default-odds="1.41" data-second-odds="2.40">
+          <span>Odds</span>
+          <div class="odds-pair">
+          <strong>4.34</strong>
+          <strong class="odds-secondary">7.10</strong>
+          </div>
+         </div>
         </div>
         <div class="team">
-          <div class="team-logo"><img loading="lazy" src="https://s.sporty.net/common/main/res/b5750140d9f323788bd216b904fdcd1e.png"></div>
-          <div class="team-name">Brentford</div>
+          <div class="team-logo"><img loading="lazy" src="https://s.sporty.net/common/main/res/8f7ee937c84a54a5669c54e957f0f949.png"></div>
+          <div class="team-name">Bank of Egypt</div>
         </div>
       </div>
       <div class="confidence-wrap">
@@ -2054,7 +2072,7 @@ animation:liveButtonBlink 1s infinite;
           <a href="https://omg10.com/4/7461956">Odds</a>
         </div>
       </div>
-      <div class="prediction">BTTS (Yes)</div>
+      <div class="prediction">Home win</div>
       <div class="buttons">
         <button class="watch no-blink" type="button" onclick="showPage('contestPage', this)" style="background:#3b3b3b;color:#d1d5db;cursor:pointer;animation:none;">💬 LIVE CHAT</button>
 <button class="watch blink-red" onclick="unlockPrediction(this)" style="color:#ffffff;cursor:pointer;">🔒 SEE PREDICTION</button>
