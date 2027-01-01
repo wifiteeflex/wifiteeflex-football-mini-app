@@ -1760,120 +1760,6 @@ animation:liveButtonBlink 1s infinite;
 .xmas-gift-fab:disabled { opacity: 0.92; cursor: default; }
 .xmas-gift-fab .emoji { font-size: 19px; line-height: 1; }
 
-.odds-box.dual-odds {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  align-self: center;
-  width: 100%;
-  max-width: 240px;
-  min-width: 0;
-  margin: 0 auto;
-  padding: 7px 16px;
-  box-sizing: border-box;
-  text-align: center;
-}
-
-.odds-box.dual-odds > span {
-  width: 100%;
-  text-align: center;
-}
-
-.odds-box.dual-odds .odds-pair {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex: 1 1 auto;
-  gap: 56px;
-  width: 100%;
-  box-sizing: border-box;
-}
-
-.odds-box.dual-odds .odds-pair strong,
-.odds-box.dual-odds strong {
-  font-size: 14px;
-  line-height: 1.25;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  margin: 0;
-  padding: 0;
-  width: auto;
-  flex: 0 0 auto;
-}
-
-.odds-box.dual-odds .odds-pair strong:first-child {
-  text-align: left;
-}
-
-.odds-box.dual-odds .odds-secondary {
-  text-align: right;
-  margin-left: auto;
-}
-
-.odds-box.is-live {
-  border: 1px solid rgba(239, 68, 68, 0.7);
-  background: rgba(239, 68, 68, 0.12);
-}
-
-.odds-box.is-live > span {
-  color: #ef4444;
-  font-weight: 700;
-  letter-spacing: 0.5px;
-  animation: livePulse 1.2s infinite ease-in-out;
-}
-
-.odds-box.is-live .odds-pair {
-  justify-content: center;
-  gap: 0;
-}
-
-.odds-box.is-live .odds-pair strong,
-.odds-box.is-live strong {
-  font-size: 16px;
-  letter-spacing: 1px;
-}
-
-.odds-box.is-ft {
-  border: 1px solid rgba(34, 197, 94, 0.6);
-  background: rgba(34, 197, 94, 0.12);
-}
-
-.odds-box.is-ft > span {
-  color: #22c55e;
-  font-weight: 700;
-}
-
-.odds-box.is-ft .odds-pair {
-  justify-content: center;
-  gap: 0;
-}
-
-@keyframes livePulse {
-  0%, 100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.45;
-  }
-}
-
-@media (max-width: 390px) {
-  .odds-box.dual-odds {
-    max-width: 205px;
-    padding: 6px 12px;
-  }
-
-  .odds-box.dual-odds .odds-pair {
-    gap: 36px;
-  }
-
-  .odds-box.dual-odds .odds-pair strong,
-  .odds-box.dual-odds strong {
-    font-size: 13px;
-  }
-}
-
 </style>
 </head>
 
@@ -2011,6 +1897,166 @@ animation:liveButtonBlink 1s infinite;
     </div>
 
     <!-- CARD 1 -->
+    <div class="card ai-tip-card" data-correct-score="1 - 2">
+      <div class="card-top">
+        <div class="left-info"><div class="upcoming-badge">UPCOMING</div></div>
+        <div class="hot">Championship</div>
+      </div>
+      <div class="match-area">
+        <div class="team">
+          <div class="team-logo"><img loading="lazy" src="https://s.sporty.net/common/main/res/e4a18ece8a32e264974300fdf19c3dc5.png"></div>
+          <div class="team-name">Bristol City</div>
+        </div>
+        <div class="center">
+          <div class="minute" data-kickoff="2027-01-01T16:00:00+01:00">01/01 16:00</div>
+          <div class="vs">VS</div>
+          <div class="odds-box"><span>Odds</span><strong>1.36</strong></div>
+        </div>
+        <div class="team">
+          <div class="team-logo"><img loading="lazy" src="https://s.sporty.net/common/main/res/6f5621c1dd78601fa86ca1bedb12e5aa.png"></div>
+          <div class="team-name">West Ham</div>
+        </div>
+      </div>
+      <div class="confidence-wrap">
+        <div class="confidence-head"><span>🤖AI confidence</span><span class="percent">100</span></div>
+        <div class="progress"><div class="progress-bar high" style="width:100%;"></div></div>
+        <div class="match-tabs">
+          <a href="https://omg10.com/4/7461956">Overview</a>
+          <a href="https://omg10.com/4/7461956">H2H</a>
+          <a href="https://omg10.com/4/7461956" class="active">Chat</a>
+          <a href="https://omg10.com/4/7461956">Lineups</a>
+          <a href="https://omg10.com/4/7461956">Odds</a>
+        </div>
+      </div>
+      <div class="prediction">Away (1up)</div>
+      <div class="buttons">
+        <button class="watch no-blink" type="button" onclick="showPage('contestPage', this)" style="background:#3b3b3b;color:#d1d5db;cursor:pointer;animation:none;">💬 LIVE CHAT</button>
+<button class="watch blink-red" onclick="unlockPrediction(this)" style="color:#ffffff;cursor:pointer;">🔒 SEE PREDICTION</button>
+        <button class="watch bet-btn" type="button" onclick="window.open('https://refpa-65760.com/L?tag=d_4362235m_1599c_&site=4362235&ad=1599', '_blank')" style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">🔞 BET ON 1XBETS</button>
+      </div>
+    </div>
+
+    <!-- CARD 2 -->
+    <div class="card ai-tip-card" data-correct-score="2 - 3">
+      <div class="card-top">
+        <div class="left-info"><div class="upcoming-badge">UPCOMING</div></div>
+        <div class="hot">Championship</div>
+      </div>
+      <div class="match-area">
+        <div class="team">
+          <div class="team-logo"><img loading="lazy" src="https://s.sporty.net/common/main/res/bb37a9439634e152bd5a0253019ee52b.png"></div>
+          <div class="team-name">Southampton</div>
+        </div>
+        <div class="center">
+          <div class="minute" data-kickoff="2027-01-01T16:00:00+01:00">01/01 16:00</div>
+          <div class="vs">VS</div>
+          <div class="odds-box"><span>Odds</span><strong>1.79</strong></div>
+        </div>
+        <div class="team">
+          <div class="team-logo"><img loading="lazy" src="https://s.sporty.net/common/main/res/46ff36e3ec34a532ac3f97a21019b8a2.png"></div>
+          <div class="team-name">Cardiff City</div>
+        </div>
+      </div>
+      <div class="confidence-wrap">
+        <div class="confidence-head"><span>🤖AI confidence</span><span class="percent">100</span></div>
+        <div class="progress"><div class="progress-bar high" style="width:100%;"></div></div>
+        <div class="match-tabs">
+          <a href="https://omg10.com/4/7461956">Overview</a>
+          <a href="https://omg10.com/4/7461956">H2H</a>
+          <a href="https://omg10.com/4/7461956" class="active">Chat</a>
+          <a href="https://omg10.com/4/7461956">Lineups</a>
+          <a href="https://omg10.com/4/7461956">Odds</a>
+        </div>
+      </div>
+      <div class="prediction">Away (1up)</div>
+      <div class="buttons">
+        <button class="watch no-blink" type="button" onclick="showPage('contestPage', this)" style="background:#3b3b3b;color:#d1d5db;cursor:pointer;animation:none;">💬 LIVE CHAT</button>
+<button class="watch blink-red" onclick="unlockPrediction(this)" style="color:#ffffff;cursor:pointer;">🔒 SEE PREDICTION</button>
+        <button class="watch bet-btn" type="button" onclick="window.open('https://refpa-65760.com/L?tag=d_4362235m_1599c_&site=4362235&ad=1599', '_blank')" style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">🔞 BET ON 1XBETS</button>
+      </div>
+    </div>
+    
+    <!-- CARD 4 -->
+    <div class="card ai-tip-card" data-correct-score="2 - 1">
+      <div class="card-top">
+        <div class="left-info"><div class="upcoming-badge">UPCOMING</div></div>
+        <div class="hot">Championship</div>
+      </div>
+      <div class="match-area">
+        <div class="team">
+          <div class="team-logo"><img loading="lazy" src="https://s.sporty.net/common/main/res/e4a18ece8a32e264974300fdf19c3dc5.png"></div>
+          <div class="team-name">Swansea City</div>
+        </div>
+        <div class="center">
+          <div class="minute" data-kickoff="2027-01-01T16:00:00+01:00">01/01 16:00</div>
+          <div class="vs">VS</div>
+          <div class="odds-box"><span>Odds</span><strong>1.24</strong></div>
+        </div>
+        <div class="team">
+          <div class="team-logo"><img loading="lazy" src="https://s.sporty.net/common/main/res/858a5b6d35bbc2ac954de27e09b19406.png"></div>
+          <div class="team-name">Charlton Athletic</div>
+        </div>
+      </div>
+      <div class="confidence-wrap">
+        <div class="confidence-head"><span>🤖AI confidence</span><span class="percent">100</span></div>
+        <div class="progress"><div class="progress-bar high" style="width:100%;"></div></div>
+        <div class="match-tabs">
+          <a href="https://omg10.com/4/7461956">Overview</a>
+          <a href="https://omg10.com/4/7461956">H2H</a>
+          <a href="https://omg10.com/4/7461956" class="active">Chat</a>
+          <a href="https://omg10.com/4/7461956">Lineups</a>
+          <a href="https://omg10.com/4/7461956">Odds</a>
+        </div>
+      </div>
+      <div class="prediction">Over 1.5 Goals (early)</div>
+      <div class="buttons">
+        <button class="watch no-blink" type="button" onclick="showPage('contestPage', this)" style="background:#3b3b3b;color:#d1d5db;cursor:pointer;animation:none;">💬 LIVE CHAT</button>
+<button class="watch blink-red" onclick="unlockPrediction(this)" style="color:#ffffff;cursor:pointer;">🔒 SEE PREDICTION</button>
+        <button class="watch bet-btn" type="button" onclick="window.open('https://refpa-65760.com/L?tag=d_4362235m_1599c_&site=4362235&ad=1599', '_blank')" style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">🔞 BET ON 1XBETS</button>
+      </div>
+    </div>
+    
+        <!-- CARD 4 -->
+    <div class="card ai-tip-card" data-correct-score="3 - 2">
+      <div class="card-top">
+        <div class="left-info"><div class="upcoming-badge">UPCOMING</div></div>
+        <div class="hot">Saudi Pro League</div>
+      </div>
+      <div class="match-area">
+        <div class="team">
+          <div class="team-logo"><img loading="lazy" src="https://s.sporty.net/ng/main/res/3065827055e2857dbc8e58a155465e69.png"></div>
+          <div class="team-name">Al Nassr Club</div>
+        </div>
+        <div class="center">
+          <div class="minute" data-kickoff="2027-01-01T17:30:00+01:00">01/01 17:30</div>
+          <div class="vs">VS</div>
+          <div class="odds-box"><span>Odds</span><strong>2.30</strong></div>
+        </div>
+        <div class="team">
+          <div class="team-logo"><img loading="lazy" src="https://s.sporty.net/ng/main/res/eda59e7ad45b2047e383c0ee48c2411f.png"></div>
+          <div class="team-name">Al Hilal SFC</div>
+        </div>
+      </div>
+      <div class="confidence-wrap">
+        <div class="confidence-head"><span>🤖AI confidence</span><span class="percent">100</span></div>
+        <div class="progress"><div class="progress-bar high" style="width:100%;"></div></div>
+        <div class="match-tabs">
+          <a href="https://omg10.com/4/7461956">Overview</a>
+          <a href="https://omg10.com/4/7461956">H2H</a>
+          <a href="https://omg10.com/4/7461956" class="active">Chat</a>
+          <a href="https://omg10.com/4/7461956">Lineups</a>
+          <a href="https://omg10.com/4/7461956">Odds</a>
+        </div>
+      </div>
+      <div class="prediction">Al Nassr Over 1.5 goals</div>
+      <div class="buttons">
+        <button class="watch no-blink" type="button" onclick="showPage('contestPage', this)" style="background:#3b3b3b;color:#d1d5db;cursor:pointer;animation:none;">💬 LIVE CHAT</button>
+<button class="watch blink-red" onclick="unlockPrediction(this)" style="color:#ffffff;cursor:pointer;">🔒 SEE PREDICTION</button>
+        <button class="watch bet-btn" type="button" onclick="window.open('https://refpa-65760.com/L?tag=d_4362235m_1599c_&site=4362235&ad=1599', '_blank')" style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">🔞 BET ON 1XBETS</button>
+      </div>
+    </div>
+    
+    <!-- CARD 5 -->
     <div class="card ai-tip-card" data-correct-score="3 - 1">
       <div class="card-top">
         <div class="left-info"><div class="upcoming-badge">UPCOMING</div></div>
@@ -2049,7 +2095,7 @@ animation:liveButtonBlink 1s infinite;
         <button class="watch bet-btn" type="button" onclick="window.open('https://refpa-65760.com/L?tag=d_4362235m_1599c_&site=4362235&ad=1599', '_blank')" style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">🔞 BET ON 1XBETS</button>
       </div>
     </div>
-  </div>
+ </div>
 </div>
 
 <div id="contestPage" class="page">
